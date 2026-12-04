@@ -1,0 +1,134 @@
+import 'package:flutter/material.dart';
+import '../../../core/theme/crama_colors.dart';
+import '../../../shared/widgets/crama_card.dart';
+import 'package:go_router/go_router.dart';
+
+class MoreScreen extends StatelessWidget {
+  const MoreScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDesktop = MediaQuery.of(context).size.width > 900;
+    
+    return Stack(
+      children: [
+        CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: EdgeInsets.symmetric(
+                horizontal: isDesktop ? 48.0 : 20.0,
+                vertical: 32.0,
+              ),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate([
+                  Text(
+                    'More',
+                    style: Theme.of(context).textTheme.displayMedium,
+                  ),
+                  const SizedBox(height: 32),
+                  _buildSection(context, 'Business Management', [
+                    _buildMenuItem(context, Icons.people_rounded, 'Workers', () {
+                      context.push('/workers');
+                    }),
+                    _buildMenuItem(context, Icons.access_time_rounded, 'Attendance', () {
+                      context.push('/workers');
+                    }),
+                    _buildMenuItem(context, Icons.account_balance_wallet_rounded, 'Payroll', () {
+                      context.push('/workers');
+                    }),
+                  ]),
+                  const SizedBox(height: 24),
+                  _buildSection(context, 'Finances & Insights', [
+                    _buildMenuItem(context, Icons.bar_chart_rounded, 'Reports & Analytics', () {
+                      context.push('/analytics');
+                    }),
+                    _buildMenuItem(context, Icons.receipt_long_rounded, 'Expenses', () => _showComingSoon(context, 'Expenses')),
+                    _buildMenuItem(context, Icons.request_quote_rounded, 'GST', () => _showComingSoon(context, 'GST')),
+                  ]),
+                  const SizedBox(height: 24),
+                  _buildSection(context, 'Settings & Support', [
+                    _buildMenuItem(context, Icons.business_rounded, 'Business Profile', () => _showComingSoon(context, 'Business Profile')),
+                    _buildMenuItem(context, Icons.store_rounded, 'Branches', () => _showComingSoon(context, 'Branches')),
+                    _buildMenuItem(context, Icons.workspace_premium_rounded, 'Subscription', () {
+                      context.push('/subscription');
+                    }),
+                    _buildMenuItem(context, Icons.settings_rounded, 'Settings', () {
+                      context.push('/settings');
+                    }),
+                    _buildMenuItem(context, Icons.psychology_rounded, 'AI Settings', () {
+                      context.push('/intelligence');
+                    }),
+                    _buildMenuItem(context, Icons.help_outline_rounded, 'Support & Help', () => _showComingSoon(context, 'Support & Help')),
+                    _buildMenuItem(context, Icons.info_outline_rounded, 'About', () => _showComingSoon(context, 'About')),
+                  ]),
+                  const SizedBox(height: 120), // Padding for bottom nav
+                ]),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  void _showComingSoon(BuildContext context, String feature) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('$feature feature is coming soon!'),
+        backgroundColor: CramaColors.surfaceVariant,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  Widget _buildSection(BuildContext context, String title, List<Widget> items) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 8.0, bottom: 12.0),
+          child: Text(
+            title,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: CramaColors.onSurfaceVariant,
+              letterSpacing: 1.5,
+            ),
+          ),
+        ),
+        CramaCard(
+          padding: EdgeInsets.zero,
+          child: Column(
+            children: items,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMenuItem(BuildContext context, IconData icon, String label, VoidCallback onTap) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+          child: Row(
+            children: [
+              Icon(icon, color: CramaColors.onSurfaceVariant, size: 24),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  label,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: CramaColors.onSurfaceVariant, size: 20),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
