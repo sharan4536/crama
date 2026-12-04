@@ -51,8 +51,10 @@ class AiInsightsScreen extends StatelessWidget {
         height: 80,
         padding: const EdgeInsets.symmetric(horizontal: 24),
         decoration: BoxDecoration(
-          color: CramaColors.surface.withOpacity(0.8),
-          border: Border(bottom: BorderSide(color: Colors.white.withOpacity(0.05))),
+          color: CramaColors.surface.withValues(alpha: 0.8),
+          border: Border(
+            bottom: BorderSide(color: Colors.white.withValues(alpha: 0.05)),
+          ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -60,7 +62,10 @@ class AiInsightsScreen extends StatelessWidget {
             Row(
               children: [
                 IconButton(
-                  icon: const Icon(Icons.bubble_chart_rounded, color: CramaColors.onSurface),
+                  icon: const Icon(
+                    Icons.bubble_chart_rounded,
+                    color: CramaColors.onSurface,
+                  ),
                   onPressed: () {},
                 ),
                 const SizedBox(width: 8),
@@ -79,9 +84,11 @@ class AiInsightsScreen extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.white.withOpacity(0.1)),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
                 image: const DecorationImage(
-                  image: NetworkImage('https://lh3.googleusercontent.com/aida-public/AB6AXuDcWgvd4ZUpTTsoStd7xN6PeBVYSaqoJCyXNODqRD6GItZISHRw5wNgkbqxf_Rj0m0JqTcn8iZTlPTD6DwjtCshJi0NqeX9PJumXiF3Dalqpr8LN9iq_mYk341yN8SaF-Pp6TBxofJjMl8rG1tN4ZNwWs-hasl1KAczmy9XGJY4Sl9XfMnanzUuFk3AbNlFPTQki2nYx-Vd2_pEBAXXdmRampzAtAqnaFcaVtCsFzViUjn4dG8bmG5d'),
+                  image: NetworkImage(
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDcWgvd4ZUpTTsoStd7xN6PeBVYSaqoJCyXNODqRD6GItZISHRw5wNgkbqxf_Rj0m0JqTcn8iZTlPTD6DwjtCshJi0NqeX9PJumXiF3Dalqpr8LN9iq_mYk341yN8SaF-Pp6TBxofJjMl8rG1tN4ZNwWs-hasl1KAczmy9XGJY4Sl9XfMnanzUuFk3AbNlFPTQki2nYx-Vd2_pEBAXXdmRampzAtAqnaFcaVtCsFzViUjn4dG8bmG5d',
+                  ),
                   fit: BoxFit.cover,
                 ),
               ),
@@ -106,23 +113,55 @@ class AiInsightsScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.auto_awesome_rounded, color: CramaColors.tertiary, size: 20),
+                    const Icon(
+                      Icons.auto_awesome_rounded,
+                      color: CramaColors.tertiary,
+                      size: 20,
+                    ),
                     const SizedBox(width: 12),
-                    Text('DAILY BRIEFING', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary, letterSpacing: 2)),
+                    Text(
+                      'DAILY BRIEFING',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: CramaColors.tertiary,
+                        letterSpacing: 2,
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 24),
-                Text('Good Morning.', style: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 48)),
+                Text(
+                  'Good Morning.',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.displayLarge?.copyWith(fontSize: 48),
+                ),
                 const SizedBox(height: 16),
                 RichText(
                   text: TextSpan(
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: CramaColors.onSurfaceVariant, height: 1.5),
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: CramaColors.onSurfaceVariant,
+                      height: 1.5,
+                    ),
                     children: [
                       const TextSpan(text: 'Today you have '),
-                      TextSpan(text: '4 fittings', style: TextStyle(color: CramaColors.onSurface, fontWeight: FontWeight.w500)),
+                      TextSpan(
+                        text: '4 fittings',
+                        style: TextStyle(
+                          color: CramaColors.onSurface,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                       const TextSpan(text: ' scheduled and a '),
-                      TextSpan(text: '12% revenue growth forecast', style: TextStyle(color: CramaColors.tertiary, fontWeight: FontWeight.w500)),
-                      const TextSpan(text: ' for the week. Operations are optimal.'),
+                      TextSpan(
+                        text: '12% revenue growth forecast',
+                        style: TextStyle(
+                          color: CramaColors.tertiary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const TextSpan(
+                        text: ' for the week. Operations are optimal.',
+                      ),
                     ],
                   ),
                 ),
@@ -132,10 +171,15 @@ class AiInsightsScreen extends StatelessWidget {
                   icon: const Icon(Icons.calendar_today_rounded, size: 18),
                   label: const Text('View Schedule'),
                   style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 16,
+                    ),
                     backgroundColor: CramaColors.primary,
                     foregroundColor: CramaColors.background,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                 ),
               ],
@@ -150,20 +194,39 @@ class AiInsightsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('30-DAY FORECAST', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant, letterSpacing: 2)),
+                Text(
+                  '30-DAY FORECAST',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: CramaColors.onSurfaceVariant,
+                    letterSpacing: 2,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text('\$142,500', style: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 48)),
+                    Text(
+                      '\$142,500',
+                      style: Theme.of(
+                        context,
+                      ).textTheme.displayLarge?.copyWith(fontSize: 48),
+                    ),
                     const SizedBox(width: 16),
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8.0),
                       child: Row(
                         children: [
-                          const Icon(Icons.trending_up_rounded, color: CramaColors.tertiary, size: 16),
+                          const Icon(
+                            Icons.trending_up_rounded,
+                            color: CramaColors.tertiary,
+                            size: 16,
+                          ),
                           const SizedBox(width: 4),
-                          Text('+12% vs last mo.', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary)),
+                          Text(
+                            '+12% vs last mo.',
+                            style: Theme.of(context).textTheme.labelSmall
+                                ?.copyWith(color: CramaColors.tertiary),
+                          ),
                         ],
                       ),
                     ),
@@ -183,7 +246,7 @@ class AiInsightsScreen extends StatelessWidget {
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                             colors: [
-                              CramaColors.tertiary.withOpacity(0.1),
+                              CramaColors.tertiary.withValues(alpha: 0.1),
                               Colors.transparent,
                             ],
                           ),
@@ -219,9 +282,17 @@ class AiInsightsScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Customer Trends', style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 24)),
+                    Text(
+                      'Customer Trends',
+                      style: Theme.of(
+                        context,
+                      ).textTheme.displaySmall?.copyWith(fontSize: 24),
+                    ),
                     IconButton(
-                      icon: const Icon(Icons.more_horiz_rounded, color: CramaColors.onSurfaceVariant),
+                      icon: const Icon(
+                        Icons.more_horiz_rounded,
+                        color: CramaColors.onSurfaceVariant,
+                      ),
                       onPressed: () {},
                     ),
                   ],
@@ -230,9 +301,11 @@ class AiInsightsScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: CramaColors.surfaceContainer.withOpacity(0.5),
+                    color: CramaColors.surfaceContainer.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Colors.white.withOpacity(0.05)),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.05),
+                    ),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -242,18 +315,30 @@ class AiInsightsScreen extends StatelessWidget {
                         height: 40,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: CramaColors.tertiary.withOpacity(0.1),
+                          color: CramaColors.tertiary.withValues(alpha: 0.1),
                         ),
-                        child: const Icon(Icons.insights_rounded, color: CramaColors.tertiary),
+                        child: const Icon(
+                          Icons.insights_rounded,
+                          color: CramaColors.tertiary,
+                        ),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Velvet demand is up 20% this week.', style: Theme.of(context).textTheme.bodyMedium),
+                            Text(
+                              'Velvet demand is up 20% this week.',
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
                             const SizedBox(height: 8),
-                            Text('Consider promoting the Winter Collection to capitalize on seasonal interest.', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant)),
+                            Text(
+                              'Consider promoting the Winter Collection to capitalize on seasonal interest.',
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(
+                                    color: CramaColors.onSurfaceVariant,
+                                  ),
+                            ),
                           ],
                         ),
                       ),
@@ -281,9 +366,17 @@ class AiInsightsScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.lightbulb_rounded, color: CramaColors.tertiary),
+                    const Icon(
+                      Icons.lightbulb_rounded,
+                      color: CramaColors.tertiary,
+                    ),
                     const SizedBox(width: 8),
-                    Text('Actionable', style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 24)),
+                    Text(
+                      'Actionable',
+                      style: Theme.of(
+                        context,
+                      ).textTheme.displaySmall?.copyWith(fontSize: 24),
+                    ),
                   ],
                 ),
                 const Spacer(),
@@ -295,17 +388,29 @@ class AiInsightsScreen extends StatelessWidget {
                         height: 64,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(color: Colors.white.withOpacity(0.1)),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.1),
+                          ),
                           image: const DecorationImage(
-                            image: NetworkImage('https://lh3.googleusercontent.com/aida-public/AB6AXuAg9j7EPZwdj6u1RkGna5vaAQ0NNJy8AT4B5m98OWnHee601T2hWHxVgSTDxQaIJVR9k1dYXcba22vWR5AY05NTXZNAQFlcex-wU6CCcx1qPzletQNW1xzYgky7dVRMR-eW64bv6KLtw7MzCQ9qeFliWFmQBquvAVXsiqkGaUz1x_OxgyNuH_VsWKLvYs5DdVlxy2c9o4N1OJI9NFCpnh1Yts7XJJgdJWcBg9hRurd0D2UBTaeMCvID'),
+                            image: NetworkImage(
+                              'https://lh3.googleusercontent.com/aida-public/AB6AXuAg9j7EPZwdj6u1RkGna5vaAQ0NNJy8AT4B5m98OWnHee601T2hWHxVgSTDxQaIJVR9k1dYXcba22vWR5AY05NTXZNAQFlcex-wU6CCcx1qPzletQNW1xzYgky7dVRMR-eW64bv6KLtw7MzCQ9qeFliWFmQBquvAVXsiqkGaUz1x_OxgyNuH_VsWKLvYs5DdVlxy2c9o4N1OJI9NFCpnh1Yts7XJJgdJWcBg9hRurd0D2UBTaeMCvID',
+                            ),
                             fit: BoxFit.cover,
                           ),
                         ),
                       ),
                       const SizedBox(height: 16),
-                      Text('Eleanor Vance', style: Theme.of(context).textTheme.bodyLarge),
+                      Text(
+                        'Eleanor Vance',
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
                       const SizedBox(height: 4),
-                      Text('Last visit: 4 months ago', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant)),
+                      Text(
+                        'Last visit: 4 months ago',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: CramaColors.onSurfaceVariant,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -315,17 +420,22 @@ class AiInsightsScreen extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.white.withOpacity(0.1)),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.1),
+                    ),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('Schedule Fitting', style: Theme.of(context).textTheme.labelSmall),
+                      Text(
+                        'Schedule Fitting',
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
                       const SizedBox(width: 8),
                       const Icon(Icons.arrow_forward_rounded, size: 16),
                     ],
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -334,27 +444,51 @@ class AiInsightsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildTrendRow(BuildContext context, String label, String status, bool isPositive) {
+  Widget _buildTrendRow(
+    BuildContext context,
+    String label,
+    String status,
+    bool isPositive,
+  ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant)),
+        Text(
+          label,
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant),
+        ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(
-            color: isPositive ? CramaColors.tertiary.withOpacity(0.1) : CramaColors.surfaceContainer,
+            color: isPositive
+                ? CramaColors.tertiary.withValues(alpha: 0.1)
+                : CramaColors.surfaceContainer,
             borderRadius: BorderRadius.circular(100),
-            border: Border.all(color: isPositive ? CramaColors.tertiary.withOpacity(0.2) : Colors.white.withOpacity(0.05)),
+            border: Border.all(
+              color: isPositive
+                  ? CramaColors.tertiary.withValues(alpha: 0.2)
+                  : Colors.white.withValues(alpha: 0.05),
+            ),
           ),
           child: Row(
             children: [
               if (isPositive) ...[
-                const Icon(Icons.arrow_upward_rounded, size: 14, color: CramaColors.tertiary),
+                const Icon(
+                  Icons.arrow_upward_rounded,
+                  size: 14,
+                  color: CramaColors.tertiary,
+                ),
                 const SizedBox(width: 4),
               ],
               Text(
                 status,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: isPositive ? CramaColors.tertiary : CramaColors.onSurface),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: isPositive
+                      ? CramaColors.tertiary
+                      : CramaColors.onSurface,
+                ),
               ),
             ],
           ),
@@ -371,7 +505,12 @@ class AiInsightsScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Inventory Alerts', style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 24)),
+          Text(
+            'Inventory Alerts',
+            style: Theme.of(
+              context,
+            ).textTheme.displaySmall?.copyWith(fontSize: 24),
+          ),
           const SizedBox(height: 24),
           Flex(
             direction: isDesktop ? Axis.horizontal : Axis.vertical,
@@ -404,27 +543,46 @@ class AiInsightsScreen extends StatelessWidget {
                   height: 220,
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: CramaColors.surfaceContainer.withOpacity(0.3),
+                    color: CramaColors.surfaceContainer.withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Colors.white.withOpacity(0.05)),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.05),
+                    ),
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.inventory_2_rounded, size: 32, color: CramaColors.onSurfaceVariant),
+                      const Icon(
+                        Icons.inventory_2_rounded,
+                        size: 32,
+                        color: CramaColors.onSurfaceVariant,
+                      ),
                       const SizedBox(height: 16),
-                      Text('View All Inventory', style: Theme.of(context).textTheme.bodyLarge),
+                      Text(
+                        'View All Inventory',
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
                       const SizedBox(height: 8),
-                      Text('6 items need attention', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant)),
+                      Text(
+                        '6 items need attention',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: CramaColors.onSurfaceVariant,
+                        ),
+                      ),
                       const SizedBox(height: 16),
                       Container(
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(color: Colors.white.withOpacity(0.1)),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.1),
+                          ),
                         ),
-                        child: const Icon(Icons.arrow_forward_rounded, size: 18),
+                        child: const Icon(
+                          Icons.arrow_forward_rounded,
+                          size: 18,
+                        ),
                       ),
                     ],
                   ),
@@ -437,14 +595,20 @@ class AiInsightsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAlertCard(BuildContext context, String title, String alert, String action, String imageUrl) {
+  Widget _buildAlertCard(
+    BuildContext context,
+    String title,
+    String alert,
+    String action,
+    String imageUrl,
+  ) {
     return Container(
       height: 220,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: CramaColors.surfaceContainer.withOpacity(0.3),
+        color: CramaColors.surfaceContainer.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -454,24 +618,35 @@ class AiInsightsScreen extends StatelessWidget {
             height: 48,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
-              image: DecorationImage(image: NetworkImage(imageUrl), fit: BoxFit.cover),
+              image: DecorationImage(
+                image: NetworkImage(imageUrl),
+                fit: BoxFit.cover,
+              ),
             ),
           ),
           const SizedBox(height: 16),
           Text(title, style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: 4),
-          Text(alert, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.error)),
+          Text(
+            alert,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: CramaColors.error),
+          ),
           const Spacer(),
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 12),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.05),
+              color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.white.withOpacity(0.1)),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
             ),
             child: Center(
-              child: Text(action, style: Theme.of(context).textTheme.labelSmall),
+              child: Text(
+                action,
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
             ),
           ),
         ],
@@ -485,18 +660,33 @@ class _SimpleSparklinePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final Path path = Path();
     path.moveTo(0, size.height);
-    path.quadraticBezierTo(size.width * 0.1, size.height * 0.8, size.width * 0.2, size.height * 0.6);
-    path.quadraticBezierTo(size.width * 0.4, size.height * 0.8, size.width * 0.6, size.height * 0.3);
-    path.quadraticBezierTo(size.width * 0.8, size.height * 0.5, size.width, size.height * 0.1);
+    path.quadraticBezierTo(
+      size.width * 0.1,
+      size.height * 0.8,
+      size.width * 0.2,
+      size.height * 0.6,
+    );
+    path.quadraticBezierTo(
+      size.width * 0.4,
+      size.height * 0.8,
+      size.width * 0.6,
+      size.height * 0.3,
+    );
+    path.quadraticBezierTo(
+      size.width * 0.8,
+      size.height * 0.5,
+      size.width,
+      size.height * 0.1,
+    );
 
     final Paint paint = Paint()
-      ..color = CramaColors.tertiary.withOpacity(0.5)
+      ..color = CramaColors.tertiary.withValues(alpha: 0.5)
       ..strokeWidth = 2
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
     canvas.drawPath(path, paint);
-    
+
     // Draw end dot
     final Paint dotPaint = Paint()..color = CramaColors.tertiary;
     canvas.drawCircle(Offset(size.width, size.height * 0.1), 4, dotPaint);

@@ -96,12 +96,12 @@ class _SelectGarmentStepState extends State<SelectGarmentStep> {
                 ),
                 decoration: BoxDecoration(
                   color: isActive
-                      ? CramaColors.tertiary.withOpacity(0.1)
+                      ? CramaColors.tertiary.withValues(alpha: 0.1)
                       : Colors.transparent,
                   border: Border.all(
                     color: isActive
                         ? CramaColors.tertiary
-                        : Colors.white.withOpacity(0.1),
+                        : Colors.white.withValues(alpha: 0.1),
                   ),
                   borderRadius: BorderRadius.circular(100),
                 ),
@@ -190,7 +190,7 @@ class _SelectGarmentStepState extends State<SelectGarmentStep> {
                     begin: Alignment.bottomCenter,
                     end: Alignment.topCenter,
                     colors: [
-                      const Color(0xFF0A0A0B).withOpacity(0.8),
+                      const Color(0xFF0A0A0B).withValues(alpha: 0.8),
                       Colors.transparent,
                     ],
                   ),
@@ -235,8 +235,10 @@ class _SelectGarmentStepState extends State<SelectGarmentStep> {
         vertical: 24.0,
       ),
       decoration: BoxDecoration(
-        color: CramaColors.surfaceContainerLow.withOpacity(0.9),
-        border: Border(top: BorderSide(color: Colors.white.withOpacity(0.05))),
+        color: CramaColors.surfaceContainerLow.withValues(alpha: 0.9),
+        border: Border(
+          top: BorderSide(color: Colors.white.withValues(alpha: 0.05)),
+        ),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,

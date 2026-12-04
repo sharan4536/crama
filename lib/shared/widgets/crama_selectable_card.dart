@@ -21,23 +21,26 @@ class CramaSelectableCard extends StatelessWidget {
         CramaCard(
           hasGlow: isSelected,
           onTap: onTap,
-          padding: EdgeInsets.zero, // Let the child handle padding if needed, or pass it
+          padding: EdgeInsets
+              .zero, // Let the child handle padding if needed, or pass it
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 300),
             decoration: BoxDecoration(
-              color: isSelected 
-                  ? CramaColors.tertiary.withOpacity(0.1) 
+              color: isSelected
+                  ? CramaColors.tertiary.withValues(alpha: 0.1)
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(32),
               border: Border.all(
-                color: isSelected ? CramaColors.tertiary.withOpacity(0.5) : Colors.transparent,
+                color: isSelected
+                    ? CramaColors.tertiary.withValues(alpha: 0.5)
+                    : Colors.transparent,
                 width: 2,
               ),
             ),
             child: child,
           ),
         ),
-        
+
         // Selection Checkmark
         if (isSelected)
           Positioned(
@@ -51,7 +54,7 @@ class CramaSelectableCard extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: CramaColors.tertiary.withOpacity(0.6),
+                    color: CramaColors.tertiary.withValues(alpha: 0.6),
                     blurRadius: 15,
                   ),
                 ],

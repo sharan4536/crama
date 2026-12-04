@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/crama_colors.dart';
-import '../../../../shared/widgets/crama_scaffold.dart';
 import '../../../../shared/widgets/crama_card.dart';
 import 'widgets/sparkline.dart';
 
@@ -17,7 +16,10 @@ class AnalyticsScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: CramaColors.onSurfaceVariant),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: CramaColors.onSurfaceVariant,
+          ),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
@@ -50,11 +52,16 @@ class AnalyticsScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Analytics Overview', style: Theme.of(context).textTheme.displayLarge),
+        Text(
+          'Analytics Overview',
+          style: Theme.of(context).textTheme.displayLarge,
+        ),
         const SizedBox(height: 8),
         Text(
           'Real-time intelligence and performance metrics.',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant),
         ),
       ],
     );
@@ -140,29 +147,42 @@ class AnalyticsScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: CramaColors.primaryContainer,
-                  border: Border.all(color: Colors.white.withOpacity(0.1)),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.1),
+                  ),
                 ),
                 child: Icon(icon, color: iconColor),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(100),
-                  border: Border.all(color: Colors.white.withOpacity(0.1)),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.1),
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
-                      isTrendUp ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
+                      isTrendUp
+                          ? Icons.arrow_upward_rounded
+                          : Icons.arrow_downward_rounded,
                       size: 14,
-                      color: isTrendUp ? CramaColors.tertiary : CramaColors.outlineVariant,
+                      color: isTrendUp
+                          ? CramaColors.tertiary
+                          : CramaColors.outlineVariant,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       trendLabel,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: isTrendUp ? CramaColors.tertiary : CramaColors.outlineVariant,
+                        color: isTrendUp
+                            ? CramaColors.tertiary
+                            : CramaColors.outlineVariant,
                       ),
                     ),
                   ],
@@ -171,9 +191,19 @@ class AnalyticsScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 24),
-          Text(title, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant)),
+          Text(
+            title,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: CramaColors.onSurfaceVariant,
+            ),
+          ),
           const SizedBox(height: 4),
-          Text(value, style: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 48)),
+          Text(
+            value,
+            style: Theme.of(
+              context,
+            ).textTheme.displayLarge?.copyWith(fontSize: 48),
+          ),
           const SizedBox(height: 16),
           SparklineWidget(color: sparklineColor, dataPoints: dataPoints),
         ],
@@ -225,17 +255,35 @@ class AnalyticsScreen extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Revenue Trends', style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 32)),
-                  Text('Last 6 Months Trajectory', style: Theme.of(context).textTheme.bodySmall?.copyWith(color: CramaColors.onSurfaceVariant)),
+                  Text(
+                    'Revenue Trends',
+                    style: Theme.of(
+                      context,
+                    ).textTheme.displaySmall?.copyWith(fontSize: 32),
+                  ),
+                  Text(
+                    'Last 6 Months Trajectory',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: CramaColors.onSurfaceVariant,
+                    ),
+                  ),
                 ],
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(100),
-                  border: Border.all(color: Colors.white.withOpacity(0.1)),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.1),
+                  ),
                 ),
-                child: Text('Export Report', style: Theme.of(context).textTheme.labelSmall),
+                child: Text(
+                  'Export Report',
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
               ),
             ],
           ),
@@ -254,10 +302,30 @@ class AnalyticsScreen extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('150k', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.outlineVariant)),
-                      Text('100k', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.outlineVariant)),
-                      Text('50k', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.outlineVariant)),
-                      Text('0', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.outlineVariant)),
+                      Text(
+                        '150k',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: CramaColors.outlineVariant,
+                        ),
+                      ),
+                      Text(
+                        '100k',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: CramaColors.outlineVariant,
+                        ),
+                      ),
+                      Text(
+                        '50k',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: CramaColors.outlineVariant,
+                        ),
+                      ),
+                      Text(
+                        '0',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: CramaColors.outlineVariant,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -268,12 +336,42 @@ class AnalyticsScreen extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Jan', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.outlineVariant)),
-                      Text('Feb', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.outlineVariant)),
-                      Text('Mar', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.outlineVariant)),
-                      Text('Apr', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.outlineVariant)),
-                      Text('May', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.outlineVariant)),
-                      Text('Jun', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.outlineVariant)),
+                      Text(
+                        'Jan',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: CramaColors.outlineVariant,
+                        ),
+                      ),
+                      Text(
+                        'Feb',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: CramaColors.outlineVariant,
+                        ),
+                      ),
+                      Text(
+                        'Mar',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: CramaColors.outlineVariant,
+                        ),
+                      ),
+                      Text(
+                        'Apr',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: CramaColors.outlineVariant,
+                        ),
+                      ),
+                      Text(
+                        'May',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: CramaColors.outlineVariant,
+                        ),
+                      ),
+                      Text(
+                        'Jun',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: CramaColors.outlineVariant,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -285,8 +383,12 @@ class AnalyticsScreen extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       border: Border(
-                        left: BorderSide(color: Colors.white.withOpacity(0.1)),
-                        bottom: BorderSide(color: Colors.white.withOpacity(0.1)),
+                        left: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.1),
+                        ),
+                        bottom: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.1),
+                        ),
                       ),
                     ),
                     child: Padding(
@@ -300,7 +402,7 @@ class AnalyticsScreen extends StatelessWidget {
                 ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );
@@ -312,7 +414,12 @@ class AnalyticsScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Top Performing', style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 24)),
+          Text(
+            'Top Performing',
+            style: Theme.of(
+              context,
+            ).textTheme.displaySmall?.copyWith(fontSize: 24),
+          ),
           const SizedBox(height: 24),
           _buildDesignItem(
             context,
@@ -334,7 +441,13 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDesignItem(BuildContext context, String title, String revenue, double progress, String imageUrl) {
+  Widget _buildDesignItem(
+    BuildContext context,
+    String title,
+    String revenue,
+    double progress,
+    String imageUrl,
+  ) {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -348,8 +461,11 @@ class AnalyticsScreen extends StatelessWidget {
             height: 48,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.white.withOpacity(0.1)),
-              image: DecorationImage(image: NetworkImage(imageUrl), fit: BoxFit.cover),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+              image: DecorationImage(
+                image: NetworkImage(imageUrl),
+                fit: BoxFit.cover,
+              ),
             ),
           ),
           const SizedBox(width: 16),
@@ -357,7 +473,12 @@ class AnalyticsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: Theme.of(context).textTheme.bodyMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+                Text(
+                  title,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 const SizedBox(height: 8),
                 Container(
                   height: 4,
@@ -381,7 +502,12 @@ class AnalyticsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 16),
-          Text(revenue, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary)),
+          Text(
+            revenue,
+            style: Theme.of(
+              context,
+            ).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary),
+          ),
         ],
       ),
     );
@@ -393,7 +519,12 @@ class AnalyticsScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('VIP Clientele', style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 24)),
+          Text(
+            'VIP Clientele',
+            style: Theme.of(
+              context,
+            ).textTheme.displaySmall?.copyWith(fontSize: 24),
+          ),
           const SizedBox(height: 24),
           _buildClientItem(
             context,
@@ -417,7 +548,14 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildClientItem(BuildContext context, String name, String ltv, String tier, Color tierColor, String avatarUrl) {
+  Widget _buildClientItem(
+    BuildContext context,
+    String name,
+    String ltv,
+    String tier,
+    Color tierColor,
+    String avatarUrl,
+  ) {
     return Row(
       children: [
         Container(
@@ -425,8 +563,11 @@ class AnalyticsScreen extends StatelessWidget {
           height: 40,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(color: Colors.white.withOpacity(0.1)),
-            image: DecorationImage(image: NetworkImage(avatarUrl), fit: BoxFit.cover),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+            image: DecorationImage(
+              image: NetworkImage(avatarUrl),
+              fit: BoxFit.cover,
+            ),
           ),
         ),
         const SizedBox(width: 16),
@@ -436,20 +577,30 @@ class AnalyticsScreen extends StatelessWidget {
             children: [
               Text(name, style: Theme.of(context).textTheme.bodyMedium),
               const SizedBox(height: 2),
-              Text(ltv, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.outlineVariant)),
+              Text(
+                ltv,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: CramaColors.outlineVariant,
+                ),
+              ),
             ],
           ),
         ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(
-            color: tierColor.withOpacity(0.1),
+            color: tierColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(100),
-            border: Border.all(color: tierColor.withOpacity(0.3)),
+            border: Border.all(color: tierColor.withValues(alpha: 0.3)),
           ),
           child: Text(
             tier,
-            style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: tierColor),
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1.5,
+              color: tierColor,
+            ),
           ),
         ),
       ],

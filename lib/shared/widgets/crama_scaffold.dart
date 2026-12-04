@@ -7,10 +7,7 @@ import 'ai_action_sheet.dart';
 class CramaScaffold extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
-  const CramaScaffold({
-    super.key,
-    required this.navigationShell,
-  });
+  const CramaScaffold({super.key, required this.navigationShell});
 
   @override
   Widget build(BuildContext context) {
@@ -29,9 +26,7 @@ class CramaScaffold extends StatelessWidget {
             child: Column(
               children: [
                 _buildTopAppBar(context, isDesktop),
-                Expanded(
-                  child: navigationShell,
-                ),
+                Expanded(child: navigationShell),
               ],
             ),
           ),
@@ -44,15 +39,15 @@ class CramaScaffold extends StatelessWidget {
               right: 24,
               child: _buildBottomNav(context),
             ),
-            
+
           // AI Center FAB
           Positioned(
-            bottom: isDesktop ? 32 : (100 + MediaQuery.of(context).padding.bottom),
+            bottom: isDesktop
+                ? 32
+                : (100 + MediaQuery.of(context).padding.bottom),
             left: 0,
             right: 0,
-            child: Center(
-              child: _buildAIFab(context),
-            ),
+            child: Center(child: _buildAIFab(context)),
           ),
         ],
       ),
@@ -67,10 +62,13 @@ class CramaScaffold extends StatelessWidget {
         decoration: BoxDecoration(
           color: const Color(0xFF010F1F),
           borderRadius: BorderRadius.circular(100),
-          border: Border.all(color: CramaColors.tertiary.withOpacity(0.5), width: 1.5),
+          border: Border.all(
+            color: CramaColors.tertiary.withValues(alpha: 0.5),
+            width: 1.5,
+          ),
           boxShadow: [
             BoxShadow(
-              color: CramaColors.tertiary.withOpacity(0.3),
+              color: CramaColors.tertiary.withValues(alpha: 0.3),
               blurRadius: 24,
               offset: const Offset(0, 8),
             ),
@@ -79,7 +77,11 @@ class CramaScaffold extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.auto_awesome_rounded, color: CramaColors.tertiary, size: 20),
+            const Icon(
+              Icons.auto_awesome_rounded,
+              color: CramaColors.tertiary,
+              size: 20,
+            ),
             const SizedBox(width: 8),
             Text(
               'AI',
@@ -118,10 +120,10 @@ class CramaScaffold extends StatelessWidget {
           height: 80,
           padding: const EdgeInsets.symmetric(horizontal: 24),
           decoration: BoxDecoration(
-            color: CramaColors.surface.withOpacity(0.8),
+            color: CramaColors.surface.withValues(alpha: 0.8),
             border: Border(
               bottom: BorderSide(
-                color: Colors.white.withOpacity(0.05),
+                color: Colors.white.withValues(alpha: 0.05),
                 width: 1,
               ),
             ),
@@ -132,7 +134,10 @@ class CramaScaffold extends StatelessWidget {
               // Left: Mobile Menu or Desktop Logo
               if (!isDesktop)
                 IconButton(
-                  icon: const Icon(Icons.grid_view_rounded, color: CramaColors.primary),
+                  icon: const Icon(
+                    Icons.grid_view_rounded,
+                    color: CramaColors.primary,
+                  ),
                   onPressed: () {},
                 )
               else
@@ -170,10 +175,14 @@ class CramaScaffold extends StatelessWidget {
                     height: 40,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.white.withOpacity(0.05),
+                      color: Colors.white.withValues(alpha: 0.05),
                     ),
                     child: IconButton(
-                      icon: const Icon(Icons.notifications_none, size: 20, color: CramaColors.onSurfaceVariant),
+                      icon: const Icon(
+                        Icons.notifications_none,
+                        size: 20,
+                        color: CramaColors.onSurfaceVariant,
+                      ),
                       onPressed: () {},
                     ),
                   ),
@@ -184,9 +193,14 @@ class CramaScaffold extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: CramaColors.surfaceVariant,
-                      border: Border.all(color: Colors.white.withOpacity(0.1)),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.1),
+                      ),
                     ),
-                    child: const Icon(Icons.person, color: CramaColors.primary), // Profile placeholder
+                    child: const Icon(
+                      Icons.person,
+                      color: CramaColors.primary,
+                    ), // Profile placeholder
                   ),
                 ],
               ),
@@ -212,7 +226,9 @@ class CramaScaffold extends StatelessWidget {
           Text(
             label,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: isActive ? CramaColors.tertiary : CramaColors.onSurfaceVariant,
+              color: isActive
+                  ? CramaColors.tertiary
+                  : CramaColors.onSurfaceVariant,
               fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
             ),
           ),
@@ -225,8 +241,8 @@ class CramaScaffold extends StatelessWidget {
                 color: CramaColors.tertiary,
                 shape: BoxShape.circle,
               ),
-            )
-          ]
+            ),
+          ],
         ],
       ),
     );
@@ -238,12 +254,14 @@ class CramaScaffold extends StatelessWidget {
         borderRadius: BorderRadius.circular(40),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.3),
+            color: Colors.black.withValues(alpha: 0.3),
             blurRadius: 40,
             offset: const Offset(0, 20),
           ),
           BoxShadow(
-            color: CramaColors.tertiary.withOpacity(0.05), // Subtle premium glow
+            color: CramaColors.tertiary.withValues(
+              alpha: 0.05,
+            ), // Subtle premium glow
             blurRadius: 20,
             spreadRadius: -5,
           ),
@@ -257,20 +275,48 @@ class CramaScaffold extends StatelessWidget {
             height: 72,
             padding: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.03),
+              color: Colors.white.withValues(alpha: 0.03),
               borderRadius: BorderRadius.circular(40),
               border: Border.all(
-                color: Colors.white.withOpacity(0.08),
+                color: Colors.white.withValues(alpha: 0.08),
                 width: 1,
               ),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                _buildMobileNavItem(context, Icons.dashboard_rounded, 'Dashboard', 0),
-                _buildMobileNavItem(context, Icons.shopping_bag_rounded, 'Orders', 1),
-                _buildMobileNavItem(context, Icons.people_rounded, 'Customers', 2),
-                _buildMobileNavItem(context, Icons.menu_rounded, 'More', 4),
+                Flexible(
+                  child: _buildMobileNavItem(
+                    context,
+                    Icons.dashboard_rounded,
+                    'Dashboard',
+                    0,
+                  ),
+                ),
+                Flexible(
+                  child: _buildMobileNavItem(
+                    context,
+                    Icons.shopping_bag_rounded,
+                    'Orders',
+                    1,
+                  ),
+                ),
+                Flexible(
+                  child: _buildMobileNavItem(
+                    context,
+                    Icons.people_rounded,
+                    'Customers',
+                    2,
+                  ),
+                ),
+                Flexible(
+                  child: _buildMobileNavItem(
+                    context,
+                    Icons.menu_rounded,
+                    'More',
+                    4,
+                  ),
+                ),
               ],
             ),
           ),
@@ -279,7 +325,12 @@ class CramaScaffold extends StatelessWidget {
     );
   }
 
-  Widget _buildMobileNavItem(BuildContext context, IconData icon, String label, int index) {
+  Widget _buildMobileNavItem(
+    BuildContext context,
+    IconData icon,
+    String label,
+    int index,
+  ) {
     final isActive = navigationShell.currentIndex == index;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -297,7 +348,9 @@ class CramaScaffold extends StatelessWidget {
           vertical: 12.0,
         ),
         decoration: BoxDecoration(
-          color: isActive ? CramaColors.tertiary.withOpacity(0.15) : Colors.transparent,
+          color: isActive
+              ? CramaColors.tertiary.withValues(alpha: 0.15)
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(100),
         ),
         child: Row(
@@ -307,29 +360,40 @@ class CramaScaffold extends StatelessWidget {
               duration: const Duration(milliseconds: 300),
               child: Icon(
                 icon,
-                color: isActive ? CramaColors.tertiary : Colors.white.withOpacity(0.5),
+                color: isActive
+                    ? CramaColors.tertiary
+                    : Colors.white.withValues(alpha: 0.5),
                 size: isActive ? 26 : 24,
                 shadows: isActive
-                    ? [Shadow(color: CramaColors.tertiary.withOpacity(0.5), blurRadius: 12)]
+                    ? [
+                        Shadow(
+                          color: CramaColors.tertiary.withValues(alpha: 0.5),
+                          blurRadius: 12,
+                        ),
+                      ]
                     : [],
               ),
             ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeInOut,
-              child: SizedBox(
-                width: isActive ? null : 0,
-                child: Padding(
-                  padding: isActive ? const EdgeInsets.only(left: 8.0) : EdgeInsets.zero,
-                  child: Text(
-                    label,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: CramaColors.tertiary,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.5,
+            Flexible(
+              child: AnimatedSize(
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeInOut,
+                child: SizedBox(
+                  width: isActive ? null : 0,
+                  child: Padding(
+                    padding: isActive
+                        ? const EdgeInsets.only(left: 8.0)
+                        : EdgeInsets.zero,
+                    child: Text(
+                      label,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: CramaColors.tertiary,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.5,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.clip,
                   ),
                 ),
               ),

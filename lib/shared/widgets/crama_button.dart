@@ -33,7 +33,7 @@ class _CramaButtonState extends State<CramaButton> {
   @override
   Widget build(BuildContext context) {
     final double borderRadius = widget.isPill ? 9999.0 : 16.0;
-    
+
     Widget buttonContent = Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -42,7 +42,9 @@ class _CramaButtonState extends State<CramaButton> {
           Icon(
             widget.icon,
             size: 20,
-            color: widget.type == CramaButtonType.primary ? Colors.white : CramaColors.onSurface,
+            color: widget.type == CramaButtonType.primary
+                ? Colors.white
+                : CramaColors.onSurface,
           ),
           const SizedBox(width: 12),
         ],
@@ -50,7 +52,9 @@ class _CramaButtonState extends State<CramaButton> {
           widget.label,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             fontWeight: FontWeight.w600,
-            color: widget.type == CramaButtonType.primary ? Colors.white : CramaColors.onSurface,
+            color: widget.type == CramaButtonType.primary
+                ? Colors.white
+                : CramaColors.onSurface,
           ),
         ),
       ],
@@ -67,13 +71,19 @@ class _CramaButtonState extends State<CramaButton> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: _isHovered 
-                ? [CramaColors.surfaceTint, const Color(0xFF8C8A8B)] // Lighter silver-to-charcoal
-                : [CramaColors.surfaceTint, const Color(0xFF5F5E5F)], // Silver to charcoal
+            colors: _isHovered
+                ? [
+                    CramaColors.surfaceTint,
+                    const Color(0xFF8C8A8B),
+                  ] // Lighter silver-to-charcoal
+                : [
+                    CramaColors.surfaceTint,
+                    const Color(0xFF5F5E5F),
+                  ], // Silver to charcoal
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.black.withValues(alpha: 0.4),
               blurRadius: 16,
               offset: const Offset(0, 8),
             ),
@@ -96,8 +106,8 @@ class _CramaButtonState extends State<CramaButton> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Colors.white.withOpacity(0.15),
-                  Colors.white.withOpacity(0.02),
+                  Colors.white.withValues(alpha: 0.15),
+                  Colors.white.withValues(alpha: 0.02),
                 ],
               ),
               borderRadius: BorderRadius.circular(borderRadius),
@@ -106,7 +116,9 @@ class _CramaButtonState extends State<CramaButton> {
             child: Container(
               padding: widget.padding,
               decoration: BoxDecoration(
-                color: _isHovered ? Colors.white.withOpacity(0.05) : Colors.transparent,
+                color: _isHovered
+                    ? Colors.white.withValues(alpha: 0.05)
+                    : Colors.transparent,
                 borderRadius: BorderRadius.circular(borderRadius - 1),
               ),
               child: buttonContent,
@@ -120,10 +132,7 @@ class _CramaButtonState extends State<CramaButton> {
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
       cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: widget.onPressed,
-        child: decoratedButton,
-      ),
+      child: GestureDetector(onTap: widget.onPressed, child: decoratedButton),
     );
   }
 }

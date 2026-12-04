@@ -1,7 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../../../core/theme/crama_colors.dart';
-import '../../../../shared/widgets/crama_card.dart';
 
 class UniversalSearchScreen extends StatelessWidget {
   const UniversalSearchScreen({super.key});
@@ -17,11 +16,11 @@ class UniversalSearchScreen extends StatelessWidget {
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 32, sigmaY: 32),
               child: Container(
-                color: CramaColors.background.withOpacity(0.95),
+                color: CramaColors.background.withValues(alpha: 0.95),
               ),
             ),
           ),
-          
+
           SafeArea(
             child: Center(
               child: ConstrainedBox(
@@ -31,7 +30,10 @@ class UniversalSearchScreen extends StatelessWidget {
                     _buildSearchHeader(context),
                     Expanded(
                       child: SingleChildScrollView(
-                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 24,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
@@ -61,15 +63,22 @@ class UniversalSearchScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: Colors.white.withOpacity(0.05))),
+        border: Border(
+          bottom: BorderSide(color: Colors.white.withValues(alpha: 0.05)),
+        ),
       ),
       child: Container(
         height: 64,
         decoration: BoxDecoration(
-          color: const Color(0xFF0A0A0B).withOpacity(0.8),
+          color: const Color(0xFF0A0A0B).withValues(alpha: 0.8),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.white.withOpacity(0.1)),
-          boxShadow: [BoxShadow(color: CramaColors.tertiary.withOpacity(0.1), blurRadius: 15)],
+          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+          boxShadow: [
+            BoxShadow(
+              color: CramaColors.tertiary.withValues(alpha: 0.1),
+              blurRadius: 15,
+            ),
+          ],
         ),
         child: Row(
           children: [
@@ -79,11 +88,14 @@ class UniversalSearchScreen extends StatelessWidget {
             Expanded(
               child: TextField(
                 autofocus: true,
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: CramaColors.primary, fontSize: 20),
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: CramaColors.primary,
+                  fontSize: 20,
+                ),
                 decoration: InputDecoration(
                   hintText: 'Search everything...',
                   hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: CramaColors.onSurfaceVariant.withOpacity(0.5),
+                    color: CramaColors.onSurfaceVariant.withValues(alpha: 0.5),
                     fontSize: 20,
                   ),
                   border: InputBorder.none,
@@ -96,13 +108,23 @@ class UniversalSearchScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: CramaColors.surfaceVariant,
                 borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: CramaColors.outlineVariant.withOpacity(0.3)),
+                border: Border.all(
+                  color: CramaColors.outlineVariant.withValues(alpha: 0.3),
+                ),
               ),
-              child: Text('⌘ K', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant)),
+              child: Text(
+                '⌘ K',
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: CramaColors.onSurfaceVariant,
+                ),
+              ),
             ),
             const SizedBox(width: 12),
             IconButton(
-              icon: const Icon(Icons.close_rounded, color: CramaColors.onSurfaceVariant),
+              icon: const Icon(
+                Icons.close_rounded,
+                color: CramaColors.onSurfaceVariant,
+              ),
               onPressed: () => Navigator.of(context).pop(),
             ),
             const SizedBox(width: 12),
@@ -116,7 +138,13 @@ class UniversalSearchScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('RECENT', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant, letterSpacing: 2)),
+        Text(
+          'RECENT',
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+            color: CramaColors.onSurfaceVariant,
+            letterSpacing: 2,
+          ),
+        ),
         const SizedBox(height: 16),
         Wrap(
           spacing: 12,
@@ -136,14 +164,23 @@ class UniversalSearchScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.history_rounded, size: 14, color: CramaColors.onSurface.withOpacity(0.5)),
+          Icon(
+            Icons.history_rounded,
+            size: 14,
+            color: CramaColors.onSurface.withValues(alpha: 0.5),
+          ),
           const SizedBox(width: 8),
-          Text(label, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 14)),
+          Text(
+            label,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(fontSize: 14),
+          ),
         ],
       ),
     );
@@ -153,10 +190,15 @@ class UniversalSearchScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: CramaColors.primaryContainer.withOpacity(0.8),
+        color: CramaColors.primaryContainer.withValues(alpha: 0.8),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
-        boxShadow: [BoxShadow(color: CramaColors.tertiary.withOpacity(0.15), blurRadius: 40)],
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        boxShadow: [
+          BoxShadow(
+            color: CramaColors.tertiary.withValues(alpha: 0.15),
+            blurRadius: 40,
+          ),
+        ],
       ),
       child: Stack(
         children: [
@@ -169,7 +211,10 @@ class UniversalSearchScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
-                  colors: [CramaColors.tertiary.withOpacity(0.2), Colors.transparent],
+                  colors: [
+                    CramaColors.tertiary.withValues(alpha: 0.2),
+                    Colors.transparent,
+                  ],
                 ),
               ),
             ),
@@ -184,18 +229,38 @@ class UniversalSearchScreen extends StatelessWidget {
                     height: 32,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: CramaColors.tertiary.withOpacity(0.2),
+                      color: CramaColors.tertiary.withValues(alpha: 0.2),
                     ),
-                    child: const Icon(Icons.psychology_rounded, size: 18, color: CramaColors.tertiary),
+                    child: const Icon(
+                      Icons.psychology_rounded,
+                      size: 18,
+                      color: CramaColors.tertiary,
+                    ),
                   ),
                   const SizedBox(width: 12),
-                  Text('AI INTELLIGENCE', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary, letterSpacing: 2)),
+                  Text(
+                    'AI INTELLIGENCE',
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: CramaColors.tertiary,
+                      letterSpacing: 2,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 16),
-              Text('"Find all overdue velvet orders from last season"', style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: CramaColors.primary)),
+              Text(
+                '"Find all overdue velvet orders from last season"',
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(color: CramaColors.primary),
+              ),
               const SizedBox(height: 8),
-              Text('Searching across 12 orders, 4 clients, and inventory...', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant.withOpacity(0.8))),
+              Text(
+                'Searching across 12 orders, 4 clients, and inventory...',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: CramaColors.onSurfaceVariant.withValues(alpha: 0.8),
+                ),
+              ),
             ],
           ),
         ],
@@ -210,8 +275,19 @@ class UniversalSearchScreen extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('CLIENTS', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant, letterSpacing: 2)),
-            Text('2 found', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant.withOpacity(0.5))),
+            Text(
+              'CLIENTS',
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: CramaColors.onSurfaceVariant,
+                letterSpacing: 2,
+              ),
+            ),
+            Text(
+              '2 found',
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: CramaColors.onSurfaceVariant.withValues(alpha: 0.5),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 8),
@@ -228,12 +304,16 @@ class UniversalSearchScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildClientItem(BuildContext context, String name, String tag, String details, String avatarUrl) {
+  Widget _buildClientItem(
+    BuildContext context,
+    String name,
+    String tag,
+    String details,
+    String avatarUrl,
+  ) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
       child: Row(
         children: [
           Container(
@@ -241,8 +321,11 @@ class UniversalSearchScreen extends StatelessWidget {
             height: 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: Colors.white.withOpacity(0.1)),
-              image: DecorationImage(image: NetworkImage(avatarUrl), fit: BoxFit.cover),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+              image: DecorationImage(
+                image: NetworkImage(avatarUrl),
+                fit: BoxFit.cover,
+              ),
             ),
           ),
           const SizedBox(width: 16),
@@ -252,24 +335,50 @@ class UniversalSearchScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text(name, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.primary)),
+                    Text(
+                      name,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: CramaColors.primary,
+                      ),
+                    ),
                     const SizedBox(width: 8),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
-                        border: Border.all(color: CramaColors.tertiary.withOpacity(0.3)),
+                        border: Border.all(
+                          color: CramaColors.tertiary.withValues(alpha: 0.3),
+                        ),
                         borderRadius: BorderRadius.circular(100),
                       ),
-                      child: Text(tag, style: TextStyle(fontSize: 10, color: CramaColors.tertiary, letterSpacing: 1.5, fontWeight: FontWeight.bold)),
+                      child: Text(
+                        tag,
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: CramaColors.tertiary,
+                          letterSpacing: 1.5,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 4),
-                Text(details, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: CramaColors.onSurfaceVariant)),
+                Text(
+                  details,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: CramaColors.onSurfaceVariant,
+                  ),
+                ),
               ],
             ),
           ),
-          const Icon(Icons.chevron_right_rounded, color: CramaColors.onSurfaceVariant),
+          const Icon(
+            Icons.chevron_right_rounded,
+            color: CramaColors.onSurfaceVariant,
+          ),
         ],
       ),
     );
@@ -277,15 +386,26 @@ class UniversalSearchScreen extends StatelessWidget {
 
   Widget _buildOrdersResults(BuildContext context) {
     final isDesktop = MediaQuery.of(context).size.width > 600;
-    
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('ORDERS', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant, letterSpacing: 2)),
-            Text('3 found', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant.withOpacity(0.5))),
+            Text(
+              'ORDERS',
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: CramaColors.onSurfaceVariant,
+                letterSpacing: 2,
+              ),
+            ),
+            Text(
+              '3 found',
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: CramaColors.onSurfaceVariant.withValues(alpha: 0.5),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 8),
@@ -302,7 +422,8 @@ class UniversalSearchScreen extends StatelessWidget {
                 'Midnight Velvet Tuxedo',
                 'In Production',
                 CramaColors.tertiary,
-                imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBFMsej5777Tj0nyqXtJq_6y4RL4DMF5pRXv07qaLMP4YQhr96BwrlR7GIlqbzbnk_XQaPKWbNUCQ9I-URR14oBxFk3lLDkyRJ4qDkg_rMLPuP-B8tiQP4hG1vgFVX7C9MpklZVH-RnxVlJ1VvkouNzRCb70b9yIU90U-HyLMLeJi3YLYRCPhHy66QAPvJEp9fGJKEPsjmuTZGh69P6kpuPypfYeniIwsIPutLbIznCTwIx-sdw_6ue',
+                imageUrl:
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuBFMsej5777Tj0nyqXtJq_6y4RL4DMF5pRXv07qaLMP4YQhr96BwrlR7GIlqbzbnk_XQaPKWbNUCQ9I-URR14oBxFk3lLDkyRJ4qDkg_rMLPuP-B8tiQP4hG1vgFVX7C9MpklZVH-RnxVlJ1VvkouNzRCb70b9yIU90U-HyLMLeJi3YLYRCPhHy66QAPvJEp9fGJKEPsjmuTZGh69P6kpuPypfYeniIwsIPutLbIznCTwIx-sdw_6ue',
               ),
             ),
             SizedBox(width: isDesktop ? 16 : 0, height: isDesktop ? 0 : 16),
@@ -323,13 +444,21 @@ class UniversalSearchScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildOrderCard(BuildContext context, String id, String title, String status, Color statusColor, {String? imageUrl, IconData? icon}) {
+  Widget _buildOrderCard(
+    BuildContext context,
+    String id,
+    String title,
+    String status,
+    Color statusColor, {
+    String? imageUrl,
+    IconData? icon,
+  }) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: CramaColors.primaryContainer.withOpacity(0.8),
+        color: CramaColors.primaryContainer.withValues(alpha: 0.8),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
       ),
       child: Row(
         children: [
@@ -339,19 +468,42 @@ class UniversalSearchScreen extends StatelessWidget {
             decoration: BoxDecoration(
               color: CramaColors.surfaceVariant,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.white.withOpacity(0.1)),
-              image: imageUrl != null ? DecorationImage(image: NetworkImage(imageUrl), fit: BoxFit.cover) : null,
+              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+              image: imageUrl != null
+                  ? DecorationImage(
+                      image: NetworkImage(imageUrl),
+                      fit: BoxFit.cover,
+                    )
+                  : null,
             ),
-            child: icon != null ? Icon(icon, color: CramaColors.onSurfaceVariant.withOpacity(0.5)) : null,
+            child: icon != null
+                ? Icon(
+                    icon,
+                    color: CramaColors.onSurfaceVariant.withValues(alpha: 0.5),
+                  )
+                : null,
           ),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(id, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: CramaColors.onSurfaceVariant, fontSize: 12)),
+                Text(
+                  id,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: CramaColors.onSurfaceVariant,
+                    fontSize: 12,
+                  ),
+                ),
                 const SizedBox(height: 4),
-                Text(title, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.primary), maxLines: 1, overflow: TextOverflow.ellipsis),
+                Text(
+                  title,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: CramaColors.primary),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 const SizedBox(height: 8),
                 Row(
                   children: [
@@ -364,7 +516,13 @@ class UniversalSearchScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Text(status, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: CramaColors.onSurfaceVariant, fontSize: 12)),
+                    Text(
+                      status,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: CramaColors.onSurfaceVariant,
+                        fontSize: 12,
+                      ),
+                    ),
                   ],
                 ),
               ],

@@ -76,7 +76,9 @@ class _CramaOrderCardState extends State<CramaOrderCard> {
           onTap: widget.onTap,
           child: Flex(
             direction: isDesktop ? Axis.horizontal : Axis.vertical,
-            crossAxisAlignment: isDesktop ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+            crossAxisAlignment: isDesktop
+                ? CrossAxisAlignment.center
+                : CrossAxisAlignment.start,
             children: [
               // Customer & Item Info
               Expanded(
@@ -91,49 +93,67 @@ class _CramaOrderCardState extends State<CramaOrderCard> {
                         children: [
                           Text(
                             widget.orderId,
-                            style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                              fontSize: 20,
-                              color: CramaColors.onBackground,
-                            ),
+                            style: Theme.of(context).textTheme.displaySmall
+                                ?.copyWith(
+                                  fontSize: 20,
+                                  color: CramaColors.onBackground,
+                                ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             '${widget.customerName} • ${widget.itemDescription}',
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: CramaColors.onSurfaceVariant,
-                            ),
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(color: CramaColors.onSurfaceVariant),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                           const SizedBox(height: 12),
-                          Row(
+                          Wrap(
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 12,
+                            runSpacing: 8,
                             children: [
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(100),
                                   border: Border.all(color: _statusColor),
                                 ),
                                 child: Text(
                                   _statusText,
-                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                                    color: _statusColor,
-                                    letterSpacing: 1.2,
-                                  ),
+                                  style: Theme.of(context).textTheme.labelSmall
+                                      ?.copyWith(
+                                        color: _statusColor,
+                                        letterSpacing: 1.2,
+                                      ),
                                 ),
                               ),
-                              const SizedBox(width: 12),
-                              Icon(Icons.calendar_today_rounded, size: 14, color: CramaColors.onSurfaceVariant),
-                              const SizedBox(width: 4),
-                              Flexible(
-                                child: Text(
-                                  widget.date,
-                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(
+                                    Icons.calendar_today_rounded,
+                                    size: 14,
                                     color: CramaColors.onSurfaceVariant,
-                                    fontWeight: FontWeight.normal,
                                   ),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                                  const SizedBox(width: 4),
+                                  Flexible(
+                                    child: Text(
+                                      widget.date,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall
+                                          ?.copyWith(
+                                            color: CramaColors.onSurfaceVariant,
+                                            fontWeight: FontWeight.normal,
+                                          ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
@@ -159,15 +179,35 @@ class _CramaOrderCardState extends State<CramaOrderCard> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('TOTAL', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant)),
-                            Text('\$${widget.total.toStringAsFixed(0)}', style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: _statusColor)),
+                            Text(
+                              'TOTAL',
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(
+                                    color: CramaColors.onSurfaceVariant,
+                                  ),
+                            ),
+                            Text(
+                              '\$${widget.total.toStringAsFixed(0)}',
+                              style: Theme.of(context).textTheme.bodyLarge
+                                  ?.copyWith(color: _statusColor),
+                            ),
                           ],
                         ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            Text('BALANCE', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant)),
-                            Text('\$${widget.balance.toStringAsFixed(0)}', style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: _statusColor)),
+                            Text(
+                              'BALANCE',
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(
+                                    color: CramaColors.onSurfaceVariant,
+                                  ),
+                            ),
+                            Text(
+                              '\$${widget.balance.toStringAsFixed(0)}',
+                              style: Theme.of(context).textTheme.bodyLarge
+                                  ?.copyWith(color: _statusColor),
+                            ),
                           ],
                         ),
                       ],
@@ -189,7 +229,7 @@ class _CramaOrderCardState extends State<CramaOrderCard> {
                               borderRadius: BorderRadius.circular(4),
                               boxShadow: [
                                 BoxShadow(
-                                  color: _statusColor.withOpacity(0.5),
+                                  color: _statusColor.withValues(alpha: 0.5),
                                   blurRadius: 10,
                                 ),
                               ],
@@ -201,11 +241,25 @@ class _CramaOrderCardState extends State<CramaOrderCard> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(widget.progressLabel, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant, fontSize: 10)),
-                          Text('${(widget.progressPercent * 100).toInt()}%', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant, fontSize: 10)),
+                          Text(
+                            widget.progressLabel,
+                            style: Theme.of(context).textTheme.labelSmall
+                                ?.copyWith(
+                                  color: CramaColors.onSurfaceVariant,
+                                  fontSize: 10,
+                                ),
+                          ),
+                          Text(
+                            '${(widget.progressPercent * 100).toInt()}%',
+                            style: Theme.of(context).textTheme.labelSmall
+                                ?.copyWith(
+                                  color: CramaColors.onSurfaceVariant,
+                                  fontSize: 10,
+                                ),
+                          ),
                         ],
                       ),
-                    ]
+                    ],
                   ],
                 ),
               ),
@@ -216,9 +270,12 @@ class _CramaOrderCardState extends State<CramaOrderCard> {
                 AnimatedOpacity(
                   opacity: _isHovered ? 1.0 : 0.0,
                   duration: const Duration(milliseconds: 200),
-                  child: const Icon(Icons.chevron_right_rounded, color: CramaColors.primary),
+                  child: const Icon(
+                    Icons.chevron_right_rounded,
+                    color: CramaColors.primary,
+                  ),
                 ),
-              ]
+              ],
             ],
           ),
         ),
@@ -228,10 +285,26 @@ class _CramaOrderCardState extends State<CramaOrderCard> {
     if (isDelivered && !_isHovered) {
       return ColorFiltered(
         colorFilter: const ColorFilter.matrix([
-          0.2126, 0.7152, 0.0722, 0, 0,
-          0.2126, 0.7152, 0.0722, 0, 0,
-          0.2126, 0.7152, 0.0722, 0, 0,
-          0,      0,      0,      1, 0,
+          0.2126,
+          0.7152,
+          0.0722,
+          0,
+          0,
+          0.2126,
+          0.7152,
+          0.0722,
+          0,
+          0,
+          0.2126,
+          0.7152,
+          0.0722,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
         ]),
         child: cardContent,
       );
@@ -251,10 +324,12 @@ class _CramaOrderCardState extends State<CramaOrderCard> {
             height: 80,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withOpacity(0.1)),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
               color: CramaColors.surfaceVariant,
               image: const DecorationImage(
-                image: NetworkImage('https://lh3.googleusercontent.com/aida-public/AB6AXuC_eGJPAF9_2UnJmZv2ne661qMjNdjIchxLd6Z607KjCoDPzcxFg1nc5vLHVOm516HSQMMJyvpuQ6R-Lnves9lF7KilUdVI3D7tRKdhQPRzlYHDa8vD7Dk7JV6jrIrRL1Z0HNzZI5_AsB-F1MPgQN2wClNFuPX_lPVOsG5bw6OMsF05v2Zo5KTdvUzM96gGIXqBtKsvi5DkS9fHV5EAYDKLBE32If026hJg5CZ5yFgkZ9vNqZFrkquW'),
+                image: NetworkImage(
+                  'https://lh3.googleusercontent.com/aida-public/AB6AXuC_eGJPAF9_2UnJmZv2ne661qMjNdjIchxLd6Z607KjCoDPzcxFg1nc5vLHVOm516HSQMMJyvpuQ6R-Lnves9lF7KilUdVI3D7tRKdhQPRzlYHDa8vD7Dk7JV6jrIrRL1Z0HNzZI5_AsB-F1MPgQN2wClNFuPX_lPVOsG5bw6OMsF05v2Zo5KTdvUzM96gGIXqBtKsvi5DkS9fHV5EAYDKLBE32If026hJg5CZ5yFgkZ9vNqZFrkquW',
+                ),
                 fit: BoxFit.cover,
               ),
             ),
@@ -267,9 +342,14 @@ class _CramaOrderCardState extends State<CramaOrderCard> {
               height: 40,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFF0D1C2D), width: 2), // Match surface-container-low roughly
+                border: Border.all(
+                  color: const Color(0xFF0D1C2D),
+                  width: 2,
+                ), // Match surface-container-low roughly
                 image: const DecorationImage(
-                  image: NetworkImage('https://lh3.googleusercontent.com/aida-public/AB6AXuB9hVneyrR2J3DdEbFF3XH87watCDCiutUh3nqgKnCKhl_bFfjLmqBtl0mc6kzzBGTB61V2nAM6dWQNLO5gf7SSiTzfp0aOk7eYCPLO9RWwvf3SpxcfxJTWGbStcoEcB11unMuoNQV0baoPZQR19xuK8l95ksPyOvtvugd7faxCuSbfVRgVtqYPAnTUsWeXMaC9UFNhthuzkBuctrnIDUiLvEulqsI5JhmhCg6QBgcWMcZSbi6dNEv-'),
+                  image: NetworkImage(
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuB9hVneyrR2J3DdEbFF3XH87watCDCiutUh3nqgKnCKhl_bFfjLmqBtl0mc6kzzBGTB61V2nAM6dWQNLO5gf7SSiTzfp0aOk7eYCPLO9RWwvf3SpxcfxJTWGbStcoEcB11unMuoNQV0baoPZQR19xuK8l95ksPyOvtvugd7faxCuSbfVRgVtqYPAnTUsWeXMaC9UFNhthuzkBuctrnIDUiLvEulqsI5JhmhCg6QBgcWMcZSbi6dNEv-',
+                  ),
                   fit: BoxFit.cover,
                 ),
               ),

@@ -83,7 +83,7 @@ class PricingScreen extends StatelessWidget {
   }
 
   Widget _buildPricingCards(BuildContext context, bool isDesktop) {
-    return Flex(
+    final flex = Flex(
       direction: isDesktop ? Axis.horizontal : Axis.vertical,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -145,6 +145,11 @@ class PricingScreen extends StatelessWidget {
         ),
       ],
     );
+
+    if (isDesktop) {
+      return IntrinsicHeight(child: flex);
+    }
+    return flex;
   }
 
   Widget _buildPricingCard({
@@ -223,9 +228,11 @@ class PricingScreen extends StatelessWidget {
                                 size: 16,
                               ),
                               const SizedBox(width: 12),
-                              Text(
-                                f,
-                                style: Theme.of(context).textTheme.bodyMedium,
+                              Expanded(
+                                child: Text(
+                                  f,
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
                               ),
                             ],
                           ),
@@ -249,10 +256,12 @@ class PricingScreen extends StatelessWidget {
                         : null,
                     color: isPrimary
                         ? null
-                        : CramaColors.surfaceVariant.withOpacity(0.3),
+                        : CramaColors.surfaceVariant.withValues(alpha: 0.3),
                     border: isPrimary
                         ? null
-                        : Border.all(color: Colors.white.withOpacity(0.1)),
+                        : Border.all(
+                            color: Colors.white.withValues(alpha: 0.1),
+                          ),
                   ),
                   child: Center(
                     child: Text(
@@ -298,11 +307,12 @@ class PricingScreen extends StatelessWidget {
   }
 
   Widget _buildTrustBadges(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 32,
+      runSpacing: 16,
       children: [
         _buildBadge(context, Icons.lock_rounded, 'Secure Encryption'),
-        const SizedBox(width: 32),
         _buildBadge(context, Icons.cloud_sync_rounded, 'Cloud Sync'),
       ],
     );
@@ -312,11 +322,12 @@ class PricingScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: CramaColors.surface.withOpacity(0.3),
+        color: CramaColors.surface.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
       ),
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 14, color: CramaColors.tertiary),
           const SizedBox(width: 8),

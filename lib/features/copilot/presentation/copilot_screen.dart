@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/crama_colors.dart';
-import '../../../../shared/widgets/crama_card.dart';
 
 class CopilotScreen extends StatelessWidget {
   const CopilotScreen({super.key});
@@ -24,14 +23,14 @@ class CopilotScreen extends StatelessWidget {
                     const Color(0xFF02080E),
                     const Color(0xFF050F19),
                     const Color(0xFF0A1624),
-                    CramaColors.tertiary.withOpacity(0.05),
+                    CramaColors.tertiary.withValues(alpha: 0.05),
                   ],
                   stops: const [0.0, 0.4, 0.8, 1.0],
                 ),
               ),
             ),
           ),
-          
+
           Row(
             children: [
               if (isDesktop) _buildSideNav(context),
@@ -45,12 +44,26 @@ class CopilotScreen extends StatelessWidget {
                       right: 0,
                       child: Center(
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF0A0A0B).withOpacity(0.8),
+                            color: const Color(
+                              0xFF0A0A0B,
+                            ).withValues(alpha: 0.8),
                             borderRadius: BorderRadius.circular(100),
-                            border: Border.all(color: Colors.white.withOpacity(0.1)),
-                            boxShadow: [BoxShadow(color: CramaColors.tertiary.withOpacity(0.15), blurRadius: 40)],
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.1),
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: CramaColors.tertiary.withValues(
+                                  alpha: 0.15,
+                                ),
+                                blurRadius: 40,
+                              ),
+                            ],
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -61,22 +74,48 @@ class CopilotScreen extends StatelessWidget {
                                 decoration: const BoxDecoration(
                                   shape: BoxShape.circle,
                                   color: CramaColors.tertiary,
-                                  boxShadow: [BoxShadow(color: CramaColors.tertiary, blurRadius: 8)],
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: CramaColors.tertiary,
+                                      blurRadius: 8,
+                                    ),
+                                  ],
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              Flexible(child: Text('Core Intelligence Active', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary), overflow: TextOverflow.ellipsis)),
+                              Flexible(
+                                child: Text(
+                                  'Core Intelligence Active',
+                                  style: Theme.of(context).textTheme.labelSmall
+                                      ?.copyWith(color: CramaColors.tertiary),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
                               const Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 8.0),
-                                child: Text('•', style: TextStyle(color: CramaColors.onSurfaceVariant)),
+                                child: Text(
+                                  '•',
+                                  style: TextStyle(
+                                    color: CramaColors.onSurfaceVariant,
+                                  ),
+                                ),
                               ),
-                              Flexible(child: Text('Context: Global Boutique Data', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant), overflow: TextOverflow.ellipsis)),
+                              Flexible(
+                                child: Text(
+                                  'Context: Global Boutique Data',
+                                  style: Theme.of(context).textTheme.labelSmall
+                                      ?.copyWith(
+                                        color: CramaColors.onSurfaceVariant,
+                                      ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
                             ],
                           ),
                         ),
                       ),
                     ),
-                    
+
                     // Chat Feed
                     Positioned.fill(
                       child: SingleChildScrollView(
@@ -94,7 +133,10 @@ class CopilotScreen extends StatelessWidget {
                               children: [
                                 _buildWelcomeMessage(context),
                                 const SizedBox(height: 32),
-                                _buildUserMessage(context, 'Can you give me a quick rundown of yesterday\'s performance for the Silk collection? Also, any insights on Elena\'s recent purchases?'),
+                                _buildUserMessage(
+                                  context,
+                                  'Can you give me a quick rundown of yesterday\'s performance for the Silk collection? Also, any insights on Elena\'s recent purchases?',
+                                ),
                                 const SizedBox(height: 24),
                                 _buildAIMessage(context),
                                 const SizedBox(height: 16),
@@ -105,7 +147,7 @@ class CopilotScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    
+
                     // Floating Input Bar
                     Positioned(
                       bottom: isDesktop ? 48 : 96,
@@ -115,35 +157,64 @@ class CopilotScreen extends StatelessWidget {
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 800),
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 20.0,
+                            ),
                             child: Container(
                               height: 56,
                               decoration: BoxDecoration(
-                                color: const Color(0xFF0A0A0B).withOpacity(0.8),
+                                color: const Color(
+                                  0xFF0A0A0B,
+                                ).withValues(alpha: 0.8),
                                 borderRadius: BorderRadius.circular(100),
-                                border: Border.all(color: Colors.white.withOpacity(0.1)),
-                                boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 20)],
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: 0.1),
+                                ),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Colors.black45,
+                                    blurRadius: 20,
+                                  ),
+                                ],
                               ),
                               child: Row(
                                 children: [
                                   const SizedBox(width: 8),
                                   IconButton(
-                                    icon: const Icon(Icons.add_circle_outline_rounded, color: CramaColors.onSurfaceVariant),
+                                    icon: const Icon(
+                                      Icons.add_circle_outline_rounded,
+                                      color: CramaColors.onSurfaceVariant,
+                                    ),
                                     onPressed: () {},
                                   ),
                                   Expanded(
                                     child: TextField(
-                                      style: Theme.of(context).textTheme.bodyMedium,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.bodyMedium,
                                       decoration: InputDecoration(
                                         hintText: 'Ask Copilot anything...',
-                                        hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant.withOpacity(0.5)),
+                                        hintStyle: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium
+                                            ?.copyWith(
+                                              color: CramaColors
+                                                  .onSurfaceVariant
+                                                  .withValues(alpha: 0.5),
+                                            ),
                                         border: InputBorder.none,
-                                        contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                                        contentPadding:
+                                            const EdgeInsets.symmetric(
+                                              horizontal: 8,
+                                            ),
                                       ),
                                     ),
                                   ),
                                   IconButton(
-                                    icon: const Icon(Icons.mic_rounded, color: CramaColors.tertiary),
+                                    icon: const Icon(
+                                      Icons.mic_rounded,
+                                      color: CramaColors.tertiary,
+                                    ),
                                     onPressed: () {},
                                   ),
                                   Container(
@@ -151,14 +222,25 @@ class CopilotScreen extends StatelessWidget {
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       gradient: const LinearGradient(
-                                        colors: [CramaColors.surfaceTint, CramaColors.surfaceVariant],
+                                        colors: [
+                                          CramaColors.surfaceTint,
+                                          CramaColors.surfaceVariant,
+                                        ],
                                         begin: Alignment.topLeft,
                                         end: Alignment.bottomRight,
                                       ),
-                                      border: Border.all(color: Colors.white.withOpacity(0.1)),
+                                      border: Border.all(
+                                        color: Colors.white.withValues(
+                                          alpha: 0.1,
+                                        ),
+                                      ),
                                     ),
                                     child: IconButton(
-                                      icon: const Icon(Icons.send_rounded, size: 18, color: CramaColors.onSurface),
+                                      icon: const Icon(
+                                        Icons.send_rounded,
+                                        size: 18,
+                                        color: CramaColors.onSurface,
+                                      ),
                                       onPressed: () {},
                                     ),
                                   ),
@@ -174,7 +256,7 @@ class CopilotScreen extends StatelessWidget {
               ),
             ],
           ),
-          
+
           if (!isDesktop) _buildMobileHeader(context),
         ],
       ),
@@ -185,8 +267,10 @@ class CopilotScreen extends StatelessWidget {
     return Container(
       width: 280,
       decoration: BoxDecoration(
-        color: CramaColors.surfaceContainerLowest.withOpacity(0.9),
-        border: Border(right: BorderSide(color: Colors.white.withOpacity(0.05))),
+        color: CramaColors.surfaceContainerLowest.withValues(alpha: 0.9),
+        border: Border(
+          right: BorderSide(color: Colors.white.withValues(alpha: 0.05)),
+        ),
       ),
       padding: const EdgeInsets.symmetric(vertical: 32),
       child: Column(
@@ -201,17 +285,37 @@ class CopilotScreen extends StatelessWidget {
                   height: 40,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: const LinearGradient(colors: [CramaColors.surfaceBright, CramaColors.surfaceContainer]),
-                    border: Border.all(color: Colors.white.withOpacity(0.1)),
+                    gradient: const LinearGradient(
+                      colors: [
+                        CramaColors.surfaceBright,
+                        CramaColors.surfaceContainer,
+                      ],
+                    ),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.1),
+                    ),
                   ),
-                  child: const Icon(Icons.account_circle_rounded, color: CramaColors.primary),
+                  child: const Icon(
+                    Icons.account_circle_rounded,
+                    color: CramaColors.primary,
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('CRAMA', style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 24)),
-                    Text('Boutique User', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant)),
+                    Text(
+                      'CRAMA',
+                      style: Theme.of(
+                        context,
+                      ).textTheme.displaySmall?.copyWith(fontSize: 24),
+                    ),
+                    Text(
+                      'Boutique User',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: CramaColors.onSurfaceVariant,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -219,31 +323,68 @@ class CopilotScreen extends StatelessWidget {
           ),
           const SizedBox(height: 48),
           _buildNavItem(context, Icons.grid_view_rounded, 'Workspace', false),
-          _buildNavItem(context, Icons.psychology_rounded, 'Intelligence', true),
+          _buildNavItem(
+            context,
+            Icons.psychology_rounded,
+            'Intelligence',
+            true,
+          ),
           _buildNavItem(context, Icons.storage_rounded, 'Storage', false),
           _buildNavItem(context, Icons.settings_rounded, 'Settings', false),
           const Spacer(),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Text('v1.0.4', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant.withOpacity(0.5))),
+            child: Text(
+              'v1.0.4',
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: CramaColors.onSurfaceVariant.withValues(alpha: 0.5),
+              ),
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildNavItem(BuildContext context, IconData icon, String label, bool isActive) {
+  Widget _buildNavItem(
+    BuildContext context,
+    IconData icon,
+    String label,
+    bool isActive,
+  ) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
       decoration: BoxDecoration(
-        color: isActive ? Colors.white.withOpacity(0.05) : Colors.transparent,
-        border: Border(left: BorderSide(color: isActive ? CramaColors.tertiary : Colors.transparent, width: 2)),
+        color: isActive
+            ? Colors.white.withValues(alpha: 0.05)
+            : Colors.transparent,
+        border: Border(
+          left: BorderSide(
+            color: isActive ? CramaColors.tertiary : Colors.transparent,
+            width: 2,
+          ),
+        ),
       ),
       child: Row(
         children: [
-          Icon(icon, color: isActive ? CramaColors.tertiary : CramaColors.onSurfaceVariant),
+          Icon(
+            icon,
+            color: isActive
+                ? CramaColors.tertiary
+                : CramaColors.onSurfaceVariant,
+          ),
           const SizedBox(width: 16),
-          Text(label, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: isActive ? CramaColors.tertiary : CramaColors.onSurfaceVariant)),
+          Expanded(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: isActive
+                    ? CramaColors.tertiary
+                    : CramaColors.onSurfaceVariant,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
         ],
       ),
     );
@@ -258,15 +399,25 @@ class CopilotScreen extends StatelessWidget {
         height: 64,
         padding: const EdgeInsets.symmetric(horizontal: 20),
         decoration: BoxDecoration(
-          color: CramaColors.surface.withOpacity(0.8),
-          border: Border(bottom: BorderSide(color: Colors.white.withOpacity(0.05))),
+          color: CramaColors.surface.withValues(alpha: 0.8),
+          border: Border(
+            bottom: BorderSide(color: Colors.white.withValues(alpha: 0.05)),
+          ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             const Icon(Icons.menu_rounded, color: CramaColors.onSurfaceVariant),
-            Text('CRAMA', style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 20)),
-            const Icon(Icons.account_circle_rounded, color: CramaColors.onSurfaceVariant),
+            Text(
+              'CRAMA',
+              style: Theme.of(
+                context,
+              ).textTheme.displaySmall?.copyWith(fontSize: 20),
+            ),
+            const Icon(
+              Icons.account_circle_rounded,
+              color: CramaColors.onSurfaceVariant,
+            ),
           ],
         ),
       ),
@@ -276,15 +427,26 @@ class CopilotScreen extends StatelessWidget {
   Widget _buildWelcomeMessage(BuildContext context) {
     return Column(
       children: [
-        const Icon(Icons.psychology_rounded, size: 48, color: CramaColors.tertiary),
+        const Icon(
+          Icons.psychology_rounded,
+          size: 48,
+          color: CramaColors.tertiary,
+        ),
         const SizedBox(height: 16),
-        Text('Boutique Copilot', style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 32)),
+        Text(
+          'Boutique Copilot',
+          style: Theme.of(
+            context,
+          ).textTheme.displaySmall?.copyWith(fontSize: 32),
+        ),
         const SizedBox(height: 8),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 400),
           child: Text(
             'I\'m analyzing your latest sales metrics and inventory levels. How can I assist with your boutique management today?',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: CramaColors.onSurfaceVariant,
+            ),
             textAlign: TextAlign.center,
           ),
         ),
@@ -297,7 +459,9 @@ class CopilotScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.7),
+          constraints: BoxConstraints(
+            maxWidth: MediaQuery.of(context).size.width * 0.7,
+          ),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             decoration: BoxDecoration(
@@ -308,14 +472,25 @@ class CopilotScreen extends StatelessWidget {
                 bottomRight: Radius.circular(24),
                 topRight: Radius.circular(4),
               ),
-              border: Border.all(color: Colors.white.withOpacity(0.05)),
-              boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 10, offset: Offset(0, 4))],
+              border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+              boxShadow: const [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 10,
+                  offset: Offset(0, 4),
+                ),
+              ],
             ),
             child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
           ),
         ),
         const SizedBox(height: 8),
-        Text('10:42 AM', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant)),
+        Text(
+          '10:42 AM',
+          style: Theme.of(
+            context,
+          ).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant),
+        ),
       ],
     );
   }
@@ -332,58 +507,90 @@ class CopilotScreen extends StatelessWidget {
               height: 24,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: CramaColors.tertiary.withOpacity(0.2),
-                border: Border.all(color: CramaColors.tertiary.withOpacity(0.3)),
+                color: CramaColors.tertiary.withValues(alpha: 0.2),
+                border: Border.all(
+                  color: CramaColors.tertiary.withValues(alpha: 0.3),
+                ),
               ),
-              child: const Icon(Icons.psychology_rounded, size: 14, color: CramaColors.tertiary),
+              child: const Icon(
+                Icons.psychology_rounded,
+                size: 14,
+                color: CramaColors.tertiary,
+              ),
             ),
             const SizedBox(width: 12),
-            Text('Copilot', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary)),
+            Text(
+              'Copilot',
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary),
+            ),
           ],
         ),
         const SizedBox(height: 8),
         ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * (isDesktop ? 0.7 : 0.95)),
+          constraints: BoxConstraints(
+            maxWidth:
+                MediaQuery.of(context).size.width * (isDesktop ? 0.7 : 0.95),
+          ),
           child: Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: const Color(0xFF0A0A0B).withOpacity(0.8),
+              color: const Color(0xFF0A0A0B).withValues(alpha: 0.8),
               borderRadius: const BorderRadius.only(
                 topRight: Radius.circular(24),
                 bottomLeft: Radius.circular(24),
                 bottomRight: Radius.circular(24),
                 topLeft: Radius.circular(4),
               ),
-              border: Border.all(color: Colors.white.withOpacity(0.08)),
-              boxShadow: [BoxShadow(color: CramaColors.tertiary.withOpacity(0.15), blurRadius: 40, offset: const Offset(0, 4))],
+              border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+              boxShadow: [
+                BoxShadow(
+                  color: CramaColors.tertiary.withValues(alpha: 0.15),
+                  blurRadius: 40,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Certainly. Here is the summary for the Silk collection yesterday, along with a business memory recall for Elena.',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.6),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(height: 1.6),
                 ),
                 const SizedBox(height: 24),
-                Flex(
-                  direction: isDesktop ? Axis.horizontal : Axis.vertical,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      flex: isDesktop ? 1 : 0,
-                      child: _buildKPICard(context),
-                    ),
-                    SizedBox(width: isDesktop ? 16 : 0, height: isDesktop ? 0 : 16),
-                    Expanded(
-                      flex: isDesktop ? 1 : 0,
-                      child: _buildMemoryCard(context),
-                    ),
-                  ],
+                Builder(
+                  builder: (context) {
+                    final cards = Flex(
+                      direction: isDesktop ? Axis.horizontal : Axis.vertical,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          flex: isDesktop ? 1 : 0,
+                          child: _buildKPICard(context),
+                        ),
+                        SizedBox(
+                          width: isDesktop ? 16 : 0,
+                          height: isDesktop ? 0 : 16,
+                        ),
+                        Expanded(
+                          flex: isDesktop ? 1 : 0,
+                          child: _buildMemoryCard(context),
+                        ),
+                      ],
+                    );
+                    return isDesktop ? IntrinsicHeight(child: cards) : cards;
+                  },
                 ),
                 const SizedBox(height: 24),
                 Text(
                   'Based on Elena\'s reservation, would you like me to draft a personalized follow-up invoice or check stock availability for complementary accessories?',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.6),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(height: 1.6),
                 ),
               ],
             ),
@@ -397,9 +604,9 @@ class CopilotScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: CramaColors.surfaceContainer.withOpacity(0.5),
+        color: CramaColors.surfaceContainer.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -409,26 +616,55 @@ class CopilotScreen extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.trending_up_rounded, size: 16, color: CramaColors.onSurfaceVariant),
+                  const Icon(
+                    Icons.trending_up_rounded,
+                    size: 16,
+                    color: CramaColors.onSurfaceVariant,
+                  ),
                   const SizedBox(width: 8),
-                  Text('SILK REV (24H)', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant, letterSpacing: 1.5)),
+                  Text(
+                    'SILK REV (24H)',
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: CramaColors.onSurfaceVariant,
+                      letterSpacing: 1.5,
+                    ),
+                  ),
                 ],
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: CramaColors.tertiary.withOpacity(0.1),
+                  color: CramaColors.tertiary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(100),
-                  border: Border.all(color: CramaColors.tertiary.withOpacity(0.2)),
+                  border: Border.all(
+                    color: CramaColors.tertiary.withValues(alpha: 0.2),
+                  ),
                 ),
-                child: Text('+14.2%', style: TextStyle(fontSize: 10, color: CramaColors.tertiary, fontWeight: FontWeight.bold)),
+                child: Text(
+                  '+14.2%',
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: CramaColors.tertiary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          Text('\$4,250', style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 32)),
+          Text(
+            '\$4,250',
+            style: Theme.of(
+              context,
+            ).textTheme.displaySmall?.copyWith(fontSize: 32),
+          ),
           const SizedBox(height: 4),
-          Text('12 items sold across 3 locations', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant)),
+          Text(
+            '12 items sold across 3 locations',
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: CramaColors.onSurfaceVariant,
+            ),
+          ),
         ],
       ),
     );
@@ -438,35 +674,70 @@ class CopilotScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: CramaColors.surfaceContainer.withOpacity(0.5),
+        color: CramaColors.surfaceContainer.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.memory_rounded, size: 16, color: CramaColors.tertiary),
+              const Icon(
+                Icons.memory_rounded,
+                size: 16,
+                color: CramaColors.tertiary,
+              ),
               const SizedBox(width: 8),
-              Text('BUSINESS MEMORY: ELENA V.', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary, letterSpacing: 1.5)),
+              Text(
+                'BUSINESS MEMORY: ELENA V.',
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: CramaColors.tertiary,
+                  letterSpacing: 1.5,
+                ),
+              ),
             ],
           ),
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 8.0),
             child: Divider(color: Colors.white10),
           ),
-          _buildMemoryRow(context, 'Last visit: ', '2 days ago', ' (Milan flagship)', CramaColors.surfaceTint),
+          _buildMemoryRow(
+            context,
+            'Last visit: ',
+            '2 days ago',
+            ' (Milan flagship)',
+            CramaColors.surfaceTint,
+          ),
           const SizedBox(height: 8),
-          _buildMemoryRow(context, 'Lifetime Value: ', '\$28,400', ' (VIP Tier)', CramaColors.surfaceTint),
+          _buildMemoryRow(
+            context,
+            'Lifetime Value: ',
+            '\$28,400',
+            ' (VIP Tier)',
+            CramaColors.surfaceTint,
+          ),
           const SizedBox(height: 8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(margin: const EdgeInsets.only(top: 6), width: 6, height: 6, decoration: const BoxDecoration(shape: BoxShape.circle, color: CramaColors.tertiary)),
+              Container(
+                margin: const EdgeInsets.only(top: 6),
+                width: 6,
+                height: 6,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: CramaColors.tertiary,
+                ),
+              ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text('Prefers evening wear; reserved a Silk Evening Gown.', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary)),
+                child: Text(
+                  'Prefers evening wear; reserved a Silk Evening Gown.',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary),
+                ),
               ),
             ],
           ),
@@ -475,11 +746,22 @@ class CopilotScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildMemoryRow(BuildContext context, String prefix, String highlight, String suffix, Color dotColor) {
+  Widget _buildMemoryRow(
+    BuildContext context,
+    String prefix,
+    String highlight,
+    String suffix,
+    Color dotColor,
+  ) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(margin: const EdgeInsets.only(top: 6), width: 6, height: 6, decoration: BoxDecoration(shape: BoxShape.circle, color: dotColor)),
+        Container(
+          margin: const EdgeInsets.only(top: 6),
+          width: 6,
+          height: 6,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: dotColor),
+        ),
         const SizedBox(width: 8),
         Expanded(
           child: RichText(
@@ -487,7 +769,10 @@ class CopilotScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.labelSmall,
               children: [
                 TextSpan(text: prefix),
-                TextSpan(text: highlight, style: TextStyle(color: dotColor)),
+                TextSpan(
+                  text: highlight,
+                  style: TextStyle(color: dotColor),
+                ),
                 TextSpan(text: suffix),
               ],
             ),
@@ -503,7 +788,11 @@ class CopilotScreen extends StatelessWidget {
       runSpacing: 8,
       children: [
         _buildChip(context, Icons.edit_document, 'Draft invoice for Elena'),
-        _buildChip(context, Icons.inventory_2_rounded, 'Inventory forecast for Silk'),
+        _buildChip(
+          context,
+          Icons.inventory_2_rounded,
+          'Inventory forecast for Silk',
+        ),
         _buildChip(context, Icons.mail_rounded, 'Draft follow-up email'),
       ],
     );
@@ -515,7 +804,7 @@ class CopilotScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: CramaColors.surfaceContainer,
         borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/crama_colors.dart';
-import '../../../../shared/widgets/crama_scaffold.dart';
-import '../../../../shared/widgets/crama_card.dart';
 
 class InventoryScreen extends StatelessWidget {
   const InventoryScreen({super.key});
@@ -41,7 +39,7 @@ class InventoryScreen extends StatelessWidget {
             elevation: 8,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(32),
-              side: BorderSide(color: Colors.white.withOpacity(0.2)),
+              side: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
             ),
             child: const Icon(Icons.add_rounded, color: CramaColors.primary),
           ),
@@ -54,20 +52,25 @@ class InventoryScreen extends StatelessWidget {
     return Flex(
       direction: isDesktop ? Axis.horizontal : Axis.vertical,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: isDesktop ? CrossAxisAlignment.center : CrossAxisAlignment.stretch,
+      crossAxisAlignment: isDesktop
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.stretch,
       children: [
         Container(
           width: isDesktop ? 500 : double.infinity,
           height: 56,
           decoration: BoxDecoration(
-            color: CramaColors.surfaceContainerLow.withOpacity(0.6),
+            color: CramaColors.surfaceContainerLow.withValues(alpha: 0.6),
             borderRadius: BorderRadius.circular(100),
-            border: Border.all(color: Colors.white.withOpacity(0.1)),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
           ),
           child: Row(
             children: [
               const SizedBox(width: 24),
-              const Icon(Icons.search_rounded, color: CramaColors.onSurfaceVariant),
+              const Icon(
+                Icons.search_rounded,
+                color: CramaColors.onSurfaceVariant,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: TextField(
@@ -75,7 +78,9 @@ class InventoryScreen extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: 'Search archive by weave, supplier or ref...',
                     hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: CramaColors.onSurfaceVariant.withOpacity(0.6)
+                      color: CramaColors.onSurfaceVariant.withValues(
+                        alpha: 0.6,
+                      ),
                     ),
                     border: InputBorder.none,
                     isDense: true,
@@ -83,7 +88,10 @@ class InventoryScreen extends StatelessWidget {
                 ),
               ),
               IconButton(
-                icon: const Icon(Icons.barcode_reader, color: CramaColors.onSurfaceVariant),
+                icon: const Icon(
+                  Icons.barcode_reader,
+                  color: CramaColors.onSurfaceVariant,
+                ),
                 onPressed: () {},
               ),
               const SizedBox(width: 8),
@@ -102,9 +110,19 @@ class InventoryScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.filter_list_rounded, size: 18, color: CramaColors.primary),
+              const Icon(
+                Icons.filter_list_rounded,
+                size: 18,
+                color: CramaColors.primary,
+              ),
               const SizedBox(width: 8),
-              Text('REFINE', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.primary, letterSpacing: 1.5)),
+              Text(
+                'REFINE',
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: CramaColors.primary,
+                  letterSpacing: 1.5,
+                ),
+              ),
             ],
           ),
         ),
@@ -127,8 +145,10 @@ class InventoryScreen extends StatelessWidget {
           sell: '\$420.00/y',
           status: 'RUNNING LOW',
           statusColor: CramaColors.error,
-          aiInsight: 'Predicted stock out in 12 days based on current bespoke coat orders. Reorder recommended.',
-          imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD7eeJQj-hnWw-uEixBYRsMJKwvjS_ZQxOC0aRQSkHRCOvMdo9inqwC6rzznyS52m735z4s-Vt7h0tnB4If7NdTKCzSiUr5zKZauIZZtlGvQO9rhft8qj8T9KS-YFSSgHDaTswXqBlTn0_7h8pSnG0gR_ap2l9TkF76xYG7NmTaYQ6-JMvOFTbd26jBXrEsHJC1PP_04rFMfKnKwn6TEmnHkzajUBjyru_2oZUE0xnEwlXHWrvUd5eK',
+          aiInsight:
+              'Predicted stock out in 12 days based on current bespoke coat orders. Reorder recommended.',
+          imageUrl:
+              'https://lh3.googleusercontent.com/aida-public/AB6AXuD7eeJQj-hnWw-uEixBYRsMJKwvjS_ZQxOC0aRQSkHRCOvMdo9inqwC6rzznyS52m735z4s-Vt7h0tnB4If7NdTKCzSiUr5zKZauIZZtlGvQO9rhft8qj8T9KS-YFSSgHDaTswXqBlTn0_7h8pSnG0gR_ap2l9TkF76xYG7NmTaYQ6-JMvOFTbd26jBXrEsHJC1PP_04rFMfKnKwn6TEmnHkzajUBjyru_2oZUE0xnEwlXHWrvUd5eK',
         ),
         _buildInventoryCard(
           context: context,
@@ -140,8 +160,10 @@ class InventoryScreen extends StatelessWidget {
           sell: '\$280.00/y',
           status: 'OPTIMAL',
           statusColor: CramaColors.tertiary,
-          aiInsight: 'Current levels support 45 typical dress commissions. Usage velocity is stable.',
-          imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCD852labzAzqGzmtMDHSMExIkHshZLBaMBAzz-z9c5wlFSqCW5Lgl9kns7kr-UOo73CPq0W-6ZOcBtuX4wsfKJGgwtozVNNhLZxD-UAJJEFTHxYShvitP_9HBmXMMSEpAszoJg20l0PkkvAykzLoH1eW8OjOOjIzAyx0DD8502WUuaLmTBMZWaccxhHR_gkfbwlMXw8S95PTsQzfjNlc8uHZqwzJkwctHeWDIgxm1PC9u8GsTb9T1w',
+          aiInsight:
+              'Current levels support 45 typical dress commissions. Usage velocity is stable.',
+          imageUrl:
+              'https://lh3.googleusercontent.com/aida-public/AB6AXuCD852labzAzqGzmtMDHSMExIkHshZLBaMBAzz-z9c5wlFSqCW5Lgl9kns7kr-UOo73CPq0W-6ZOcBtuX4wsfKJGgwtozVNNhLZxD-UAJJEFTHxYShvitP_9HBmXMMSEpAszoJg20l0PkkvAykzLoH1eW8OjOOjIzAyx0DD8502WUuaLmTBMZWaccxhHR_gkfbwlMXw8S95PTsQzfjNlc8uHZqwzJkwctHeWDIgxm1PC9u8GsTb9T1w',
         ),
         _buildInventoryCard(
           context: context,
@@ -153,8 +175,10 @@ class InventoryScreen extends StatelessWidget {
           sell: '\$315.00/y',
           status: 'OPTIMAL',
           statusColor: CramaColors.tertiary,
-          aiInsight: 'Emerald tones trending up for Fall collections. Consider reserving 20y for VIP clients.',
-          imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBJlw-lLSV81D173hvo3pH4hspV7D0LJZdFhLQPigp8xN7vGCurvBkMLXLk-zfS-ZGNMoLywb-lzOdkq_YoaUwomfhaUYOGGtuy-Cde-OdlXYNh38jhUJVpkuSLJwEekaFHKzdz6aHAje95v0CKYSJVaUIpjdclKiOecA6MGrRRAKVwVbnzPEwJ-WsS-Ew2OCX--lnElfpC3WGhkV1FJ5fJynOKSWr6TK6C2mr_dCIPkjt_6A2TwhCO',
+          aiInsight:
+              'Emerald tones trending up for Fall collections. Consider reserving 20y for VIP clients.',
+          imageUrl:
+              'https://lh3.googleusercontent.com/aida-public/AB6AXuBJlw-lLSV81D173hvo3pH4hspV7D0LJZdFhLQPigp8xN7vGCurvBkMLXLk-zfS-ZGNMoLywb-lzOdkq_YoaUwomfhaUYOGGtuy-Cde-OdlXYNh38jhUJVpkuSLJwEekaFHKzdz6aHAje95v0CKYSJVaUIpjdclKiOecA6MGrRRAKVwVbnzPEwJ-WsS-Ew2OCX--lnElfpC3WGhkV1FJ5fJynOKSWr6TK6C2mr_dCIPkjt_6A2TwhCO',
         ),
       ],
     );
@@ -179,15 +203,15 @@ class InventoryScreen extends StatelessWidget {
     return Container(
       width: cardWidth,
       decoration: BoxDecoration(
-        color: CramaColors.surfaceContainerLowest.withOpacity(0.8),
+        color: CramaColors.surfaceContainerLowest.withValues(alpha: 0.8),
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
         boxShadow: [
           BoxShadow(
-            color: statusColor.withOpacity(0.05),
+            color: statusColor.withValues(alpha: 0.05),
             blurRadius: 40,
             spreadRadius: 10,
-          )
+          ),
         ],
       ),
       padding: const EdgeInsets.all(32),
@@ -199,18 +223,24 @@ class InventoryScreen extends StatelessWidget {
             width: double.infinity,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withOpacity(0.05)),
-              image: DecorationImage(image: NetworkImage(imageUrl), fit: BoxFit.cover),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+              image: DecorationImage(
+                image: NetworkImage(imageUrl),
+                fit: BoxFit.cover,
+              ),
             ),
             child: Align(
               alignment: Alignment.topRight,
               child: Container(
                 margin: const EdgeInsets.all(16),
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
-                  color: CramaColors.surface.withOpacity(0.9),
+                  color: CramaColors.surface.withValues(alpha: 0.9),
                   borderRadius: BorderRadius.circular(100),
-                  border: Border.all(color: statusColor.withOpacity(0.3)),
+                  border: Border.all(color: statusColor.withValues(alpha: 0.3)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -221,11 +251,19 @@ class InventoryScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: statusColor,
                         shape: BoxShape.circle,
-                        boxShadow: [BoxShadow(color: statusColor, blurRadius: 8)],
+                        boxShadow: [
+                          BoxShadow(color: statusColor, blurRadius: 8),
+                        ],
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Text(status, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: statusColor, letterSpacing: 1.5)),
+                    Text(
+                      status,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: statusColor,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -235,12 +273,33 @@ class InventoryScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(title, style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 24)),
-              Text(quantity, style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 24, color: CramaColors.secondary, fontWeight: FontWeight.w300)),
+              Expanded(
+                child: Text(
+                  title,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.displaySmall?.copyWith(fontSize: 24),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                quantity,
+                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                  fontSize: 24,
+                  color: CramaColors.secondary,
+                  fontWeight: FontWeight.w300,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),
-          Text(supplier, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant)),
+          Text(
+            supplier,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: CramaColors.onSurfaceVariant,
+            ),
+          ),
           const SizedBox(height: 24),
           const Divider(color: Colors.white10),
           const SizedBox(height: 24),
@@ -250,7 +309,15 @@ class InventoryScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('COST', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant.withOpacity(0.6), letterSpacing: 1.5)),
+                    Text(
+                      'COST',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: CramaColors.onSurfaceVariant.withValues(
+                          alpha: 0.6,
+                        ),
+                        letterSpacing: 1.5,
+                      ),
+                    ),
                     const SizedBox(height: 4),
                     Text(cost, style: Theme.of(context).textTheme.bodyLarge),
                   ],
@@ -260,9 +327,22 @@ class InventoryScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('SELL', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant.withOpacity(0.6), letterSpacing: 1.5)),
+                    Text(
+                      'SELL',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: CramaColors.onSurfaceVariant.withValues(
+                          alpha: 0.6,
+                        ),
+                        letterSpacing: 1.5,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(sell, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: CramaColors.tertiary)),
+                    Text(
+                      sell,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: CramaColors.tertiary,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -272,21 +352,36 @@ class InventoryScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: CramaColors.surface.withOpacity(0.5),
+              color: CramaColors.surface.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: CramaColors.outlineVariant.withOpacity(0.3)),
+              border: Border.all(
+                color: CramaColors.outlineVariant.withValues(alpha: 0.3),
+              ),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.auto_awesome_rounded, size: 20, color: CramaColors.tertiary),
+                const Icon(
+                  Icons.auto_awesome_rounded,
+                  size: 20,
+                  color: CramaColors.tertiary,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: RichText(
                     text: TextSpan(
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant, height: 1.5),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: CramaColors.onSurfaceVariant,
+                        height: 1.5,
+                      ),
                       children: [
-                        TextSpan(text: 'AI Insight: ', style: TextStyle(color: CramaColors.primary, fontWeight: FontWeight.w600)),
+                        TextSpan(
+                          text: 'AI Insight: ',
+                          style: TextStyle(
+                            color: CramaColors.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                         TextSpan(text: aiInsight),
                       ],
                     ),
@@ -294,7 +389,7 @@ class InventoryScreen extends StatelessWidget {
                 ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );

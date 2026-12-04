@@ -29,10 +29,10 @@ class TransactionalHeader extends StatelessWidget {
           height: 80,
           padding: const EdgeInsets.symmetric(horizontal: 24),
           decoration: BoxDecoration(
-            color: CramaColors.surface.withOpacity(0.8),
+            color: CramaColors.surface.withValues(alpha: 0.8),
             border: Border(
               bottom: BorderSide(
-                color: Colors.white.withOpacity(0.05),
+                color: Colors.white.withValues(alpha: 0.05),
                 width: 1,
               ),
             ),
@@ -74,13 +74,13 @@ class TransactionalHeader extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: isActive || isPast
                               ? CramaColors.tertiary
-                              : Colors.white.withOpacity(0.2),
+                              : Colors.white.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(2),
                           boxShadow: isActive
                               ? [
                                   BoxShadow(
-                                    color: CramaColors.tertiary.withOpacity(
-                                      0.5,
+                                    color: CramaColors.tertiary.withValues(
+                                      alpha: 0.5,
                                     ),
                                     blurRadius: 10,
                                   ),

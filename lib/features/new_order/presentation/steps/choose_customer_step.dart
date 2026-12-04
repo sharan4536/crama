@@ -113,7 +113,7 @@ class _ChooseCustomerStepState extends State<ChooseCustomerStep> {
       borderRadius: BorderRadius.circular(32),
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF0A0A0B).withOpacity(0.6),
+          color: const Color(0xFF0A0A0B).withValues(alpha: 0.6),
           borderRadius: BorderRadius.circular(32),
           border: Border.all(
             color: CramaColors.surfaceVariant,
@@ -199,9 +199,9 @@ class _ChooseCustomerStepState extends State<ChooseCustomerStep> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: tierColor.withOpacity(0.1),
+                    color: tierColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(100),
-                    border: Border.all(color: tierColor.withOpacity(0.5)),
+                    border: Border.all(color: tierColor.withValues(alpha: 0.5)),
                   ),
                   child: Text(
                     tier,
@@ -260,7 +260,7 @@ class _ChooseCustomerStepState extends State<ChooseCustomerStep> {
           end: Alignment.topCenter,
           colors: [
             CramaColors.background,
-            CramaColors.background.withOpacity(0.9),
+            CramaColors.background.withValues(alpha: 0.9),
             Colors.transparent,
           ],
         ),

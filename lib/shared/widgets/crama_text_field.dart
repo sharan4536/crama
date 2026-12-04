@@ -53,26 +53,30 @@ class _CramaTextFieldState extends State<CramaTextField> {
         Text(
           widget.label,
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: _isFocused ? CramaColors.tertiary : CramaColors.onSurfaceVariant,
-              ),
+            color: _isFocused
+                ? CramaColors.tertiary
+                : CramaColors.onSurfaceVariant,
+          ),
         ),
         const SizedBox(height: 8),
         AnimatedContainer(
           duration: const Duration(milliseconds: 300),
           decoration: BoxDecoration(
-            color: const Color(0xFF051424).withOpacity(0.5),
+            color: const Color(0xFF051424).withValues(alpha: 0.5),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: _isFocused ? CramaColors.tertiary.withOpacity(0.5) : Colors.white.withOpacity(0.1),
+              color: _isFocused
+                  ? CramaColors.tertiary.withValues(alpha: 0.5)
+                  : Colors.white.withValues(alpha: 0.1),
               width: 1,
             ),
             boxShadow: _isFocused
                 ? [
                     BoxShadow(
-                      color: CramaColors.tertiary.withOpacity(0.1),
+                      color: CramaColors.tertiary.withValues(alpha: 0.1),
                       blurRadius: 20,
                       spreadRadius: 2,
-                    )
+                    ),
                   ]
                 : [],
           ),
@@ -81,23 +85,28 @@ class _CramaTextFieldState extends State<CramaTextField> {
             focusNode: _focusNode,
             keyboardType: widget.keyboardType,
             obscureText: widget.isPassword,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: CramaColors.onSurface,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurface),
             decoration: InputDecoration(
               hintText: widget.hintText,
               hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: CramaColors.onSurfaceVariant.withOpacity(0.5),
-                  ),
+                color: CramaColors.onSurfaceVariant.withValues(alpha: 0.5),
+              ),
               prefixIcon: widget.prefixIcon != null
                   ? Icon(
                       widget.prefixIcon,
-                      color: _isFocused ? CramaColors.tertiary : CramaColors.onSurfaceVariant,
+                      color: _isFocused
+                          ? CramaColors.tertiary
+                          : CramaColors.onSurfaceVariant,
                       size: 20,
                     )
                   : null,
               border: InputBorder.none,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 16,
+              ),
             ),
           ),
         ),

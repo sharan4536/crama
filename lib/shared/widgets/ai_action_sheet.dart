@@ -13,11 +13,19 @@ class AIActionSheet extends StatelessWidget {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 40, sigmaY: 40),
         child: Container(
-          padding: const EdgeInsets.only(top: 12, left: 24, right: 24, bottom: 48),
+          padding: const EdgeInsets.only(
+            top: 12,
+            left: 24,
+            right: 24,
+            bottom: 48,
+          ),
           decoration: BoxDecoration(
-            color: CramaColors.surfaceContainerLowest.withOpacity(0.85),
+            color: CramaColors.surfaceContainerLowest.withValues(alpha: 0.85),
             border: Border(
-              top: BorderSide(color: Colors.white.withOpacity(0.15), width: 1),
+              top: BorderSide(
+                color: Colors.white.withValues(alpha: 0.15),
+                width: 1,
+              ),
             ),
           ),
           child: Column(
@@ -28,21 +36,27 @@ class AIActionSheet extends StatelessWidget {
                 width: 48,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
               const SizedBox(height: 32),
-              
+
               // Header
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.auto_awesome_rounded, color: CramaColors.tertiary, size: 24),
+                  const Icon(
+                    Icons.auto_awesome_rounded,
+                    color: CramaColors.tertiary,
+                    size: 24,
+                  ),
                   const SizedBox(width: 12),
                   Text(
                     'CRAMA Intelligence',
-                    style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 20),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.displaySmall?.copyWith(fontSize: 20),
                   ),
                 ],
               ),
@@ -57,18 +71,58 @@ class AIActionSheet extends StatelessWidget {
                 crossAxisSpacing: 16,
                 childAspectRatio: 0.8,
                 children: [
-                  _buildAction(context, Icons.add_circle_outline_rounded, 'Create Order', () {}),
-                  _buildAction(context, Icons.receipt_long_rounded, 'Generate Invoice', () {}),
-                  _buildAction(context, Icons.mic_rounded, 'Voice Billing', () {}),
-                  _buildAction(context, Icons.document_scanner_rounded, 'Scan Bill', () {}),
-                  
-                  _buildAction(context, Icons.center_focus_strong_rounded, 'Scan Design', () {}),
-                  _buildAction(context, Icons.person_add_rounded, 'Add Customer', () {}),
-                  _buildAction(context, Icons.chat_bubble_outline_rounded, 'Ask AI', () {
-                    Navigator.of(context).pop();
-                    context.push('/ai');
-                  }),
-                  _buildAction(context, Icons.request_quote_rounded, 'Quick Quote', () {}),
+                  _buildAction(
+                    context,
+                    Icons.add_circle_outline_rounded,
+                    'Create Order',
+                    () {},
+                  ),
+                  _buildAction(
+                    context,
+                    Icons.receipt_long_rounded,
+                    'Generate Invoice',
+                    () {},
+                  ),
+                  _buildAction(
+                    context,
+                    Icons.mic_rounded,
+                    'Voice Billing',
+                    () {},
+                  ),
+                  _buildAction(
+                    context,
+                    Icons.document_scanner_rounded,
+                    'Scan Bill',
+                    () {},
+                  ),
+
+                  _buildAction(
+                    context,
+                    Icons.center_focus_strong_rounded,
+                    'Scan Design',
+                    () {},
+                  ),
+                  _buildAction(
+                    context,
+                    Icons.person_add_rounded,
+                    'Add Customer',
+                    () {},
+                  ),
+                  _buildAction(
+                    context,
+                    Icons.chat_bubble_outline_rounded,
+                    'Ask AI',
+                    () {
+                      Navigator.of(context).pop();
+                      context.push('/ai');
+                    },
+                  ),
+                  _buildAction(
+                    context,
+                    Icons.request_quote_rounded,
+                    'Quick Quote',
+                    () {},
+                  ),
                 ],
               ),
             ],
@@ -78,7 +132,12 @@ class AIActionSheet extends StatelessWidget {
     );
   }
 
-  Widget _buildAction(BuildContext context, IconData icon, String label, VoidCallback onTap) {
+  Widget _buildAction(
+    BuildContext context,
+    IconData icon,
+    String label,
+    VoidCallback onTap,
+  ) {
     return GestureDetector(
       onTap: onTap,
       child: Column(
@@ -89,14 +148,14 @@ class AIActionSheet extends StatelessWidget {
             height: 56,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xFF0A0A0B).withOpacity(0.6),
-              border: Border.all(color: Colors.white.withOpacity(0.08)),
+              color: const Color(0xFF0A0A0B).withValues(alpha: 0.6),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
+                  color: Colors.black.withValues(alpha: 0.2),
                   blurRadius: 16,
                   offset: const Offset(0, 8),
-                )
+                ),
               ],
             ),
             child: Icon(icon, color: CramaColors.onSurface, size: 24),

@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import '../../shared/widgets/crama_scaffold.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/copilot/presentation/copilot_screen.dart';
-import '../../features/insights/presentation/ai_insights_screen.dart';
 import '../../features/subscription/presentation/pricing_screen.dart';
 import '../../features/search/presentation/universal_search_screen.dart';
 import '../../features/crm/presentation/customers_list_screen.dart';
@@ -17,7 +16,9 @@ import '../../features/staff/presentation/staff_screen.dart';
 import '../../features/analytics/presentation/analytics_screen.dart';
 import '../../features/intelligence/presentation/intelligence_center_screen.dart';
 
-final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
+  debugLabel: 'root',
+);
 
 final GoRouter appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
@@ -75,7 +76,7 @@ final GoRouter appRouter = GoRouter(
         ),
       ],
     ),
-    
+
     // Top level full screen routes
     GoRoute(
       path: '/search',
@@ -105,7 +106,8 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/settings',
-      builder: (context, state) => const PricingScreen(), // Temporary mapping for Settings
+      builder: (context, state) =>
+          const PricingScreen(), // Temporary mapping for Settings
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

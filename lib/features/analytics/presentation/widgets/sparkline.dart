@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/crama_colors.dart';
 
 class SparklineWidget extends StatelessWidget {
   final Color color;
@@ -38,17 +37,18 @@ class _SparklinePainter extends CustomPainter {
     final double range = max - min == 0 ? 1 : max - min;
 
     final double stepX = size.width / (dataPoints.length - 1);
-    
+
     final Path path = Path();
     final Path fillPath = Path();
-    
+
     // Start at bottom left for fill
     fillPath.moveTo(0, size.height);
 
     for (int i = 0; i < dataPoints.length; i++) {
       final double x = i * stepX;
       // Invert Y so higher values are higher up
-      final double y = size.height - (((dataPoints[i] - min) / range) * size.height);
+      final double y =
+          size.height - (((dataPoints[i] - min) / range) * size.height);
 
       if (i == 0) {
         path.moveTo(x, y);
@@ -68,12 +68,9 @@ class _SparklinePainter extends CustomPainter {
       ..shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [
-          color.withOpacity(0.2),
-          color.withOpacity(0.0),
-        ],
+        colors: [color.withValues(alpha: 0.2), color.withValues(alpha: 0.0)],
       ).createShader(Rect.fromLTRB(0, 0, size.width, size.height));
-    
+
     canvas.drawPath(fillPath, fillPaint);
 
     // Draw Line
@@ -81,7 +78,7 @@ class _SparklinePainter extends CustomPainter {
       ..color = color
       ..strokeWidth = 2.0
       ..style = PaintingStyle.stroke;
-    
+
     canvas.drawPath(path, linePaint);
   }
 

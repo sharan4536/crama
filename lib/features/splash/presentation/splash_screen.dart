@@ -78,9 +78,9 @@ class _SplashScreenState extends State<SplashScreen>
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  CramaColors.background.withOpacity(0.4),
+                  CramaColors.background.withValues(alpha: 0.4),
                   Colors.transparent,
-                  CramaColors.background.withOpacity(0.8),
+                  CramaColors.background.withValues(alpha: 0.8),
                 ],
               ),
             ),
@@ -144,10 +144,10 @@ class _SplashScreenState extends State<SplashScreen>
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: color.withOpacity(0.6),
+        color: color.withValues(alpha: 0.6),
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(0.6),
+            color: color.withValues(alpha: 0.6),
             blurRadius: 100,
             spreadRadius: 50,
           ),
@@ -176,15 +176,15 @@ class _SplashScreenState extends State<SplashScreen>
               constraints: const BoxConstraints(maxWidth: 400),
               padding: const EdgeInsets.all(48),
               decoration: BoxDecoration(
-                color: const Color(0xFF0A0A0B).withOpacity(0.4),
+                color: const Color(0xFF0A0A0B).withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.05),
+                  color: Colors.white.withValues(alpha: 0.05),
                   width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.4),
+                    color: Colors.black.withValues(alpha: 0.4),
                     blurRadius: 48,
                     offset: const Offset(0, 24),
                   ),
@@ -207,8 +207,8 @@ class _SplashScreenState extends State<SplashScreen>
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: CramaColors.tertiary.withOpacity(
-                                    0.1 + (_glowController.value * 0.1),
+                                  color: CramaColors.tertiary.withValues(
+                                    alpha: 0.1 + (_glowController.value * 0.1),
                                   ),
                                   blurRadius: 64,
                                   spreadRadius: 20,
@@ -237,9 +237,9 @@ class _SplashScreenState extends State<SplashScreen>
                         shaderCallback: (bounds) {
                           return LinearGradient(
                             colors: [
-                              Colors.white.withOpacity(0.8),
+                              Colors.white.withValues(alpha: 0.8),
                               CramaColors.tertiary,
-                              Colors.white.withOpacity(0.8),
+                              Colors.white.withValues(alpha: 0.8),
                             ],
                             stops: const [0.0, 0.5, 1.0],
                             transform: GradientRotation(
@@ -288,7 +288,7 @@ class _SplashScreenState extends State<SplashScreen>
           Text(
             'INITIALIZING CORE SYSTEMS',
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: CramaColors.onSurfaceVariant.withOpacity(0.6),
+              color: CramaColors.onSurfaceVariant.withValues(alpha: 0.6),
               letterSpacing: 2.4,
             ),
           ),
@@ -298,7 +298,7 @@ class _SplashScreenState extends State<SplashScreen>
             width: 240,
             height: 2,
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.1),
+              color: Colors.white.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(2),
             ),
             clipBehavior: Clip.hardEdge,
@@ -322,7 +322,9 @@ class _SplashScreenState extends State<SplashScreen>
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: CramaColors.tertiary.withOpacity(0.5),
+                              color: CramaColors.tertiary.withValues(
+                                alpha: 0.5,
+                              ),
                               blurRadius: 8,
                               spreadRadius: 2,
                             ),

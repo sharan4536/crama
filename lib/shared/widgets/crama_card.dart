@@ -15,7 +15,8 @@ class CramaCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(24),
     this.hasGlow = false,
     this.onTap,
-    this.borderRadius = 32.0, // Default to 32px for large cards per new design system
+    this.borderRadius =
+        32.0, // Default to 32px for large cards per new design system
   });
 
   @override
@@ -27,14 +28,16 @@ class CramaCard extends StatelessWidget {
         boxShadow: hasGlow
             ? [
                 BoxShadow(
-                  color: CramaColors.aiGlow.withOpacity(0.15), // Ethereal glow
+                  color: CramaColors.aiGlow.withValues(
+                    alpha: 0.15,
+                  ), // Ethereal glow
                   blurRadius: 48,
                   spreadRadius: 8,
                 ),
               ]
             : [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.5),
+                  color: Colors.black.withValues(alpha: 0.5),
                   blurRadius: 48,
                   offset: const Offset(0, 24),
                 ),
@@ -51,8 +54,8 @@ class CramaCard extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Colors.white.withOpacity(0.15),
-                  Colors.white.withOpacity(0.02),
+                  Colors.white.withValues(alpha: 0.15),
+                  Colors.white.withValues(alpha: 0.02),
                 ],
               ),
               borderRadius: BorderRadius.circular(borderRadius),
@@ -62,7 +65,7 @@ class CramaCard extends StatelessWidget {
               // The inner card
               padding: padding,
               decoration: BoxDecoration(
-                color: const Color(0xFF0A0A0B).withOpacity(0.8),
+                color: const Color(0xFF0A0A0B).withValues(alpha: 0.8),
                 borderRadius: BorderRadius.circular(borderRadius - 1),
               ),
               child: child,
@@ -75,10 +78,7 @@ class CramaCard extends StatelessWidget {
     if (onTap != null) {
       return MouseRegion(
         cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: onTap,
-          child: cardContent,
-        ),
+        child: GestureDetector(onTap: onTap, child: cardContent),
       );
     }
 

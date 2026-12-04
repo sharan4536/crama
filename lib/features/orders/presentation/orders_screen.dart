@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/crama_colors.dart';
-import '../../../shared/widgets/crama_scaffold.dart';
 import '../../../shared/widgets/crama_text_field.dart';
 import '../../../shared/widgets/crama_order_card.dart';
-import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/crama_button.dart';
 
 class OrdersScreen extends StatelessWidget {
@@ -34,7 +32,7 @@ class OrdersScreen extends StatelessWidget {
             ),
           ],
         ),
-        
+
         // FAB
         Positioned(
           bottom: isDesktop ? 48.0 : 100.0,
@@ -58,23 +56,26 @@ class OrdersScreen extends StatelessWidget {
         const SizedBox(width: 16),
         Container(
           // Aligning height with CramaTextField
-          height: 56, 
+          height: 56,
           width: 56,
           // Move up slightly to offset the lack of label taking space in CramaTextField
-          margin: const EdgeInsets.only(top: 10), 
+          margin: const EdgeInsets.only(top: 10),
           decoration: BoxDecoration(
-            color: const Color(0xFF0A0A0B).withOpacity(0.8),
+            color: const Color(0xFF0A0A0B).withValues(alpha: 0.8),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.white.withOpacity(0.05)),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.4),
+                color: Colors.black.withValues(alpha: 0.4),
                 blurRadius: 20,
-              )
+              ),
             ],
           ),
           child: IconButton(
-            icon: const Icon(Icons.filter_list_rounded, color: CramaColors.primary),
+            icon: const Icon(
+              Icons.filter_list_rounded,
+              color: CramaColors.primary,
+            ),
             onPressed: () {},
           ),
         ),

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/crama_colors.dart';
-import '../../../../shared/widgets/crama_scaffold.dart';
-import '../../../../shared/widgets/crama_card.dart';
 
 class IntelligenceCenterScreen extends StatelessWidget {
   const IntelligenceCenterScreen({super.key});
@@ -14,7 +12,10 @@ class IntelligenceCenterScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: CramaColors.onSurfaceVariant),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: CramaColors.onSurfaceVariant,
+          ),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
@@ -42,7 +43,8 @@ class IntelligenceCenterScreen extends StatelessWidget {
                       typeColor: CramaColors.tertiary,
                       icon: Icons.auto_awesome_rounded,
                       time: '10m ago',
-                      title: 'AI Prediction: Midnight Velvet fabric will stock out in 4 days. Reorder recommended.',
+                      title:
+                          'AI Prediction: Midnight Velvet fabric will stock out in 4 days. Reorder recommended.',
                       isFirst: true,
                       hasAction: true,
                     ),
@@ -52,9 +54,11 @@ class IntelligenceCenterScreen extends StatelessWidget {
                       typeColor: CramaColors.secondary,
                       icon: Icons.design_services_rounded,
                       time: '2h ago',
-                      title: 'Eleanor Vance has requested a custom Architectural Gown fitting.',
+                      title:
+                          'Eleanor Vance has requested a custom Architectural Gown fitting.',
                       isInteractiveRow: true,
-                      rowAvatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDjdGSJnY5QNuni2QQTKSopRBsX7HATzh8vfWyzj7Sp5h3CTlh2Lis8TOKJPjKFzgjnJn9siryT2icnXT2gZtkE_Xeq1BVoI4qkk8lYcPgC5XxWmFJyIxzMp8SecthTBmehxUThkkN4qSLGbMwlaX5z7KmFEHb_dkOEv65vIQKQ3jrLJye1zSnrqsUcSLZN579GQye0dbGj-ySBljSWpWYUDMczkBsJTPpvgfE8JE_fxnXvEIwtQii6',
+                      rowAvatarUrl:
+                          'https://lh3.googleusercontent.com/aida-public/AB6AXuDjdGSJnY5QNuni2QQTKSopRBsX7HATzh8vfWyzj7Sp5h3CTlh2Lis8TOKJPjKFzgjnJn9siryT2icnXT2gZtkE_Xeq1BVoI4qkk8lYcPgC5XxWmFJyIxzMp8SecthTBmehxUThkkN4qSLGbMwlaX5z7KmFEHb_dkOEv65vIQKQ3jrLJye1zSnrqsUcSLZN579GQye0dbGj-ySBljSWpWYUDMczkBsJTPpvgfE8JE_fxnXvEIwtQii6',
                       rowText: 'Eleanor Vance',
                     ),
                     _buildNotificationTimelineItem(
@@ -86,7 +90,8 @@ class IntelligenceCenterScreen extends StatelessWidget {
                       typeColor: CramaColors.onTertiaryContainer,
                       icon: Icons.inventory_2_rounded,
                       time: '1d ago',
-                      title: '120y of Italian Silk has been logged in the Atelier.',
+                      title:
+                          '120y of Italian Silk has been logged in the Atelier.',
                       isLastInSection: true,
                       isDimmed: true,
                     ),
@@ -95,7 +100,7 @@ class IntelligenceCenterScreen extends StatelessWidget {
               ),
             ),
           ),
-          
+
           // Header Overlay
           _buildHeader(context),
         ],
@@ -112,8 +117,10 @@ class IntelligenceCenterScreen extends StatelessWidget {
         height: 80,
         padding: const EdgeInsets.symmetric(horizontal: 24),
         decoration: BoxDecoration(
-          color: CramaColors.surface.withOpacity(0.8),
-          border: Border(bottom: BorderSide(color: Colors.white.withOpacity(0.05))),
+          color: CramaColors.surface.withValues(alpha: 0.8),
+          border: Border(
+            bottom: BorderSide(color: Colors.white.withValues(alpha: 0.05)),
+          ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -121,18 +128,36 @@ class IntelligenceCenterScreen extends StatelessWidget {
             Row(
               children: [
                 IconButton(
-                  icon: const Icon(Icons.grid_view_rounded, color: CramaColors.primary),
+                  icon: const Icon(
+                    Icons.grid_view_rounded,
+                    color: CramaColors.primary,
+                  ),
                   onPressed: () {},
                 ),
                 const SizedBox(width: 8),
-                Text('INTELLIGENCE CENTER', style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 20, letterSpacing: 1.5)),
+                Text(
+                  'INTELLIGENCE CENTER',
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                    fontSize: 20,
+                    letterSpacing: 1.5,
+                  ),
+                ),
               ],
             ),
             Row(
               children: [
-                const Icon(Icons.done_all_rounded, size: 16, color: CramaColors.tertiary),
+                const Icon(
+                  Icons.done_all_rounded,
+                  size: 16,
+                  color: CramaColors.tertiary,
+                ),
                 const SizedBox(width: 4),
-                Text('Mark all read', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary)),
+                Text(
+                  'Mark all read',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary),
+                ),
               ],
             ),
           ],
@@ -191,8 +216,8 @@ class IntelligenceCenterScreen extends StatelessWidget {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            Colors.white.withOpacity(0.1),
-                            Colors.white.withOpacity(0.05),
+                            Colors.white.withValues(alpha: 0.1),
+                            Colors.white.withValues(alpha: 0.05),
                           ],
                         ),
                       ),
@@ -201,7 +226,7 @@ class IntelligenceCenterScreen extends StatelessWidget {
               ],
             ),
           ),
-          
+
           // Card Content
           Expanded(
             child: Padding(
@@ -210,10 +235,21 @@ class IntelligenceCenterScreen extends StatelessWidget {
                 opacity: isDimmed ? 0.7 : 1.0,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: CramaColors.surfaceContainerLowest.withOpacity(0.8),
+                    color: CramaColors.surfaceContainerLowest.withValues(
+                      alpha: 0.8,
+                    ),
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: Colors.white.withOpacity(0.05)),
-                    boxShadow: hasAction ? [BoxShadow(color: typeColor.withOpacity(0.1), blurRadius: 40)] : null,
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.05),
+                    ),
+                    boxShadow: hasAction
+                        ? [
+                            BoxShadow(
+                              color: typeColor.withValues(alpha: 0.1),
+                              blurRadius: 40,
+                            ),
+                          ]
+                        : null,
                   ),
                   child: Stack(
                     children: [
@@ -226,7 +262,7 @@ class IntelligenceCenterScreen extends StatelessWidget {
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
                                 colors: [
-                                  typeColor.withOpacity(0.1),
+                                  typeColor.withValues(alpha: 0.1),
                                   Colors.transparent,
                                 ],
                               ),
@@ -244,8 +280,19 @@ class IntelligenceCenterScreen extends StatelessWidget {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: CramaColors.surfaceContainerHigh,
-                                border: Border.all(color: typeColor.withOpacity(0.3)),
-                                boxShadow: hasAction ? [BoxShadow(color: typeColor.withOpacity(0.2), blurRadius: 15)] : null,
+                                border: Border.all(
+                                  color: typeColor.withValues(alpha: 0.3),
+                                ),
+                                boxShadow: hasAction
+                                    ? [
+                                        BoxShadow(
+                                          color: typeColor.withValues(
+                                            alpha: 0.2,
+                                          ),
+                                          blurRadius: 15,
+                                        ),
+                                      ]
+                                    : null,
                               ),
                               child: Icon(icon, color: typeColor),
                             ),
@@ -255,39 +302,103 @@ class IntelligenceCenterScreen extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(type.toUpperCase(), style: Theme.of(context).textTheme.labelSmall?.copyWith(color: typeColor, letterSpacing: 1.5)),
-                                      Text(time, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant)),
+                                      Text(
+                                        type.toUpperCase(),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelSmall
+                                            ?.copyWith(
+                                              color: typeColor,
+                                              letterSpacing: 1.5,
+                                            ),
+                                      ),
+                                      Text(
+                                        time,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelSmall
+                                            ?.copyWith(
+                                              color:
+                                                  CramaColors.onSurfaceVariant,
+                                            ),
+                                      ),
                                     ],
                                   ),
                                   const SizedBox(height: 8),
-                                  Text(title, style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.5)),
+                                  Text(
+                                    title,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(height: 1.5),
+                                  ),
                                   if (hasAction) ...[
                                     const SizedBox(height: 16),
                                     Row(
                                       children: [
                                         Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 16,
+                                            vertical: 8,
+                                          ),
                                           decoration: BoxDecoration(
-                                            gradient: const LinearGradient(colors: [CramaColors.surfaceContainerHigh, CramaColors.surfaceContainerHighest]),
-                                            borderRadius: BorderRadius.circular(8),
-                                            border: Border.all(color: Colors.white.withOpacity(0.1)),
+                                            gradient: const LinearGradient(
+                                              colors: [
+                                                CramaColors
+                                                    .surfaceContainerHigh,
+                                                CramaColors
+                                                    .surfaceContainerHighest,
+                                              ],
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                            border: Border.all(
+                                              color: Colors.white.withValues(
+                                                alpha: 0.1,
+                                              ),
+                                            ),
                                           ),
                                           child: Row(
                                             children: [
-                                              const Icon(Icons.shopping_cart_rounded, size: 16, color: CramaColors.onSurface),
+                                              const Icon(
+                                                Icons.shopping_cart_rounded,
+                                                size: 16,
+                                                color: CramaColors.onSurface,
+                                              ),
                                               const SizedBox(width: 8),
-                                              Text('Reorder Now', style: Theme.of(context).textTheme.labelSmall),
+                                              Text(
+                                                'Reorder Now',
+                                                style: Theme.of(
+                                                  context,
+                                                ).textTheme.labelSmall,
+                                              ),
                                             ],
                                           ),
                                         ),
                                         const SizedBox(width: 12),
                                         Row(
                                           children: [
-                                            const Icon(Icons.close_rounded, size: 16, color: CramaColors.onSurfaceVariant),
+                                            const Icon(
+                                              Icons.close_rounded,
+                                              size: 16,
+                                              color:
+                                                  CramaColors.onSurfaceVariant,
+                                            ),
                                             const SizedBox(width: 8),
-                                            Text('Dismiss', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant)),
+                                            Text(
+                                              'Dismiss',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .labelSmall
+                                                  ?.copyWith(
+                                                    color: CramaColors
+                                                        .onSurfaceVariant,
+                                                  ),
+                                            ),
                                           ],
                                         ),
                                       ],
@@ -303,33 +414,71 @@ class IntelligenceCenterScreen extends StatelessWidget {
                                             height: 24,
                                             decoration: BoxDecoration(
                                               shape: BoxShape.circle,
-                                              border: Border.all(color: Colors.white.withOpacity(0.1)),
-                                              image: DecorationImage(image: NetworkImage(rowAvatarUrl), fit: BoxFit.cover),
+                                              border: Border.all(
+                                                color: Colors.white.withValues(
+                                                  alpha: 0.1,
+                                                ),
+                                              ),
+                                              image: DecorationImage(
+                                                image: NetworkImage(
+                                                  rowAvatarUrl,
+                                                ),
+                                                fit: BoxFit.cover,
+                                              ),
                                             ),
                                           ),
                                           const SizedBox(width: 8),
                                         ],
-                                        Text(rowText ?? '', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: CramaColors.onSurfaceVariant)),
+                                        Text(
+                                          rowText ?? '',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .labelSmall
+                                              ?.copyWith(
+                                                color: CramaColors
+                                                    .onSurfaceVariant,
+                                              ),
+                                        ),
                                         const Spacer(),
-                                        const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: CramaColors.onSurfaceVariant),
+                                        const Icon(
+                                          Icons.arrow_forward_ios_rounded,
+                                          size: 14,
+                                          color: CramaColors.onSurfaceVariant,
+                                        ),
                                       ],
                                     ),
                                   ],
                                   if (isLocationRow) ...[
                                     const SizedBox(height: 12),
                                     Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 8,
+                                      ),
                                       decoration: BoxDecoration(
                                         color: CramaColors.surfaceContainerLow,
                                         borderRadius: BorderRadius.circular(8),
-                                        border: Border.all(color: Colors.white.withOpacity(0.05)),
+                                        border: Border.all(
+                                          color: Colors.white.withValues(
+                                            alpha: 0.05,
+                                          ),
+                                        ),
                                       ),
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          const Icon(Icons.location_on_rounded, size: 16, color: CramaColors.onSurfaceVariant),
+                                          const Icon(
+                                            Icons.location_on_rounded,
+                                            size: 16,
+                                            color: CramaColors.onSurfaceVariant,
+                                          ),
                                           const SizedBox(width: 8),
-                                          Text(rowText ?? '', style: Theme.of(context).textTheme.labelSmall),
+                                          Text(
+                                            rowText ?? '',
+                                            style: Theme.of(
+                                              context,
+                                            ).textTheme.labelSmall,
+                                          ),
                                         ],
                                       ),
                                     ),

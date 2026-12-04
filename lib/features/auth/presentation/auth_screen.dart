@@ -114,7 +114,9 @@ class _AuthScreenState extends State<AuthScreen>
                     Container(
                       width: 32,
                       height: 1,
-                      color: CramaColors.onSurfaceVariant.withOpacity(0.5),
+                      color: CramaColors.onSurfaceVariant.withValues(
+                        alpha: 0.5,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Text(
@@ -197,12 +199,15 @@ class _AuthScreenState extends State<AuthScreen>
         child: Container(
           padding: const EdgeInsets.all(40),
           decoration: BoxDecoration(
-            color: const Color(0xFF0A0A0B).withOpacity(0.8),
+            color: const Color(0xFF0A0A0B).withValues(alpha: 0.8),
             borderRadius: BorderRadius.circular(32),
-            border: Border.all(color: Colors.white.withOpacity(0.05), width: 1),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.05),
+              width: 1,
+            ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.5),
+                color: Colors.black.withValues(alpha: 0.5),
                 blurRadius: 48,
                 offset: const Offset(0, 24),
               ),
@@ -245,20 +250,22 @@ class _AuthScreenState extends State<AuthScreen>
               Row(
                 children: [
                   Expanded(
-                    child: Divider(color: Colors.white.withOpacity(0.1)),
+                    child: Divider(color: Colors.white.withValues(alpha: 0.1)),
                   ),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: Text(
                       'OR CONTINUE WITH',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: CramaColors.onSurfaceVariant.withOpacity(0.5),
+                        color: CramaColors.onSurfaceVariant.withValues(
+                          alpha: 0.5,
+                        ),
                         letterSpacing: 1.5,
                       ),
                     ),
                   ),
                   Expanded(
-                    child: Divider(color: Colors.white.withOpacity(0.1)),
+                    child: Divider(color: Colors.white.withValues(alpha: 0.1)),
                   ),
                 ],
               ),
@@ -293,7 +300,9 @@ class _AuthScreenState extends State<AuthScreen>
                 padding: const EdgeInsets.only(top: 24),
                 decoration: BoxDecoration(
                   border: Border(
-                    top: BorderSide(color: Colors.white.withOpacity(0.05)),
+                    top: BorderSide(
+                      color: Colors.white.withValues(alpha: 0.05),
+                    ),
                   ),
                 ),
                 child: Row(
@@ -323,7 +332,7 @@ class _AuthScreenState extends State<AuthScreen>
         Text(
           text,
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: CramaColors.onSurfaceVariant.withOpacity(0.7),
+            color: CramaColors.onSurfaceVariant.withValues(alpha: 0.7),
           ),
         ),
       ],
