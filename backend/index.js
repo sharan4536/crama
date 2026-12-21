@@ -11,6 +11,8 @@ import {ApiError, identifier, text, customerInput, draftInput, orderInput, valid
 import {handleOperations, operationCollections} from './operations.js';
 import {handleTeam, acceptInvitation} from './team.js';
 import {handleFinance, publicFinanceCollections, privateFinanceCollections} from './finance.js';
+import {handleRetail} from './retail.js';
+import {retailCollections} from './retail-domain.js';
 initializeApp();
 const db = getFirestore('crama');
 const workspaceCollection = db.collection('crama_v1_workspaces');
@@ -71,14 +73,14 @@ export const cramaApi = onRequest({secrets: integrationSecrets, region: 'asia-so
         if (String(current.data().revision) === request.query.revision && request.query.role === membership.data().role && (request.query.billingPolicy ?? 'false') === String(process.env.CRAMA_REQUIRE_SUBSCRIPTION === 'true')) return null;
         // Missing counters are zero for workspaces created before this protocol.
         const privileged = ['owner', 'manager'].includes(membership.data().role);
-        const versions = Object.fromEntries(['customers', 'orders', 'drafts', ...operationCollections, ...publicFinanceCollections, ...(privileged ? privateFinanceCollections : [])].map(key => [key, current.data().collectionRevisions?.[key] ?? 0]));
+        const versions = Object.fromEntries(['customers', 'orders', 'drafts', ...operationCollections, ...publicFinanceCollections, ...retailCollections, ...(privileged ? privateFinanceCollections : [])].map(key => [key, current.data().collectionRevisions?.[key] ?? 0]));
         const result = {workspace: {id: current.id, ...current.data(), entitlements: entitlementState(current.data(), process.env.CRAMA_REQUIRE_SUBSCRIPTION === 'true'), memberRole: membership.data().role, collectionRevisions: versions}};
         if (!privileged) for (const key of privateFinanceCollections) result[key] = [];
         await Promise.all(Object.keys(versions).map(async key => {
           if (String(versions[key]) === request.query[`${key}Revision`]) return;
           let query = workspace.collection(key);
           const previous = Number(request.query[`${key}Revision`]);
-          if ([...publicFinanceCollections, ...privateFinanceCollections].includes(key) && Number.isSafeInteger(previous) && previous >= 0 && previous <= versions[key]) {
+          if ([...publicFinanceCollections, ...retailCollections, ...privateFinanceCollections].includes(key) && Number.isSafeInteger(previous) && previous >= 0 && previous <= versions[key]) {
             query = query.where('_revision', '>', previous);
             (result.deltas ??= []).push(key);
           }
@@ -89,11 +91,12 @@ export const cramaApi = onRequest({secrets: integrationSecrets, region: 'asia-so
       if (result === null) return response.status(304).end();
       return response.json(result);
     }
-    if (process.env.CRAMA_REQUIRE_SUBSCRIPTION === 'true' && request.method !== 'GET' && ['garments', 'customers', 'orders', 'drafts', 'materials', 'suppliers', 'employees', 'attendance', 'payroll', 'expenses', 'invoices', 'credits'].includes(entity) && !(entity === 'payroll' && recordId === 'preview')) enforceEntitlement((await workspace.get()).data(), true, paymentConfig().configured);
+    if (process.env.CRAMA_REQUIRE_SUBSCRIPTION === 'true' && request.method !== 'GET' && ['garments', 'customers', 'orders', 'drafts', 'materials', 'suppliers', 'employees', 'attendance', 'payroll', 'expenses', 'invoices', 'credits', ...retailCollections].includes(entity) && !(entity === 'payroll' && recordId === 'preview')) enforceEntitlement((await workspace.get()).data(), true, paymentConfig().configured);
     if (await handleIntegrations({request, response, workspace, path, body, db, uid, role: membership.data().role, changed, audit})) return;
     if (await handleTeam({request, response, workspace, path, body, db, uid, role: membership.data().role, changed, audit})) return;
     if (await handleGarments({request, response, workspace, path, body, db, uid, role: membership.data().role, changed, audit})) return;
     if (await handleFinance({request, response, workspace, path, body, db, uid, role: membership.data().role, changed, audit})) return;
+    if (await handleRetail({request, response, workspace, path, body, db, uid, role: membership.data().role, changed, audit})) return;
     if (await handleOperations({request, response, workspace, path, body, db, uid, role: membership.data().role, changed, audit})) return;
     if (entity === 'customers' && path.length === 3 && request.method === 'POST') {
       const value = customerInput(body);

@@ -9,10 +9,12 @@ import '../../../shared/widgets/operation_form.dart';
 class InventoryScreen extends StatefulWidget {
   final String initialQuery;
   final bool initialSuppliers;
+  final String? initialTab;
   const InventoryScreen({
     super.key,
     this.initialQuery = '',
     this.initialSuppliers = false,
+    this.initialTab,
   });
   @override
   State<InventoryScreen> createState() => _InventoryScreenState();
@@ -20,12 +22,15 @@ class InventoryScreen extends StatefulWidget {
 
 class _InventoryScreenState extends State<InventoryScreen> {
   late final TextEditingController _search;
-  bool _suppliers = false, _archived = false, _lowOnly = false;
+  late String _tab;
+  bool _archived = false, _lowOnly = false;
   @override
   void initState() {
     super.initState();
     _search = TextEditingController(text: widget.initialQuery);
-    _suppliers = widget.initialSuppliers;
+    _tab =
+        widget.initialTab ??
+        (widget.initialSuppliers ? 'suppliers' : 'materials');
   }
 
   @override
@@ -34,8 +39,11 @@ class _InventoryScreenState extends State<InventoryScreen> {
     if (old.initialQuery != widget.initialQuery) {
       _search.text = widget.initialQuery;
     }
-    if (old.initialSuppliers != widget.initialSuppliers) {
-      _suppliers = widget.initialSuppliers;
+    if (old.initialTab != widget.initialTab ||
+        old.initialSuppliers != widget.initialSuppliers) {
+      _tab =
+          widget.initialTab ??
+          (widget.initialSuppliers ? 'suppliers' : 'materials');
     }
   }
 
@@ -71,15 +79,30 @@ class _InventoryScreenState extends State<InventoryScreen> {
             )
             .toList()
           ..sort((a, b) => a.name.compareTo(b.name));
+    final skus =
+        repo.records('retail_skus').where((s) {
+          final archived = s['archived'] == true;
+          final qty = s['stockQty'] as int? ?? 0;
+          final minQty = s['minStockQty'] as int? ?? 0;
+          final haystack =
+              '${s['name']} ${s['skuCode']} ${s['category']} ${s['size']} ${s['color']} ${s['brand'] ?? ''}'
+                  .toLowerCase();
+          return archived == _archived &&
+              (!_lowOnly || qty <= minQty) &&
+              haystack.contains(query);
+        }).toList()..sort(
+          (a, b) => (a['name'] as String).compareTo(b['name'] as String),
+        );
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const EditorialHeader(
-            eyebrow: 'The material library',
+            eyebrow: 'The material & retail library',
             title: 'The fabric of your studio.',
-            subtitle: 'Track materials, suppliers and every stock movement.',
+            subtitle:
+                'Track bespoke materials, suppliers, and ready-to-wear retail SKUs.',
           ),
           const SizedBox(height: 24),
           Wrap(
@@ -88,20 +111,25 @@ class _InventoryScreenState extends State<InventoryScreen> {
             children: [
               ChoiceChip(
                 label: const Text('Materials'),
-                selected: !_suppliers,
-                onSelected: (_) => setState(() => _suppliers = false),
+                selected: _tab == 'materials',
+                onSelected: (_) => setState(() => _tab = 'materials'),
+              ),
+              ChoiceChip(
+                label: const Text('Ready-to-Wear SKUs'),
+                selected: _tab == 'skus',
+                onSelected: (_) => setState(() => _tab = 'skus'),
               ),
               ChoiceChip(
                 label: const Text('Suppliers'),
-                selected: _suppliers,
-                onSelected: (_) => setState(() => _suppliers = true),
+                selected: _tab == 'suppliers',
+                onSelected: (_) => setState(() => _tab = 'suppliers'),
               ),
               FilterChip(
                 label: const Text('Archived'),
                 selected: _archived,
                 onSelected: (v) => setState(() => _archived = v),
               ),
-              if (!_suppliers)
+              if (_tab != 'suppliers')
                 FilterChip(
                   label: const Text('Low stock'),
                   selected: _lowOnly,
@@ -109,11 +137,19 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 ),
               if (repo.canManageStock)
                 FilledButton.icon(
-                  onPressed: () => _suppliers
+                  onPressed: () => _tab == 'suppliers'
                       ? _supplierForm(context, repo)
+                      : _tab == 'skus'
+                      ? _skuForm(context, repo)
                       : _materialForm(context, repo),
                   icon: const Icon(Icons.add),
-                  label: Text(_suppliers ? 'New supplier' : 'New material'),
+                  label: Text(
+                    _tab == 'suppliers'
+                        ? 'New supplier'
+                        : _tab == 'skus'
+                        ? 'New SKU'
+                        : 'New material',
+                  ),
                 ),
             ],
           ),
@@ -121,20 +157,92 @@ class _InventoryScreenState extends State<InventoryScreen> {
           TextField(
             controller: _search,
             onChanged: (_) => setState(() {}),
-            decoration: const InputDecoration(
-              labelText: 'Search materials or suppliers',
-              prefixIcon: Icon(Icons.search),
+            decoration: InputDecoration(
+              labelText: _tab == 'skus'
+                  ? 'Search SKUs by name, barcode, size, or color'
+                  : 'Search materials or suppliers',
+              prefixIcon: const Icon(Icons.search),
             ),
           ),
           const SizedBox(height: 20),
-          if ((_suppliers ? suppliers.isEmpty : materials.isEmpty))
-            const Padding(
-              padding: EdgeInsets.all(28),
+          if ((_tab == 'suppliers'
+              ? suppliers.isEmpty
+              : _tab == 'skus'
+              ? skus.isEmpty
+              : materials.isEmpty))
+            Padding(
+              padding: const EdgeInsets.all(28),
               child: Text(
-                'No matching records. Add a material or supplier to begin.',
+                _tab == 'skus'
+                    ? 'No matching ready-to-wear SKUs. Add a SKU to start selling on POS.'
+                    : 'No matching records. Add a material or supplier to begin.',
               ),
             ),
-          if (_suppliers)
+          if (_tab == 'skus')
+            for (final sku in skus)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: CramaCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        sku['name'] as String,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      Text(
+                        [
+                          sku['skuCode'],
+                          sku['category'],
+                          'Size ${sku['size']}',
+                          sku['color'],
+                          if ((sku['brand'] ?? '').toString().isNotEmpty)
+                            sku['brand'],
+                        ].join(' · '),
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 20,
+                        runSpacing: 8,
+                        children: [
+                          Text('In stock: ${sku['stockQty'] ?? 0} pcs'),
+                          Text(
+                            'Retail: ${formatMoney(sku['priceCents'] as int, currency: sku['currency'] as String? ?? repo.currency)}',
+                          ),
+                          Text(
+                            'Cost: ${formatMoney(sku['costCents'] as int? ?? 0, currency: sku['currency'] as String? ?? repo.currency)}',
+                          ),
+                          Text('Reorder at: ${sku['minStockQty'] ?? 0} pcs'),
+                        ],
+                      ),
+                      if ((sku['stockQty'] as int? ?? 0) <=
+                              (sku['minStockQty'] as int? ?? 0) &&
+                          sku['archived'] != true)
+                        const Padding(
+                          padding: EdgeInsets.only(top: 8),
+                          child: Text('Low stock · consider replenishing'),
+                        ),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          if (repo.canManageStock && sku['archived'] != true)
+                            TextButton(
+                              onPressed: () =>
+                                  _skuAdjustForm(context, repo, sku),
+                              child: const Text('Adjust stock'),
+                            ),
+                          if (repo.canManageStock)
+                            TextButton(
+                              onPressed: () => _skuForm(context, repo, sku),
+                              child: const Text('Edit SKU'),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          if (_tab == 'suppliers')
             for (final supplier in suppliers)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -159,7 +267,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   ),
                 ),
               ),
-          if (!_suppliers)
+          if (_tab == 'materials')
             for (final material in materials)
               Padding(
                 padding: const EdgeInsets.only(bottom: 16),
@@ -633,5 +741,203 @@ class _ReservationsState extends State<_Reservations> {
         child: const Text('Close'),
       ),
     ],
+  );
+}
+
+Future<void> _skuForm(
+  BuildContext context,
+  BusinessRepository repo, [
+  Map<String, dynamic>? sku,
+]) {
+  final id = sku?['id'] as String? ?? newRequestId();
+  final costCents = sku?['costCents'] as int? ?? 0;
+  final priceCents = sku?['priceCents'] as int? ?? 0;
+  return showOperationForm(
+    context,
+    title: sku == null ? 'New ready-to-wear SKU' : 'Edit ready-to-wear SKU',
+    help:
+        'Each active SKU code / barcode must be unique. Clear remaining stock to zero before archiving.',
+    fields: [
+      OperationField(
+        'skuCode',
+        'SKU code / barcode',
+        value: sku?['skuCode'] as String? ?? '',
+        required: true,
+        validate: (v) => v.trim().isEmpty ? 'Enter a SKU code.' : null,
+      ),
+      OperationField(
+        'name',
+        'Product name',
+        value: sku?['name'] as String? ?? '',
+        required: true,
+        validate: (v) => v.trim().isEmpty ? 'Enter a product name.' : null,
+      ),
+      OperationField(
+        'category',
+        'Category',
+        value: sku?['category'] as String? ?? 'Ready-to-Wear',
+        choices: {
+          'Ready-to-Wear': 'Ready-to-Wear',
+          'Kurtas': 'Kurtas',
+          'Dresses': 'Dresses',
+          'Shirts': 'Shirts',
+          'Trousers': 'Trousers',
+          'Sarees': 'Sarees',
+          'Accessories': 'Accessories',
+          if (sku?['category'] != null &&
+              ![
+                'Ready-to-Wear',
+                'Kurtas',
+                'Dresses',
+                'Shirts',
+                'Trousers',
+                'Sarees',
+                'Accessories',
+              ].contains(sku!['category']))
+            sku['category'] as String: sku['category'] as String,
+        },
+      ),
+      OperationField(
+        'size',
+        'Size',
+        value: sku?['size'] as String? ?? 'M',
+        choices: {
+          'XS': 'XS',
+          'S': 'S',
+          'M': 'M',
+          'L': 'L',
+          'XL': 'XL',
+          'XXL': 'XXL',
+          'Free Size': 'Free Size',
+          if (sku?['size'] != null &&
+              ![
+                'XS',
+                'S',
+                'M',
+                'L',
+                'XL',
+                'XXL',
+                'Free Size',
+              ].contains(sku!['size']))
+            sku['size'] as String: sku['size'] as String,
+        },
+      ),
+      OperationField(
+        'color',
+        'Color',
+        value: sku?['color'] as String? ?? '',
+        required: true,
+        validate: (v) => v.trim().isEmpty ? 'Enter a color.' : null,
+      ),
+      OperationField(
+        'brand',
+        'Brand / collection',
+        value: sku?['brand'] as String? ?? '',
+      ),
+      OperationField(
+        'cost',
+        'Unit cost',
+        value: sku == null ? '0.00' : (costCents / 100).toStringAsFixed(2),
+        validate: (v) =>
+            parseMoney(v) == null ? 'Enter a valid cost amount.' : null,
+      ),
+      OperationField(
+        'price',
+        'Selling price',
+        value: sku == null ? '' : (priceCents / 100).toStringAsFixed(2),
+        required: true,
+        validate: (v) {
+          final parsed = parseMoney(v);
+          return parsed == null || parsed <= 0
+              ? 'Selling price must be greater than zero.'
+              : null;
+        },
+      ),
+      OperationField(
+        'minStockQty',
+        'Low-stock reorder threshold (pcs)',
+        value: '${sku?['minStockQty'] ?? 2}',
+        validate: (v) {
+          final parsed = int.tryParse(v.trim());
+          return parsed == null || parsed < 0
+              ? 'Enter zero or a positive whole number.'
+              : null;
+        },
+      ),
+      if (sku == null)
+        OperationField(
+          'stockQty',
+          'Opening stock (pcs)',
+          value: '0',
+          validate: (v) {
+            final parsed = int.tryParse(v.trim());
+            return parsed == null || parsed < 0
+                ? 'Enter zero or a positive whole number.'
+                : null;
+          },
+        ),
+      if (sku != null)
+        OperationField(
+          'archived',
+          'Archive SKU',
+          value: sku['archived'] == true ? 'true' : 'false',
+          choices: const {'false': 'Active SKU', 'true': 'Archived'},
+        ),
+    ],
+    save: (v) => repo.businessAction('PUT', 'retail_skus/$id', {
+      'skuCode': v['skuCode']!.trim().toUpperCase(),
+      'name': v['name']!.trim(),
+      'category': v['category']!.trim(),
+      'size': v['size']!.trim(),
+      'color': v['color']!.trim(),
+      'brand': v['brand']!.trim(),
+      'costCents': parseMoney(v['cost']!) ?? 0,
+      'priceCents': parseMoney(v['price']!)!,
+      'minStockQty': int.tryParse(v['minStockQty']!.trim()) ?? 0,
+      if (sku == null)
+        'stockQty': int.tryParse(v['stockQty']!.trim()) ?? 0
+      else
+        'archived': v['archived'] == 'true',
+    }),
+  );
+}
+
+Future<void> _skuAdjustForm(
+  BuildContext context,
+  BusinessRepository repo,
+  Map<String, dynamic> sku,
+) {
+  final requestId = newRequestId();
+  return showOperationForm(
+    context,
+    title: 'Adjust stock · ${sku['name']}',
+    button: 'Apply adjustment',
+    help:
+        'Current on-hand stock: ${sku['stockQty'] ?? 0} pcs (${sku['skuCode']} · ${sku['size']} · ${sku['color']}). Use positive numbers to add stock or negative numbers to deduct.',
+    fields: [
+      OperationField(
+        'delta',
+        'Quantity change (+/- pcs)',
+        required: true,
+        validate: (v) {
+          final parsed = int.tryParse(v.trim());
+          return parsed == null || parsed == 0
+              ? 'Enter a non-zero whole number.'
+              : null;
+        },
+      ),
+      OperationField(
+        'reason',
+        'Reason',
+        required: true,
+        validate: (v) => v.trim().isEmpty ? 'Enter a reason.' : null,
+      ),
+    ],
+    save: (v) =>
+        repo.businessAction('POST', 'retail_skus/${sku['id']}/adjust', {
+          'requestId': requestId,
+          'delta': int.parse(v['delta']!.trim()),
+          'reason': v['reason']!.trim(),
+        }),
   );
 }

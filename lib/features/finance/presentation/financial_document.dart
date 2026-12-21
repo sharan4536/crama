@@ -65,6 +65,8 @@ Future<Uint8List> buildFinancialPdf(
               ? 'Invoice'
               : kind == 'credit'
               ? 'Credit note'
+              : kind == 'receipt'
+              ? 'Sales receipt'
               : 'Payslip',
           style: pw.TextStyle(
             font: heading,
@@ -149,6 +151,51 @@ Future<Uint8List> buildFinancialPdf(
           line('Refund reference', '${record['reference'] ?? ''}'),
           pw.SizedBox(height: 16),
           pw.Text('Reason: ${record['reason']}'),
+        ] else if (kind == 'receipt') ...[
+          line('Receipt number', '${record['receiptNumber'] ?? record['id']}'),
+          line('Date', '${record['createdAt']}'.split('T').first),
+          line('Customer', '${record['customerName'] ?? 'Walk-in customer'}'),
+          line(
+            'Payment method',
+            '${record['paymentMethod'] ?? 'cash'}'.toUpperCase(),
+          ),
+          line('Status', '${record['status'] ?? 'completed'}'),
+          pw.SizedBox(height: 16),
+          pw.TableHelper.fromTextArray(
+            headers: ['Item', 'Variant', 'Qty', 'Total ($currency)'],
+            data: [
+              for (final item in (record['items'] as List? ?? []))
+                [
+                  '${item['name']} (${item['skuCode']})',
+                  '${item['size']} · ${item['color']}',
+                  '${item['qty']}',
+                  (((item['lineTotalCents'] as num?)?.toInt() ?? 0) / 100)
+                      .toStringAsFixed(2),
+                ],
+            ],
+            headerDecoration: pw.BoxDecoration(
+              color: PdfColor.fromHex('#F2EBED'),
+            ),
+            headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+            cellPadding: const pw.EdgeInsets.all(8),
+            cellAlignments: {
+              0: pw.Alignment.centerLeft,
+              1: pw.Alignment.centerLeft,
+              2: pw.Alignment.centerRight,
+              3: pw.Alignment.centerRight,
+            },
+          ),
+          pw.SizedBox(height: 16),
+          if ((record['discountCents'] as num? ?? 0) > 0)
+            line('Discount', '-${money(record['discountCents'])}'),
+          line('Subtotal', money(record['subtotalCents'])),
+          line(
+            '${record['taxLabel'] ?? 'Tax'} (${((record['taxBps'] as num?)?.toInt() ?? 0) / 100}%, included)',
+            money(record['taxCents']),
+          ),
+          line('Total paid', money(record['totalCents']), strong: true),
+          if ((record['returnedCents'] as num? ?? 0) > 0)
+            line('Returned / exchanged', money(record['returnedCents'])),
         ] else ...[
           line('Employee', '${record['employeeName']}'),
           line('Period', '${record['month']}'),
@@ -186,8 +233,9 @@ Future<void> openFinancialDocument(
   try {
     final bytes = await buildFinancialPdf(kind, record);
     if (!context.mounted) return;
-    final name = '$kind-${record['number'] ?? record['month'] ?? record['id']}'
-        .replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
+    final name =
+        '$kind-${record['receiptNumber'] ?? record['number'] ?? record['month'] ?? record['id']}'
+            .replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => Scaffold(
@@ -197,6 +245,8 @@ Future<void> openFinancialDocument(
                   ? 'Invoice PDF'
                   : kind == 'credit'
                   ? 'Credit note PDF'
+                  : kind == 'receipt'
+                  ? 'Receipt PDF'
                   : 'Payslip PDF',
             ),
           ),

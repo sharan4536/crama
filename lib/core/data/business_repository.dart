@@ -197,7 +197,11 @@ class DemoBusinessRepository extends BusinessRepository
                 stage: OrderStage.delivered,
               ),
             ]
-          : [];
+          : [] {
+    if (seed) {
+      localFinance.seedRetailSkus(currency);
+    }
+  }
   @override
   bool get isDemo => true;
   @override

@@ -21,6 +21,7 @@ import '../../features/intelligence/presentation/intelligence_center_screen.dart
 import '../../features/settings/presentation/business_settings_screen.dart';
 import '../../features/finance/presentation/finance_settings_screen.dart';
 import '../../features/finance/presentation/expenses_screen.dart';
+import '../../features/retail/presentation/retail_pos_screen.dart';
 import '../../features/staff/presentation/team_access_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
@@ -82,6 +83,7 @@ final GoRouter appRouter = GoRouter(
                 initialQuery: state.uri.queryParameters['query'] ?? '',
                 initialSuppliers:
                     state.uri.queryParameters['suppliers'] == 'true',
+                initialTab: state.uri.queryParameters['tab'],
               ),
             ),
           ],
@@ -173,6 +175,13 @@ final GoRouter appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/subscription',
       builder: (context, state) => const PricingScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/pos',
+      builder: (context, state) => RetailPosScreen(
+        initialTab: state.uri.queryParameters['tab'] == 'sales' ? 1 : 0,
+      ),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

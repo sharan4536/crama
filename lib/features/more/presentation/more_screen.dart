@@ -20,129 +20,144 @@ class MoreScreen extends StatelessWidget {
                 horizontal: isDesktop ? 48.0 : 20.0,
                 vertical: 32.0,
               ),
-              sliver: SliverList(
-                delegate: SliverChildListDelegate([
-                  const EditorialHeader(
-                    eyebrow: 'Behind the scenes',
-                    title: 'A studio, well considered.',
-                    subtitle:
-                        'Your team, your business, and all the finer details.',
-                  ),
-                  const SizedBox(height: 32),
-                  _buildSection(context, 'Business Management', [
-                    _buildMenuItem(
-                      context,
-                      Icons.checkroom_outlined,
-                      'Garment Master & Fabric Estimates',
-                      () => context.push('/garment-master'),
+              sliver: SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const EditorialHeader(
+                      eyebrow: 'Behind the scenes',
+                      title: 'A studio, well considered.',
+                      subtitle:
+                          'Your team, your business, and all the finer details.',
                     ),
-                    _buildMenuItem(
-                      context,
-                      Icons.people_rounded,
-                      'Workers',
-                      () {
-                        context.push('/workers');
-                      },
-                    ),
-                    _buildMenuItem(
-                      context,
-                      Icons.access_time_rounded,
-                      'Attendance',
-                      () {
-                        context.push('/workers?tab=attendance');
-                      },
-                    ),
-                    _buildMenuItem(
-                      context,
-                      Icons.account_balance_wallet_rounded,
-                      'Payroll',
-                      () {
-                        context.push('/workers?tab=payroll');
-                      },
-                    ),
-                  ]),
-                  const SizedBox(height: 24),
-                  _buildSection(context, 'Finances & Insights', [
-                    _buildMenuItem(
-                      context,
-                      Icons.receipt_long_outlined,
-                      'Invoices & Credits',
-                      () => context.push('/billing'),
-                    ),
-                    _buildMenuItem(
-                      context,
-                      Icons.bar_chart_rounded,
-                      'Reports & Analytics',
-                      () {
-                        context.push('/analytics');
-                      },
-                    ),
-                    _buildMenuItem(
-                      context,
-                      Icons.receipt_long_rounded,
-                      'Expenses',
-                      () => context.push('/expenses'),
-                    ),
-                    _buildMenuItem(
-                      context,
-                      Icons.request_quote_rounded,
-                      'Tax settings',
-                      () => context.push('/finance-settings'),
-                    ),
-                  ]),
-                  const SizedBox(height: 24),
-                  _buildSection(context, 'Settings & Support', [
-                    _buildMenuItem(
-                      context,
-                      Icons.business_rounded,
-                      'Business Profile',
-                      () => context.push('/settings'),
-                    ),
-                    _buildMenuItem(
-                      context,
-                      Icons.store_rounded,
-                      'Branches',
-                      () => _showComingSoon(context, 'Branches'),
-                    ),
-                    _buildMenuItem(
-                      context,
-                      Icons.workspace_premium_rounded,
-                      'Subscription',
-                      () {
-                        context.push('/subscription');
-                      },
-                    ),
-                    _buildMenuItem(
-                      context,
-                      Icons.settings_rounded,
-                      'Settings',
-                      () {
-                        context.push('/settings');
-                      },
-                    ),
-                    _buildMenuItem(
-                      context,
-                      Icons.psychology_rounded,
-                      'AI Settings',
-                      () {
-                        context.push('/intelligence');
-                      },
-                    ),
-                    _buildMenuItem(
-                      context,
-                      Icons.help_outline_rounded,
-                      'Support & Help',
-                      () => _showComingSoon(context, 'Support & Help'),
-                    ),
-                    _buildMenuItem(
-                      context,
-                      Icons.info_outline_rounded,
-                      'About',
-                      () => _showComingSoon(context, 'About'),
-                    ),
-                  ]),
-                  const SizedBox(height: 120), // Padding for bottom nav
-                ]),
+                    const SizedBox(height: 32),
+                    _buildSection(context, 'Business Management', [
+                      _buildMenuItem(
+                        context,
+                        Icons.point_of_sale_rounded,
+                        'Retail POS & Returns',
+                        () => context.push('/pos'),
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.checkroom_rounded,
+                        'Ready-to-Wear SKUs',
+                        () => context.go('/inventory?tab=skus'),
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.checkroom_outlined,
+                        'Garment Master & Fabric Estimates',
+                        () => context.push('/garment-master'),
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.people_rounded,
+                        'Workers',
+                        () {
+                          context.push('/workers');
+                        },
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.access_time_rounded,
+                        'Attendance',
+                        () {
+                          context.push('/workers?tab=attendance');
+                        },
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.account_balance_wallet_rounded,
+                        'Payroll',
+                        () {
+                          context.push('/workers?tab=payroll');
+                        },
+                      ),
+                    ]),
+                    const SizedBox(height: 24),
+                    _buildSection(context, 'Finances & Insights', [
+                      _buildMenuItem(
+                        context,
+                        Icons.receipt_long_outlined,
+                        'Invoices & Credits',
+                        () => context.push('/billing'),
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.bar_chart_rounded,
+                        'Reports & Analytics',
+                        () {
+                          context.push('/analytics');
+                        },
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.receipt_long_rounded,
+                        'Expenses',
+                        () => context.push('/expenses'),
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.request_quote_rounded,
+                        'Tax settings',
+                        () => context.push('/finance-settings'),
+                      ),
+                    ]),
+                    const SizedBox(height: 24),
+                    _buildSection(context, 'Settings & Support', [
+                      _buildMenuItem(
+                        context,
+                        Icons.business_rounded,
+                        'Business Profile',
+                        () => context.push('/settings'),
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.store_rounded,
+                        'Branches',
+                        () => _showComingSoon(context, 'Branches'),
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.workspace_premium_rounded,
+                        'Subscription',
+                        () {
+                          context.push('/subscription');
+                        },
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.settings_rounded,
+                        'Settings',
+                        () {
+                          context.push('/settings');
+                        },
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.psychology_rounded,
+                        'AI Settings',
+                        () {
+                          context.push('/intelligence');
+                        },
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.help_outline_rounded,
+                        'Support & Help',
+                        () => _showComingSoon(context, 'Support & Help'),
+                      ),
+                      _buildMenuItem(
+                        context,
+                        Icons.info_outline_rounded,
+                        'About',
+                        () => _showComingSoon(context, 'About'),
+                      ),
+                    ]),
+                    const SizedBox(height: 120), // Padding for bottom nav
+                  ],
+                ),
               ),
             ),
           ],

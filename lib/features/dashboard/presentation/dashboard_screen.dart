@@ -255,6 +255,12 @@ class DashboardScreen extends StatelessWidget {
       final columns = box.maxWidth > 700 ? 4 : 2;
       final items = <(String, String, IconData, VoidCallback)>[
         (
+          'Quick Sale (POS)',
+          'Ready-to-wear counter checkout',
+          Icons.point_of_sale_rounded,
+          () => context.push('/pos'),
+        ),
+        (
           'New Order',
           'Start something beautiful',
           Icons.add_rounded,

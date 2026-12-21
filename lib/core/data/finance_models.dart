@@ -29,6 +29,9 @@ const financeCollections = [
   'payroll',
   'expenses',
   'credits',
+  'retail_skus',
+  'retail_sales',
+  'retail_returns',
 ];
 String dateOnly(DateTime date) =>
     '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';

@@ -49,6 +49,7 @@ class AIActionSheet extends StatelessWidget {
             builder: (context, box) {
               final columns = box.maxWidth > 500 ? 4 : 2;
               final actions = <(IconData, String)>[
+                (Icons.point_of_sale_outlined, 'Quick Sale'),
                 (Icons.add_rounded, 'Create Order'),
                 (Icons.receipt_long_outlined, 'Generate Invoice'),
                 (Icons.mic_none_rounded, 'Voice Billing'),
@@ -56,7 +57,6 @@ class AIActionSheet extends StatelessWidget {
                 (Icons.center_focus_strong_outlined, 'Scan Design'),
                 (Icons.person_add_outlined, 'Add Customer'),
                 (Icons.chat_bubble_outline_rounded, 'Ask AI'),
-                (Icons.request_quote_outlined, 'Quick Quote'),
               ];
               return Wrap(
                 spacing: 12,
@@ -76,6 +76,11 @@ class AIActionSheet extends StatelessWidget {
                               ? () {
                                   Navigator.of(context).pop();
                                   context.push('/ai');
+                                }
+                              : action.$2 == 'Quick Sale'
+                              ? () {
+                                  Navigator.of(context).pop();
+                                  context.push('/pos');
                                 }
                               : action.$2 == 'Create Order'
                               ? () {
