@@ -1,12 +1,26 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:crama/core/routing/app_router.dart';
 import 'package:crama/main.dart';
+import 'package:crama/core/data/business_models.dart';
+import 'package:crama/core/theme/crama_theme.dart';
+import 'package:crama/features/auth/presentation/auth_screen.dart';
+import 'package:crama/features/splash/presentation/splash_screen.dart';
+import 'package:crama/features/new_order/presentation/new_order_flow.dart';
+import 'package:crama/features/insights/presentation/ai_insights_screen.dart';
+import 'package:crama/features/intelligence/presentation/intelligence_screen.dart';
+import 'package:crama/features/billing/presentation/premium_invoice_screen.dart';
+import 'package:crama/directory_screen.dart';
+import 'package:crama/features/new_order/presentation/steps/select_garment_step.dart';
+import 'package:crama/features/new_order/presentation/steps/capture_measurements_step.dart';
 
 // Minimal 1x1 transparent PNG so offline widget tests can render screens
 // that reference NetworkImage URLs without live network access.
@@ -78,8 +92,20 @@ class _FakeHttpClientResponse extends Stream<List<int>>
 }
 
 void main() {
-  setUpAll(() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
     HttpOverrides.global = _TestHttpOverrides();
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
+    for (final entry in {
+      'DM Sans': 'DMSans.ttf',
+      'Cormorant Garamond': 'CormorantGaramond.ttf',
+    }.entries) {
+      final loader = FontLoader(entry.key)
+        ..addFont(rootBundle.load('assets/fonts/${entry.value}'));
+      await loader.load();
+    }
   });
 
   setUp(() {
@@ -100,7 +126,7 @@ void main() {
       await tester.pumpWidget(const CramaApp());
       await tester.pumpAndSettle();
 
-      expect(find.text("TODAY'S REVENUE"), findsOneWidget);
+      expect(find.text('TOTAL COLLECTED'), findsOneWidget);
 
       await tester.tap(find.text('Orders').first);
       await tester.pumpAndSettle();
@@ -112,15 +138,15 @@ void main() {
 
       await tester.tap(find.text('Inventory').first);
       await tester.pumpAndSettle();
-      expect(find.text('Midnight Velvet'), findsOneWidget);
+      expect(find.text('New material'), findsOneWidget);
 
       await tester.tap(find.text('More').first);
       await tester.pumpAndSettle();
-      expect(find.text('Business Management'), findsOneWidget);
+      expect(find.text('Subscription'), findsOneWidget);
 
       await tester.tap(find.text('Dashboard').first);
       await tester.pumpAndSettle();
-      expect(find.text("TODAY'S REVENUE"), findsOneWidget);
+      expect(find.text('TOTAL COLLECTED'), findsOneWidget);
     },
   );
 
@@ -131,12 +157,12 @@ void main() {
       await tester.pumpWidget(const CramaApp());
       await tester.pumpAndSettle();
 
-      expect(find.text("TODAY'S REVENUE"), findsOneWidget);
+      expect(find.text('TOTAL COLLECTED'), findsOneWidget);
 
       await tester.ensureVisible(find.text('Update Stock'));
       await tester.tap(find.text('Update Stock'));
       await tester.pumpAndSettle();
-      expect(find.text('Midnight Velvet'), findsOneWidget);
+      expect(find.text('New material'), findsOneWidget);
 
       await tester.tap(find.byIcon(Icons.shopping_bag_rounded));
       await tester.pumpAndSettle();
@@ -152,7 +178,7 @@ void main() {
 
       await tester.tap(find.byIcon(Icons.dashboard_rounded));
       await tester.pumpAndSettle();
-      expect(find.text("TODAY'S REVENUE"), findsOneWidget);
+      expect(find.text('TOTAL COLLECTED'), findsOneWidget);
     },
   );
 
@@ -166,13 +192,15 @@ void main() {
       await tester.tap(find.text('More').first);
       await tester.pumpAndSettle();
 
+      await tester.ensureVisible(find.text('Subscription'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Subscription'));
       await tester.pumpAndSettle();
-      expect(find.text('Elevate Your Maison'), findsOneWidget);
+      expect(find.text('Room for your next chapter.'), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.arrow_back_ios_new_rounded));
+      await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.text('Business Management'), findsOneWidget);
+      expect(find.text('Subscription'), findsOneWidget);
 
       await tester.tap(find.text('AI'));
       await tester.pumpAndSettle();
@@ -197,7 +225,7 @@ void main() {
         await tester.pumpAndSettle();
 
         final isDesktop = entry.value.width > 900;
-        expect(find.text("TODAY'S REVENUE"), findsOneWidget);
+        expect(find.text('TOTAL COLLECTED'), findsOneWidget);
 
         await tester.tap(
           isDesktop
@@ -219,8 +247,113 @@ void main() {
           isDesktop ? find.text('More').first : find.byIcon(Icons.menu_rounded),
         );
         await tester.pumpAndSettle();
+        await tester.drag(
+          find.text('Business Management'),
+          const Offset(0, -400),
+        );
+        await tester.pumpAndSettle();
         expect(find.text('Settings & Support'), findsOneWidget);
       },
     );
+  }
+
+  for (final viewport in <String, Size>{
+    'mobile': const Size(390, 844),
+    'tablet': const Size(768, 1024),
+    'desktop': const Size(1280, 900),
+  }.entries) {
+    testWidgets('Every registered route lays out at ${viewport.key}', (
+      tester,
+    ) async {
+      await setViewport(tester, viewport.value);
+      final captureKey = GlobalKey();
+      await tester.pumpWidget(
+        RepaintBoundary(key: captureKey, child: const CramaApp()),
+      );
+      for (final route in [
+        '/dashboard',
+        '/orders',
+        '/orders/new',
+        '/orders/ORD-8924',
+        '/customers',
+        '/inventory',
+        '/more',
+        '/search',
+        '/ai',
+        '/billing',
+        '/customers/profile',
+        '/settings',
+        '/workers',
+        '/analytics',
+        '/subscription',
+        '/intelligence',
+        '/finance-settings',
+        '/expenses',
+        '/team-access',
+      ]) {
+        appRouter.go(route);
+        await tester.pumpAndSettle();
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: '$route at ${viewport.key}',
+        );
+        if (const bool.fromEnvironment('CRAMA_CAPTURE')) {
+          final boundary =
+              captureKey.currentContext!.findRenderObject()!
+                  as RenderRepaintBoundary;
+          await tester.runAsync(() async {
+            final image = await boundary.toImage();
+            final bytes = await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
+            final directory = Directory('build/design-preview');
+            await directory.create(recursive: true);
+            await File(
+              '${directory.path}/${viewport.key}-${route.substring(1).replaceAll('/', '-')}.png',
+            ).writeAsBytes(bytes!.buffer.asUint8List());
+            image.dispose();
+          });
+        }
+      }
+    });
+
+    testWidgets('Unregistered prototype screens lay out at ${viewport.key}', (
+      tester,
+    ) async {
+      await setViewport(tester, viewport.value);
+      for (final screen in <Widget>[
+        const AuthScreen(),
+        const SplashScreen(),
+        const NewOrderFlow(),
+        SelectGarmentStep(onSelected: (_) {}),
+        CaptureMeasurementsStep(
+          garment: garmentCatalog.first,
+          controllers: {
+            for (final key in measurementLabels.keys)
+              key: TextEditingController(),
+          },
+          onChanged: () {},
+        ),
+        const AiInsightsScreen(),
+        const IntelligenceScreen(),
+        const PremiumInvoiceScreen(),
+        const DirectoryScreen(),
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: CramaTheme.editorialTheme,
+            home: Scaffold(body: screen),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: '${screen.runtimeType} at ${viewport.key}',
+        );
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+    });
   }
 }

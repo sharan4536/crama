@@ -16,7 +16,7 @@ void main() {
     await tester.pumpWidget(const CramaApp());
     await tester.pumpAndSettle();
 
-    expect(find.text("TODAY'S REVENUE"), findsOneWidget);
-    expect(find.text('\$24,890'), findsOneWidget);
+    expect(find.text('TOTAL COLLECTED'), findsOneWidget);
+    expect(find.text('\$7,150.00'), findsOneWidget);
   });
 }

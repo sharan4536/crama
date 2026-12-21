@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../features/garments/presentation/garment_master_screen.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../shared/widgets/crama_scaffold.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/copilot/presentation/copilot_screen.dart';
+import '../../features/new_order/presentation/new_order_flow.dart';
+import '../../features/orders/presentation/order_detail_screen.dart';
 import '../../features/subscription/presentation/pricing_screen.dart';
 import '../../features/search/presentation/universal_search_screen.dart';
 import '../../features/crm/presentation/customers_list_screen.dart';
@@ -15,6 +18,10 @@ import '../../features/inventory/presentation/inventory_screen.dart';
 import '../../features/staff/presentation/staff_screen.dart';
 import '../../features/analytics/presentation/analytics_screen.dart';
 import '../../features/intelligence/presentation/intelligence_center_screen.dart';
+import '../../features/settings/presentation/business_settings_screen.dart';
+import '../../features/finance/presentation/finance_settings_screen.dart';
+import '../../features/finance/presentation/expenses_screen.dart';
+import '../../features/staff/presentation/team_access_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'root',
@@ -24,6 +31,16 @@ final GoRouter appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: '/dashboard',
   routes: [
+    GoRoute(
+      path: '/garment-master',
+      builder: (context, state) => const GarmentMasterScreen(),
+    ),
+    GoRoute(
+      path: '/fabric-estimate',
+      builder: (context, state) => FabricEstimateScreen(
+        garmentId: state.uri.queryParameters['id'] ?? 'M12',
+      ),
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return CramaScaffold(navigationShell: navigationShell);
@@ -61,7 +78,11 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: '/inventory',
-              builder: (context, state) => const InventoryScreen(),
+              builder: (context, state) => InventoryScreen(
+                initialQuery: state.uri.queryParameters['query'] ?? '',
+                initialSuppliers:
+                    state.uri.queryParameters['suppliers'] == 'true',
+              ),
             ),
           ],
         ),
@@ -77,6 +98,33 @@ final GoRouter appRouter = GoRouter(
       ],
     ),
 
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/orders/new',
+      builder: (context, state) =>
+          NewOrderFlow(draftId: state.uri.queryParameters['draft']),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/orders/:orderId',
+      builder: (context, state) =>
+          OrderDetailScreen(orderId: state.pathParameters['orderId']!),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/finance-settings',
+      builder: (context, state) => const FinanceSettingsScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/expenses',
+      builder: (context, state) => const ExpensesScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/team-access',
+      builder: (context, state) => const TeamAccessScreen(),
+    ),
     // Top level full screen routes
     GoRoute(
       path: '/search',
@@ -101,18 +149,20 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/customers/profile',
-      builder: (context, state) => const CustomerProfileScreen(),
+      builder: (context, state) =>
+          CustomerProfileScreen(customerId: state.uri.queryParameters['id']),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/settings',
-      builder: (context, state) =>
-          const PricingScreen(), // Temporary mapping for Settings
+      builder: (context, state) => const BusinessSettingsScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/workers',
-      builder: (context, state) => const StaffScreen(),
+      builder: (context, state) => StaffScreen(
+        initialTab: state.uri.queryParameters['tab'] ?? 'employees',
+      ),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

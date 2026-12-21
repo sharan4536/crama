@@ -19,7 +19,7 @@ class PremiumInvoiceScreen extends StatelessWidget {
                   gradient: RadialGradient(
                     center: Alignment.center,
                     radius: 1.5,
-                    colors: [Color(0xFF0D1C2D), Colors.transparent],
+                    colors: [Color(0xFFF1ECE5), Colors.transparent],
                   ),
                 ),
               ),
@@ -57,7 +57,7 @@ class PremiumInvoiceScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
           decoration: BoxDecoration(
             color: CramaColors.tertiary.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(6),
             border: Border.all(
               color: CramaColors.tertiary.withValues(alpha: 0.3),
             ),
@@ -71,12 +71,6 @@ class PremiumInvoiceScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: CramaColors.tertiary,
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: CramaColors.tertiary.withValues(alpha: 0.8),
-                      blurRadius: 4,
-                    ),
-                  ],
                 ),
               ),
               const SizedBox(width: 8),
@@ -131,16 +125,9 @@ class PremiumInvoiceScreen extends StatelessWidget {
   Widget _buildWalletCard(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF0A0A0B).withValues(alpha: 0.8),
-        borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.5),
-            blurRadius: 40,
-            offset: const Offset(0, 20),
-          ),
-        ],
+        color: const Color(0xFFFFFEFC).withValues(alpha: 0.8),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: CramaColors.outlineVariant),
       ),
       child: Stack(
         children: [
@@ -177,7 +164,7 @@ class PremiumInvoiceScreen extends StatelessWidget {
                 _buildCardHeader(context),
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 32),
-                  child: Divider(color: Colors.white10),
+                  child: Divider(color: CramaColors.outlineVariant),
                 ),
                 _buildClientInfoGrid(context),
                 const SizedBox(height: 32),
@@ -194,7 +181,7 @@ class PremiumInvoiceScreen extends StatelessWidget {
                           height: 2,
                           margin: const EdgeInsets.symmetric(horizontal: 2),
                           color: index % 2 == 0
-                              ? Colors.white.withValues(alpha: 0.1)
+                              ? CramaColors.outlineVariant
                               : Colors.transparent,
                         ),
                       ),
@@ -212,9 +199,10 @@ class PremiumInvoiceScreen extends StatelessWidget {
   }
 
   Widget _buildCardHeader(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Wrap(
+      spacing: 24,
+      runSpacing: 20,
+      crossAxisAlignment: WrapCrossAlignment.start,
       children: [
         Row(
           children: [
@@ -231,13 +219,6 @@ class PremiumInvoiceScreen extends StatelessWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black26,
-                    blurRadius: 10,
-                    offset: Offset(0, 4),
-                  ),
-                ],
               ),
               child: const Icon(
                 Icons.architecture_rounded,
@@ -365,7 +346,7 @@ class PremiumInvoiceScreen extends StatelessWidget {
 
         const Padding(
           padding: EdgeInsets.symmetric(vertical: 24),
-          child: Divider(color: Colors.white10),
+          child: Divider(color: CramaColors.outlineVariant),
         ),
 
         Row(
@@ -455,13 +436,13 @@ class PremiumInvoiceScreen extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
+            color: CramaColors.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(8),
           ),
           child: const Icon(
             Icons.qr_code_2_rounded,
             size: 80,
-            color: Colors.black,
+            color: CramaColors.onSurface,
           ),
         ),
         const SizedBox(height: 16),
@@ -495,9 +476,9 @@ class PremiumInvoiceScreen extends StatelessWidget {
   Widget _buildActionButton(BuildContext context, IconData icon, String label) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF0A0A0B).withValues(alpha: 0.8),
+        color: const Color(0xFFFFFEFC).withValues(alpha: 0.8),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        border: Border.all(color: CramaColors.outlineVariant),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

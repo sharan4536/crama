@@ -24,17 +24,14 @@ class TransactionalHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return ClipRect(
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 32, sigmaY: 32),
+        filter: ImageFilter.blur(sigmaX: 0, sigmaY: 0),
         child: Container(
           height: 80,
           padding: const EdgeInsets.symmetric(horizontal: 24),
           decoration: BoxDecoration(
             color: CramaColors.surface.withValues(alpha: 0.8),
             border: Border(
-              bottom: BorderSide(
-                color: Colors.white.withValues(alpha: 0.05),
-                width: 1,
-              ),
+              bottom: BorderSide(color: CramaColors.outlineVariant, width: 1),
             ),
           ),
           child: Row(
@@ -74,18 +71,8 @@ class TransactionalHeader extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: isActive || isPast
                               ? CramaColors.tertiary
-                              : Colors.white.withValues(alpha: 0.2),
+                              : CramaColors.outlineVariant,
                           borderRadius: BorderRadius.circular(2),
-                          boxShadow: isActive
-                              ? [
-                                  BoxShadow(
-                                    color: CramaColors.tertiary.withValues(
-                                      alpha: 0.5,
-                                    ),
-                                    blurRadius: 10,
-                                  ),
-                                ]
-                              : [],
                         ),
                       );
                     }),

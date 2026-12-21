@@ -29,7 +29,7 @@ class CramaSelectableCard extends StatelessWidget {
               color: isSelected
                   ? CramaColors.tertiary.withValues(alpha: 0.1)
                   : Colors.transparent,
-              borderRadius: BorderRadius.circular(32),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: isSelected
                     ? CramaColors.tertiary.withValues(alpha: 0.5)
@@ -52,12 +52,6 @@ class CramaSelectableCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: CramaColors.tertiary,
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: CramaColors.tertiary.withValues(alpha: 0.6),
-                    blurRadius: 15,
-                  ),
-                ],
               ),
               child: const Icon(
                 Icons.check_rounded,

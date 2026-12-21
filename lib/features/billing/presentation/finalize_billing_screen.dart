@@ -1,403 +1,285 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
-import '../../../../core/theme/crama_colors.dart';
-import '../../../../shared/widgets/crama_card.dart';
-import '../../../../shared/widgets/crama_button.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/data/business_repository.dart';
+import '../../../core/data/business_models.dart';
+import '../../../shared/widgets/editorial.dart';
+import '../../../shared/widgets/crama_card.dart';
+import '../../../shared/widgets/operation_form.dart';
+import '../../finance/presentation/finance_forms.dart';
+import '../../finance/presentation/financial_document.dart';
+import '../../finance/presentation/integration_screens.dart';
 
-class FinalizeBillingScreen extends StatelessWidget {
+class FinalizeBillingScreen extends StatefulWidget {
   const FinalizeBillingScreen({super.key});
+  @override
+  State<FinalizeBillingScreen> createState() => _FinalizeBillingScreenState();
+}
 
+class _FinalizeBillingScreenState extends State<FinalizeBillingScreen> {
+  String _query = '';
+  int _limit = 100;
   @override
   Widget build(BuildContext context) {
-    final isDesktop = MediaQuery.of(context).size.width > 900;
-
+    final repo = StudioScope.of(context);
+    final invoices =
+        repo
+            .records('invoices')
+            .where(
+              (i) => '${i['number']} ${i['orderId']} ${i['customer']['name']}'
+                  .toLowerCase()
+                  .contains(_query.toLowerCase()),
+            )
+            .toList()
+          ..sort((a, b) => (b['issuedAt'] as String).compareTo(a['issuedAt']));
     return Scaffold(
-      backgroundColor: CramaColors.background,
-      body: Stack(
-        children: [
-          // Main Scrollable Content
-          SingleChildScrollView(
-            padding: EdgeInsets.only(
-              top: 100, // Header
-              bottom: 120, // Bottom Action Bar
-              left: isDesktop ? 48.0 : 20.0,
-              right: isDesktop ? 48.0 : 20.0,
+      appBar: AppBar(title: const Text('Invoices & credits')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const EditorialHeader(
+              eyebrow: 'A considered close',
+              title: 'Invoices that keep their history.',
+              subtitle:
+                  'Issue an order-linked invoice, print or share its PDF, and record credits with a reason.',
             ),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1000),
-                child: Flex(
-                  direction: isDesktop ? Axis.horizontal : Axis.vertical,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Left Column: Details
-                    Expanded(
-                      flex: isDesktop ? 7 : 0,
-                      child: Column(
+            const SizedBox(height: 24),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                if (repo.canManageStock)
+                  FilledButton.icon(
+                    onPressed: () => _issueInvoice(context, repo),
+                    icon: const Icon(Icons.add),
+                    label: const Text('Issue invoice'),
+                  ),
+                OutlinedButton(
+                  onPressed: () => context.push('/finance-settings'),
+                  child: const Text('Country, currency & tax'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            TextField(
+              onChanged: (v) => setState(() => _query = v),
+              decoration: const InputDecoration(
+                labelText: 'Search invoices by number, order or customer',
+                prefixIcon: Icon(Icons.search),
+              ),
+            ),
+            const SizedBox(height: 20),
+            if (invoices.isEmpty)
+              const Padding(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                  'No invoices match this view. Create an order and set your business name and address to begin.',
+                ),
+              ),
+            for (final invoice in invoices.take(_limit))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: CramaCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        invoice['number'],
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      Text(
+                        '${invoice['customer']['name']} · ${invoice['orderId']}',
+                      ),
+                      Text(
+                        'Issued ${invoice['issuedAt'].toString().split('T').first}',
+                      ),
+                      Text(
+                        'Original total: ${formatMoney(invoice['totalCents'], currency: invoice['currency'])}',
+                      ),
+                      Text(
+                        'Credits: ${formatMoney(invoice['creditedCents'] ?? 0, currency: invoice['currency'])} · Refunds: ${formatMoney(invoice['refundedCents'] ?? 0, currency: invoice['currency'])}',
+                      ),
+                      Text(
+                        'Current order balance: ${formatMoney(repo.order(invoice['orderId'])?.balanceCents ?? 0, currency: invoice['currency'])}',
+                      ),
+                      Wrap(
+                        spacing: 8,
                         children: [
-                          _buildCustomerSummary(context),
-                          const SizedBox(height: 24),
-                          _buildGarmentSelection(context, isDesktop),
+                          TextButton(
+                            onPressed: () => openFinancialDocument(
+                              context,
+                              'invoice',
+                              invoice,
+                            ),
+                            child: const Text('Invoice PDF'),
+                          ),
+                          TextButton(
+                            onPressed: () =>
+                                context.push('/orders/${invoice['orderId']}'),
+                            child: const Text('Open order'),
+                          ),
+                          if (repo.canManageStock &&
+                              (invoice['creditedCents'] ?? 0) <
+                                  invoice['totalCents'])
+                            TextButton(
+                              onPressed: () =>
+                                  _creditForm(context, repo, invoice),
+                              child: const Text('Record credit / refund'),
+                            ),
+                          if (repo.canManageStock &&
+                              (repo.order(invoice['orderId'])?.balanceCents ??
+                                      0) >
+                                  0)
+                            TextButton(
+                              onPressed: () => createPaymentLink(
+                                context,
+                                repo,
+                                invoice['orderId'],
+                              ),
+                              child: const Text('Create payment link'),
+                            ),
                         ],
                       ),
-                    ),
-
-                    SizedBox(
-                      width: isDesktop ? 32 : 0,
-                      height: isDesktop ? 0 : 24,
-                    ),
-
-                    // Right Column: Pricing
-                    Expanded(
-                      flex: isDesktop ? 5 : 0,
-                      child: _buildPricingBreakdown(context),
-                    ),
-                  ],
+                      for (final credit
+                          in repo
+                              .records('credits')
+                              .where((c) => c['invoiceId'] == invoice['id']))
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(
+                            'Credit · ${formatMoney(credit['amountCents'], currency: credit['currency'])}',
+                          ),
+                          subtitle: Text(credit['reason']),
+                          trailing: IconButton(
+                            tooltip: 'Credit note PDF',
+                            icon: const Icon(Icons.picture_as_pdf_outlined),
+                            onPressed: () => openFinancialDocument(
+                              context,
+                              'credit',
+                              credit,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ),
-
-          // Top Header
-          _buildTopHeader(context),
-
-          // Bottom Action Bar
-          _buildBottomActionBar(context),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTopHeader(BuildContext context) {
-    return Positioned(
-      top: 0,
-      left: 0,
-      right: 0,
-      child: ClipRect(
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 32, sigmaY: 32),
-          child: Container(
-            height: 80,
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            decoration: BoxDecoration(
-              color: CramaColors.surface.withValues(alpha: 0.8),
-              border: Border(
-                bottom: BorderSide(
-                  color: Colors.white.withValues(alpha: 0.1),
-                  width: 1,
-                ),
+            if (invoices.length > _limit)
+              TextButton(
+                onPressed: () => setState(() => _limit += 100),
+                child: const Text('Show more invoices'),
               ),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    IconButton(
-                      icon: const Icon(
-                        Icons.arrow_back_rounded,
-                        color: CramaColors.onSurface,
-                      ),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      'Finalize Billing',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.displaySmall?.copyWith(fontSize: 24),
-                    ),
-                  ],
-                ),
-                IconButton(
-                  icon: const Icon(
-                    Icons.close_rounded,
-                    color: CramaColors.onSurfaceVariant,
-                  ),
-                  onPressed: () {},
-                ),
-              ],
-            ),
-          ),
+          ],
         ),
       ),
     );
   }
+}
 
-  Widget _buildCustomerSummary(BuildContext context) {
-    return CramaCard(
-      padding: const EdgeInsets.all(24),
-      child: Row(
-        children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-              image: const DecorationImage(
-                image: NetworkImage(
-                  'https://lh3.googleusercontent.com/aida-public/AB6AXuDUxofbCmGobpEpGl8axv0PReir9DwVQzgqzX85t0YPnweW5bXSFUGAtxaVFVX-eb_t7N6dzGR5mcVBafERLsD0P8pKyTfmWHNezLpDvUNPhhflCjrw-mSbRYYmvYumkGvukweOWp4SYcNJQaec7MbvosfawyAoI05kA5Z0zES4wCYKWCRRpQzx5vqadyo-9QTMzHA34G0Dr1lMq29d_4Ltjtskg9DKf5hRfaMeb2RfT41LOWA96XDq',
-                ),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-          const SizedBox(width: 24),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Eleanor Vance',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.displaySmall?.copyWith(fontSize: 24),
-                ),
-                const SizedBox(height: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: CramaColors.tertiary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(100),
-                    border: Border.all(
-                      color: CramaColors.tertiary.withValues(alpha: 0.3),
-                    ),
-                  ),
-                  child: Text(
-                    'PLATINUM MEMBER',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: CramaColors.tertiary,
-                      letterSpacing: 1.5,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const Icon(
-            Icons.chevron_right_rounded,
-            color: CramaColors.onSurfaceVariant,
-          ),
-        ],
+Future<void> _issueInvoice(
+  BuildContext context,
+  BusinessRepository repo,
+) async {
+  final orders = repo.orders
+      .where(
+        (o) =>
+            o.stage != OrderStage.cancelled &&
+            !repo.records('invoices').any((i) => i['orderId'] == o.id),
+      )
+      .toList();
+  if (orders.isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('There are no uninvoiced active orders.')),
+    );
+    return;
+  }
+  await showOperationForm(
+    context,
+    title: 'Issue invoice',
+    button: 'Issue invoice',
+    help:
+        'Issuing freezes the seller, customer and tax details. The order’s agreed total stays the same; configured tax is included in that total. Corrections are recorded as credit notes.',
+    fields: [
+      OperationField(
+        'orderId',
+        'Order',
+        value: orders.first.id,
+        choices: {
+          for (final o in orders)
+            o.id:
+                '${o.id} · ${repo.customer(o.customerId)?.name ?? ''} · ${formatMoney(o.priceCents, currency: o.currency)}',
+        },
       ),
-    );
-  }
-
-  Widget _buildGarmentSelection(BuildContext context, bool isDesktop) {
-    return CramaCard(
-      padding: const EdgeInsets.all(24),
-      child: Flex(
-        direction: isDesktop ? Axis.horizontal : Axis.vertical,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: isDesktop ? 200 : double.infinity,
-            height: isDesktop ? 280 : 350,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-              image: const DecorationImage(
-                image: NetworkImage(
-                  'https://lh3.googleusercontent.com/aida-public/AB6AXuD5YZF2H3o6UBppmZN9wxwnYKf1zL2rG66Se8-8fgCyx3C77sNNvFScAlL2aZvyCwXiv9YQExgeQTvsGrJIDIlPdUSntyfF-TtpiQeX1Bs853z7HFS4_tZlzgitq5_BiI_cWBhMMI1JuRaA2An7fv1lTWUrLraMFeFFx7d-KCl0qm7b4FuNpwnBbe-Ewv20zFFtXcNAcq7vO74WKbJEam2uK3xJT1Wzuh0XLrdHUpZNA0konKZhyBV0',
-                ),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-          SizedBox(width: isDesktop ? 24 : 0, height: isDesktop ? 0 : 24),
-          Expanded(
-            flex: isDesktop ? 1 : 0,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Architectural Ballgown',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.displaySmall?.copyWith(fontSize: 24),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Custom commission featuring structural draping and corsetry.',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: CramaColors.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: 24),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.texture_rounded,
-                      size: 16,
-                      color: CramaColors.tertiary,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      'Midnight Velvet',
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.layers_rounded,
-                      size: 16,
-                      color: CramaColors.tertiary,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      'Italian Silk Lining',
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
+      const OperationField(
+        'billingAddress',
+        'Customer billing address',
+        required: true,
+        multiline: true,
+        maxLength: 1000,
       ),
-    );
-  }
-
-  Widget _buildPricingBreakdown(BuildContext context) {
-    return CramaCard(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Order Summary',
-            style: Theme.of(
-              context,
-            ).textTheme.displaySmall?.copyWith(fontSize: 24),
-          ),
-          const SizedBox(height: 24),
-          _buildPriceRow(context, 'Base Price', '\$3,800.00', isBold: false),
-          const SizedBox(height: 16),
-          _buildPriceRow(context, 'GST (18%)', '\$684.00', isBold: false),
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 16),
-            child: Divider(color: Colors.white10),
-          ),
-          _buildPriceRow(context, 'Total', '\$4,484.00', isBold: true),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: CramaColors.surfaceContainerLow.withValues(alpha: 0.5),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
-            ),
-            child: Column(
-              children: [
-                _buildPriceRow(
-                  context,
-                  'Advance Paid',
-                  '-\$2,000.00',
-                  isBold: false,
-                  isNegative: true,
-                ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 12),
-                  child: Divider(color: Colors.white10),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Remaining Balance',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: CramaColors.tertiary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    Text(
-                      '\$2,484.00',
-                      style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                        color: CramaColors.tertiary,
-                        fontSize: 24,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
+      const OperationField(
+        'buyerTaxId',
+        'Customer tax identifier (optional)',
+        maxLength: 80,
       ),
-    );
-  }
-
-  Widget _buildPriceRow(
-    BuildContext context,
-    String label,
-    String price, {
-    bool isBold = false,
-    bool isNegative = false,
-  }) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          label,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: isBold
-                ? CramaColors.onSurface
-                : CramaColors.onSurfaceVariant,
-            fontWeight: isBold ? FontWeight.w600 : FontWeight.w400,
-          ),
-        ),
-        Text(
-          price,
-          style: isBold
-              ? Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 24)
-              : Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: isNegative
-                      ? CramaColors.onSurfaceVariant
-                      : CramaColors.onSurface,
-                ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildBottomActionBar(BuildContext context) {
-    return Positioned(
-      bottom: 0,
-      left: 0,
-      right: 0,
-      child: Container(
-        padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.bottomCenter,
-            end: Alignment.topCenter,
-            colors: [
-              CramaColors.surface,
-              CramaColors.surface.withValues(alpha: 0.9),
-              Colors.transparent,
-            ],
-          ),
-        ),
-        child: Center(
-          child: SizedBox(
-            width: 400,
-            child: CramaButton(
-              label: 'Generate & Send Invoice',
-              icon: Icons.send_rounded,
-              onPressed: () {},
-              type: CramaButtonType.primary,
-              isPill: true,
-            ),
-          ),
-        ),
+      const OperationField(
+        'itemTaxCode',
+        'Item / service tax code (optional)',
+        maxLength: 80,
       ),
-    );
-  }
+    ],
+    save: (v) async {
+      await repo.businessAction('POST', 'invoices', v);
+    },
+  );
+}
+
+Future<void> _creditForm(
+  BuildContext context,
+  BusinessRepository repo,
+  Map<String, dynamic> invoice,
+) async {
+  final requestId = newRequestId(), currency = invoice['currency'] as String;
+  await showOperationForm(
+    context,
+    title: 'Record credit / refund',
+    button: 'Record credit',
+    help:
+        'Credit reduces the amount collectible on this invoice. Refund means money you have already returned outside CRAMA. No money is sent by this action. Uncredited total: ${formatMoney(invoice['totalCents'] - (invoice['creditedCents'] ?? 0), currency: currency)}.',
+    fields: [
+      OperationField(
+        'amount',
+        'Credit amount ($currency)',
+        validate: positiveAmount,
+      ),
+      OperationField(
+        'refund',
+        'Refund already paid ($currency)',
+        value: '0',
+        validate: validAmount,
+      ),
+      const OperationField(
+        'reference',
+        'Refund payment reference',
+        maxLength: 120,
+      ),
+      const OperationField(
+        'reason',
+        'Credit reason',
+        required: true,
+        multiline: true,
+        maxLength: 1000,
+      ),
+    ],
+    save: (v) async {
+      await repo.businessAction('POST', 'credits', {
+        ...v,
+        'requestId': requestId,
+        'invoiceId': invoice['id'],
+        'amountCents': parseMoney(v['amount']!)!,
+        'refundCents': parseMoney(v['refund']!)!,
+      });
+    },
+  );
 }

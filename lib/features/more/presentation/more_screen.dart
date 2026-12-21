@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/crama_colors.dart';
 import '../../../shared/widgets/crama_card.dart';
+import '../../../shared/widgets/editorial.dart';
 import 'package:go_router/go_router.dart';
 
 class MoreScreen extends StatelessWidget {
@@ -9,7 +10,7 @@ class MoreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDesktop = MediaQuery.of(context).size.width > 900;
-    
+
     return Stack(
       children: [
         CustomScrollView(
@@ -21,45 +22,124 @@ class MoreScreen extends StatelessWidget {
               ),
               sliver: SliverList(
                 delegate: SliverChildListDelegate([
-                  Text(
-                    'More',
-                    style: Theme.of(context).textTheme.displayMedium,
+                  const EditorialHeader(
+                    eyebrow: 'Behind the scenes',
+                    title: 'A studio, well considered.',
+                    subtitle:
+                        'Your team, your business, and all the finer details.',
                   ),
                   const SizedBox(height: 32),
                   _buildSection(context, 'Business Management', [
-                    _buildMenuItem(context, Icons.people_rounded, 'Workers', () {
-                      context.push('/workers');
-                    }),
-                    _buildMenuItem(context, Icons.access_time_rounded, 'Attendance', () {
-                      context.push('/workers');
-                    }),
-                    _buildMenuItem(context, Icons.account_balance_wallet_rounded, 'Payroll', () {
-                      context.push('/workers');
-                    }),
+                    _buildMenuItem(
+                      context,
+                      Icons.checkroom_outlined,
+                      'Garment Master & Fabric Estimates',
+                      () => context.push('/garment-master'),
+                    ),
+                    _buildMenuItem(
+                      context,
+                      Icons.people_rounded,
+                      'Workers',
+                      () {
+                        context.push('/workers');
+                      },
+                    ),
+                    _buildMenuItem(
+                      context,
+                      Icons.access_time_rounded,
+                      'Attendance',
+                      () {
+                        context.push('/workers?tab=attendance');
+                      },
+                    ),
+                    _buildMenuItem(
+                      context,
+                      Icons.account_balance_wallet_rounded,
+                      'Payroll',
+                      () {
+                        context.push('/workers?tab=payroll');
+                      },
+                    ),
                   ]),
                   const SizedBox(height: 24),
                   _buildSection(context, 'Finances & Insights', [
-                    _buildMenuItem(context, Icons.bar_chart_rounded, 'Reports & Analytics', () {
-                      context.push('/analytics');
-                    }),
-                    _buildMenuItem(context, Icons.receipt_long_rounded, 'Expenses', () => _showComingSoon(context, 'Expenses')),
-                    _buildMenuItem(context, Icons.request_quote_rounded, 'GST', () => _showComingSoon(context, 'GST')),
+                    _buildMenuItem(
+                      context,
+                      Icons.receipt_long_outlined,
+                      'Invoices & Credits',
+                      () => context.push('/billing'),
+                    ),
+                    _buildMenuItem(
+                      context,
+                      Icons.bar_chart_rounded,
+                      'Reports & Analytics',
+                      () {
+                        context.push('/analytics');
+                      },
+                    ),
+                    _buildMenuItem(
+                      context,
+                      Icons.receipt_long_rounded,
+                      'Expenses',
+                      () => context.push('/expenses'),
+                    ),
+                    _buildMenuItem(
+                      context,
+                      Icons.request_quote_rounded,
+                      'Tax settings',
+                      () => context.push('/finance-settings'),
+                    ),
                   ]),
                   const SizedBox(height: 24),
                   _buildSection(context, 'Settings & Support', [
-                    _buildMenuItem(context, Icons.business_rounded, 'Business Profile', () => _showComingSoon(context, 'Business Profile')),
-                    _buildMenuItem(context, Icons.store_rounded, 'Branches', () => _showComingSoon(context, 'Branches')),
-                    _buildMenuItem(context, Icons.workspace_premium_rounded, 'Subscription', () {
-                      context.push('/subscription');
-                    }),
-                    _buildMenuItem(context, Icons.settings_rounded, 'Settings', () {
-                      context.push('/settings');
-                    }),
-                    _buildMenuItem(context, Icons.psychology_rounded, 'AI Settings', () {
-                      context.push('/intelligence');
-                    }),
-                    _buildMenuItem(context, Icons.help_outline_rounded, 'Support & Help', () => _showComingSoon(context, 'Support & Help')),
-                    _buildMenuItem(context, Icons.info_outline_rounded, 'About', () => _showComingSoon(context, 'About')),
+                    _buildMenuItem(
+                      context,
+                      Icons.business_rounded,
+                      'Business Profile',
+                      () => context.push('/settings'),
+                    ),
+                    _buildMenuItem(
+                      context,
+                      Icons.store_rounded,
+                      'Branches',
+                      () => _showComingSoon(context, 'Branches'),
+                    ),
+                    _buildMenuItem(
+                      context,
+                      Icons.workspace_premium_rounded,
+                      'Subscription',
+                      () {
+                        context.push('/subscription');
+                      },
+                    ),
+                    _buildMenuItem(
+                      context,
+                      Icons.settings_rounded,
+                      'Settings',
+                      () {
+                        context.push('/settings');
+                      },
+                    ),
+                    _buildMenuItem(
+                      context,
+                      Icons.psychology_rounded,
+                      'AI Settings',
+                      () {
+                        context.push('/intelligence');
+                      },
+                    ),
+                    _buildMenuItem(
+                      context,
+                      Icons.help_outline_rounded,
+                      'Support & Help',
+                      () => _showComingSoon(context, 'Support & Help'),
+                    ),
+                    _buildMenuItem(
+                      context,
+                      Icons.info_outline_rounded,
+                      'About',
+                      () => _showComingSoon(context, 'About'),
+                    ),
                   ]),
                   const SizedBox(height: 120), // Padding for bottom nav
                 ]),
@@ -97,15 +177,18 @@ class MoreScreen extends StatelessWidget {
         ),
         CramaCard(
           padding: EdgeInsets.zero,
-          child: Column(
-            children: items,
-          ),
+          child: Column(children: items),
         ),
       ],
     );
   }
 
-  Widget _buildMenuItem(BuildContext context, IconData icon, String label, VoidCallback onTap) {
+  Widget _buildMenuItem(
+    BuildContext context,
+    IconData icon,
+    String label,
+    VoidCallback onTap,
+  ) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -119,12 +202,16 @@ class MoreScreen extends StatelessWidget {
               Expanded(
                 child: Text(
                   label,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: CramaColors.onSurfaceVariant, size: 20),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: CramaColors.onSurfaceVariant,
+                size: 20,
+              ),
             ],
           ),
         ),

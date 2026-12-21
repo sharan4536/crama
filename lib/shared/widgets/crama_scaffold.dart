@@ -1,406 +1,379 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme/crama_colors.dart';
+import '../../core/theme/crama_typography.dart';
 import 'ai_action_sheet.dart';
+import 'editorial.dart';
+import '../../core/data/business_repository.dart';
 
 class CramaScaffold extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
-
   const CramaScaffold({super.key, required this.navigationShell});
+  static const _labels = [
+    'Dashboard',
+    'Orders',
+    'Customers',
+    'Inventory',
+    'More',
+  ];
+  static const _icons = [
+    Icons.dashboard_rounded,
+    Icons.shopping_bag_rounded,
+    Icons.people_rounded,
+    Icons.inventory_2_outlined,
+    Icons.menu_rounded,
+  ];
+  void _select(int index) => navigationShell.goBranch(
+    index,
+    initialLocation: index == navigationShell.currentIndex,
+  );
 
   @override
   Widget build(BuildContext context) {
-    final isDesktop = MediaQuery.of(context).size.width > 900;
-
+    final repository = StudioScope.of(context);
+    final desktop = MediaQuery.sizeOf(context).width > 1000;
     return Scaffold(
-      backgroundColor: CramaColors.background,
-      body: Stack(
-        children: [
-          // Background Animation (Slow Pan)
-          _buildBackground(),
-
-          // Main Content
-          SafeArea(
-            bottom: !isDesktop, // Only apply safe area on bottom for mobile
-            child: Column(
-              children: [
-                _buildTopAppBar(context, isDesktop),
-                Expanded(child: navigationShell),
-              ],
-            ),
-          ),
-
-          // Mobile Bottom Nav
-          if (!isDesktop)
-            Positioned(
-              bottom: 24,
-              left: 24,
-              right: 24,
-              child: _buildBottomNav(context),
-            ),
-
-          // AI Center FAB
-          Positioned(
-            bottom: isDesktop
-                ? 32
-                : (100 + MediaQuery.of(context).padding.bottom),
-            left: 0,
-            right: 0,
-            child: Center(child: _buildAIFab(context)),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAIFab(BuildContext context) {
-    return GestureDetector(
-      onTap: () => showAIActionSheet(context),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        decoration: BoxDecoration(
-          color: const Color(0xFF010F1F),
-          borderRadius: BorderRadius.circular(100),
-          border: Border.all(
-            color: CramaColors.tertiary.withValues(alpha: 0.5),
-            width: 1.5,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: CramaColors.tertiary.withValues(alpha: 0.3),
-              blurRadius: 24,
-              offset: const Offset(0, 8),
-            ),
-          ],
-        ),
+      body: SafeArea(
         child: Row(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.auto_awesome_rounded,
-              color: CramaColors.tertiary,
-              size: 20,
-            ),
-            const SizedBox(width: 8),
-            Text(
-              'AI',
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: CramaColors.tertiary,
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBackground() {
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: RadialGradient(
-          center: Alignment(1.0, -1.0), // Top Right
-          radius: 2.0,
-          colors: [
-            Color(0xFF0D1C2D), // surface-container-low
-            CramaColors.background,
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTopAppBar(BuildContext context, bool isDesktop) {
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-        child: Container(
-          height: 80,
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          decoration: BoxDecoration(
-            color: CramaColors.surface.withValues(alpha: 0.8),
-            border: Border(
-              bottom: BorderSide(
-                color: Colors.white.withValues(alpha: 0.05),
-                width: 1,
-              ),
-            ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Left: Mobile Menu or Desktop Logo
-              if (!isDesktop)
-                IconButton(
-                  icon: const Icon(
-                    Icons.grid_view_rounded,
-                    color: CramaColors.primary,
-                  ),
-                  onPressed: () {},
-                )
-              else
-                Text(
-                  'CRAMA',
-                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 2,
-                  ),
-                ),
-
-              // Center: Desktop Nav
-              if (isDesktop)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _buildDesktopNavItem(context, 'Dashboard', 0),
-                    const SizedBox(width: 32),
-                    _buildDesktopNavItem(context, 'Orders', 1),
-                    const SizedBox(width: 32),
-                    _buildDesktopNavItem(context, 'Customers', 2),
-                    const SizedBox(width: 32),
-                    _buildDesktopNavItem(context, 'Inventory', 3),
-                    const SizedBox(width: 32),
-                    _buildDesktopNavItem(context, 'More', 4),
-                  ],
-                ),
-
-              // Right: Actions & Profile
-              Row(
-                mainAxisSize: MainAxisSize.min,
+            if (desktop) _sidebar(context),
+            Expanded(
+              child: Column(
                 children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white.withValues(alpha: 0.05),
-                    ),
-                    child: IconButton(
-                      icon: const Icon(
-                        Icons.notifications_none,
-                        size: 20,
-                        color: CramaColors.onSurfaceVariant,
+                  if (repository.isDemo)
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 8,
                       ),
-                      onPressed: () {},
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: CramaColors.surfaceVariant,
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.1),
+                      color: CramaColors.secondaryContainer,
+                      child: const Text(
+                        'Demo workspace · Session-only data',
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: CramaColors.onSecondaryContainer,
+                        ),
                       ),
                     ),
-                    child: const Icon(
-                      Icons.person,
-                      color: CramaColors.primary,
-                    ), // Profile placeholder
+                  if (!repository.isDemo)
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 8,
+                      ),
+                      color: CramaColors.tertiaryContainer,
+                      child: Text(
+                        repository.syncStatus ?? 'Connecting…',
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: CramaColors.onTertiaryContainer,
+                        ),
+                      ),
+                    ),
+                  _topbar(context, desktop),
+                  if (repository.subscriptionRequired &&
+                      !repository.canWriteBusiness)
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      color: CramaColors.secondaryContainer,
+                      child: Wrap(
+                        spacing: 12,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          const Text(
+                            'Read-only workspace · subscription required',
+                          ),
+                          TextButton(
+                            onPressed: () => context.push('/subscription'),
+                            child: const Text('Manage subscription'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, constraints) => MediaQuery(
+                        data: MediaQuery.of(context).copyWith(
+                          size: Size(
+                            constraints.maxWidth,
+                            constraints.maxHeight,
+                          ),
+                        ),
+                        child: navigationShell,
+                      ),
+                    ),
                   ),
                 ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: desktop
+          ? null
+          : NavigationBar(
+              height: 72,
+              backgroundColor: CramaColors.surface,
+              indicatorColor: CramaColors.primaryContainer,
+              selectedIndex: navigationShell.currentIndex,
+              labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+              onDestinationSelected: _select,
+              destinations: List.generate(
+                _labels.length,
+                (i) => NavigationDestination(
+                  icon: Icon(_icons[i], size: 21),
+                  label: _labels[i],
+                ),
+              ),
+            ),
+    );
+  }
+
+  Widget _sidebar(BuildContext context) => Container(
+    width: 220,
+    decoration: const BoxDecoration(
+      color: CramaColors.surfaceContainerLow,
+      border: Border(right: BorderSide(color: CramaColors.outlineVariant)),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Padding(
+          padding: EdgeInsets.fromLTRB(28, 28, 24, 28),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'crama',
+                style: TextStyle(
+                  fontFamily: CramaTypography.editorial,
+                  fontSize: 44,
+                  letterSpacing: -2,
+                  height: 1,
+                ),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'THE BOUTIQUE WORKSPACE',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 8,
+                  letterSpacing: 1.8,
+                  color: CramaColors.onSurfaceVariant,
+                ),
               ),
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildDesktopNavItem(BuildContext context, String label, int index) {
-    final isActive = navigationShell.currentIndex == index;
-    return GestureDetector(
-      onTap: () {
-        navigationShell.goBranch(
-          index,
-          initialLocation: index == navigationShell.currentIndex,
-        );
-      },
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: isActive
-                  ? CramaColors.tertiary
-                  : CramaColors.onSurfaceVariant,
-              fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-            ),
-          ),
-          if (isActive) ...[
-            const SizedBox(height: 4),
-            Container(
-              width: 4,
-              height: 4,
-              decoration: const BoxDecoration(
-                color: CramaColors.tertiary,
-                shape: BoxShape.circle,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBottomNav(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(40),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
-            blurRadius: 40,
-            offset: const Offset(0, 20),
-          ),
-          BoxShadow(
-            color: CramaColors.tertiary.withValues(
-              alpha: 0.05,
-            ), // Subtle premium glow
-            blurRadius: 20,
-            spreadRadius: -5,
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(40),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 40, sigmaY: 40),
-          child: Container(
-            height: 72,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.03),
-              borderRadius: BorderRadius.circular(40),
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.08),
-                width: 1,
-              ),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Flexible(
-                  child: _buildMobileNavItem(
-                    context,
-                    Icons.dashboard_rounded,
-                    'Dashboard',
-                    0,
-                  ),
-                ),
-                Flexible(
-                  child: _buildMobileNavItem(
-                    context,
-                    Icons.shopping_bag_rounded,
-                    'Orders',
-                    1,
-                  ),
-                ),
-                Flexible(
-                  child: _buildMobileNavItem(
-                    context,
-                    Icons.people_rounded,
-                    'Customers',
-                    2,
-                  ),
-                ),
-                Flexible(
-                  child: _buildMobileNavItem(
-                    context,
-                    Icons.menu_rounded,
-                    'More',
-                    4,
-                  ),
-                ),
-              ],
+        const Padding(
+          padding: EdgeInsets.fromLTRB(28, 4, 28, 14),
+          child: Text(
+            'YOUR STUDIO',
+            style: TextStyle(
+              fontSize: 9,
+              letterSpacing: 1.6,
+              color: CramaColors.outline,
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildMobileNavItem(
-    BuildContext context,
-    IconData icon,
-    String label,
-    int index,
-  ) {
-    final isActive = navigationShell.currentIndex == index;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () {
-        navigationShell.goBranch(
-          index,
-          initialLocation: index == navigationShell.currentIndex,
-        );
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 400),
-        curve: Curves.easeOutBack, // Spring animation
-        padding: EdgeInsets.symmetric(
-          horizontal: isActive ? 20.0 : 12.0,
-          vertical: 12.0,
-        ),
-        decoration: BoxDecoration(
-          color: isActive
-              ? CramaColors.tertiary.withValues(alpha: 0.15)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(100),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              child: Icon(
-                icon,
-                color: isActive
-                    ? CramaColors.tertiary
-                    : Colors.white.withValues(alpha: 0.5),
-                size: isActive ? 26 : 24,
-                shadows: isActive
-                    ? [
-                        Shadow(
-                          color: CramaColors.tertiary.withValues(alpha: 0.5),
-                          blurRadius: 12,
-                        ),
-                      ]
-                    : [],
-              ),
-            ),
-            Flexible(
-              child: AnimatedSize(
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeInOut,
-                child: SizedBox(
-                  width: isActive ? null : 0,
-                  child: Padding(
-                    padding: isActive
-                        ? const EdgeInsets.only(left: 8.0)
-                        : EdgeInsets.zero,
-                    child: Text(
-                      label,
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: CramaColors.tertiary,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 0.5,
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            children: List.generate(
+              _labels.length,
+              (i) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Material(
+                  color: i == navigationShell.currentIndex
+                      ? CramaColors.primaryContainer
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(6),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(6),
+                    onTap: () => _select(i),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 13,
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      child: Row(
+                        children: [
+                          Icon(
+                            _icons[i],
+                            size: 18,
+                            color: i == navigationShell.currentIndex
+                                ? CramaColors.primary
+                                : CramaColors.onSurfaceVariant,
+                          ),
+                          const SizedBox(width: 13),
+                          Expanded(
+                            child: Text(
+                              _labels[i],
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: i == navigationShell.currentIndex
+                                    ? FontWeight.w600
+                                    : FontWeight.w400,
+                                color: i == navigationShell.currentIndex
+                                    ? CramaColors.primary
+                                    : CramaColors.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ],
+          ),
         ),
-      ),
-    );
-  }
+        Padding(
+          padding: const EdgeInsets.all(18),
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              border: Border.all(color: CramaColors.outlineVariant),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Icon(
+                  Icons.auto_awesome_outlined,
+                  color: CramaColors.primary,
+                  size: 22,
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'A little more clarity.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: CramaTypography.editorial,
+                    fontSize: 19,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                OutlinedButton(
+                  onPressed: () => showAIActionSheet(context),
+                  child: const Text('AI'),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const Divider(),
+        Padding(
+          padding: const EdgeInsets.all(22),
+          child: Row(
+            children: [
+              const InitialsAvatar('C', size: 34),
+              SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      StudioScope.of(context).studioName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      'Workspace',
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: CramaColors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+
+  VoidCallback? repositorySignOut(BuildContext context) =>
+      StudioScope.of(context).onSignOut;
+
+  Widget _topbar(BuildContext context, bool desktop) => Container(
+    height: 72,
+    padding: EdgeInsets.symmetric(horizontal: desktop ? 36 : 20),
+    decoration: const BoxDecoration(
+      border: Border(bottom: BorderSide(color: CramaColors.outlineVariant)),
+    ),
+    child: Row(
+      children: [
+        if (!desktop) ...[
+          const Text(
+            'crama',
+            style: TextStyle(
+              fontFamily: CramaTypography.editorial,
+              fontSize: 30,
+              letterSpacing: -1,
+            ),
+          ),
+          const SizedBox(width: 16),
+        ],
+        Expanded(
+          child: Text(
+            desktop
+                ? 'Workspace  /  ${_labels[navigationShell.currentIndex]}'
+                : _labels[navigationShell.currentIndex],
+            style: const TextStyle(
+              fontSize: 12,
+              color: CramaColors.onSurfaceVariant,
+            ),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        IconButton(
+          tooltip: 'Search the studio',
+          onPressed: () => context.push('/search'),
+          icon: const Icon(Icons.search_rounded, size: 20),
+        ),
+        IconButton(
+          tooltip: 'Intelligence center',
+          onPressed: () => context.push('/intelligence'),
+          icon: const Icon(Icons.notifications_none_rounded, size: 20),
+        ),
+        if (!desktop)
+          TextButton(
+            onPressed: () => showAIActionSheet(context),
+            child: const Text('AI'),
+          ),
+        if (repositorySignOut(context) != null)
+          IconButton(
+            tooltip: 'Sign out',
+            onPressed: repositorySignOut(context),
+            icon: const Icon(Icons.logout_rounded, size: 18),
+          ),
+        if (desktop) ...[
+          const SizedBox(width: 18),
+          Text(
+            StudioScope.of(context).studioName,
+            style: TextStyle(fontSize: 10, letterSpacing: 1.2),
+          ),
+          const SizedBox(width: 12),
+          const InitialsAvatar('C', size: 30),
+        ],
+      ],
+    ),
+  );
 }

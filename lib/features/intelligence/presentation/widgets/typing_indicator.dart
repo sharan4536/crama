@@ -8,7 +8,8 @@ class TypingIndicator extends StatefulWidget {
   State<TypingIndicator> createState() => _TypingIndicatorState();
 }
 
-class _TypingIndicatorState extends State<TypingIndicator> with SingleTickerProviderStateMixin {
+class _TypingIndicatorState extends State<TypingIndicator>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
   @override
@@ -37,14 +38,12 @@ class _TypingIndicatorState extends State<TypingIndicator> with SingleTickerProv
             // Offset the animation phase for each dot
             final double offset = index * 0.2;
             final double t = (_controller.value + offset) % 1.0;
-            
+
             // Create a bouncing curve
-            final double y = -10 * (t < 0.5 ? (0.25 - (t - 0.5) * (t - 0.5)) : 0.0);
-            
-            return Transform.translate(
-              offset: Offset(0, y),
-              child: child,
-            );
+            final double y =
+                -10 * (t < 0.5 ? (0.25 - (t - 0.5) * (t - 0.5)) : 0.0);
+
+            return Transform.translate(offset: Offset(0, y), child: child);
           },
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 2),

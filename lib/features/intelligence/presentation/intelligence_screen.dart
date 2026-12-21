@@ -45,7 +45,7 @@ class _IntelligenceScreenState extends State<IntelligenceScreen> {
                   ),
                   const SizedBox(height: 24),
                   _buildAIMessage(context, isTyping: true),
-                  const SizedBox(height: 80), // Padding for input area
+                  const SizedBox(height: 32), // Padding for input area
                 ],
               ),
             ),
@@ -75,12 +75,6 @@ class _IntelligenceScreenState extends State<IntelligenceScreen> {
                 decoration: BoxDecoration(
                   color: CramaColors.tertiary,
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: CramaColors.tertiary.withValues(alpha: 0.8),
-                      blurRadius: 10,
-                    ),
-                  ],
                 ),
               ),
               const SizedBox(width: 8),
@@ -105,16 +99,9 @@ class _IntelligenceScreenState extends State<IntelligenceScreen> {
           width: 96,
           height: 96,
           decoration: BoxDecoration(
-            color: const Color(0xFF0A0A0B).withValues(alpha: 0.8),
-            borderRadius: BorderRadius.circular(32),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
-            boxShadow: [
-              BoxShadow(
-                color: CramaColors.tertiary.withValues(alpha: 0.15),
-                blurRadius: 40,
-                spreadRadius: 10,
-              ),
-            ],
+            color: const Color(0xFFFFFEFC).withValues(alpha: 0.8),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: CramaColors.outlineVariant),
             image: const DecorationImage(
               image: NetworkImage(
                 'https://lh3.googleusercontent.com/aida/AP1WRLt45VZ8mYocKy2Zhk5mn-qmTabpORvIHNZPysjDTCBqvF8mlN1jxVR2d5OYr9XcCiaPENifoiBKebOyDn9YL4elzXI_j9v_BbEk2SIePRtS7ir-9QME-IgwNm9fUalbvRPnWOnTidaAJVjIaluy43_wOmWPjz3jRIrOfh42slysWe60oIZZgRVwGGj70n2PSNUWVuvqtbYm5FSo-jckPUUg6iqEZTuUtwtgYRnnAvXcuFQdp6zJrGyDbQ',
@@ -162,13 +149,13 @@ class _IntelligenceScreenState extends State<IntelligenceScreen> {
   Widget _buildQuickAction(BuildContext context, IconData icon, String label) {
     return InkWell(
       onTap: () {},
-      borderRadius: BorderRadius.circular(100),
+      borderRadius: BorderRadius.circular(6),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         decoration: BoxDecoration(
-          color: const Color(0xFF0A0A0B).withValues(alpha: 0.6),
-          borderRadius: BorderRadius.circular(100),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+          color: const Color(0xFFFFFEFC).withValues(alpha: 0.6),
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: CramaColors.outlineVariant),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -198,14 +185,7 @@ class _IntelligenceScreenState extends State<IntelligenceScreen> {
             bottomRight: Radius.circular(32),
             topRight: Radius.circular(8),
           ),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.2),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
+          border: Border.all(color: CramaColors.outlineVariant),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -239,7 +219,7 @@ class _IntelligenceScreenState extends State<IntelligenceScreen> {
             height: 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+              border: Border.all(color: CramaColors.outlineVariant),
               image: const DecorationImage(
                 image: NetworkImage(
                   'https://lh3.googleusercontent.com/aida/AP1WRLt45VZ8mYocKy2Zhk5mn-qmTabpORvIHNZPysjDTCBqvF8mlN1jxVR2d5OYr9XcCiaPENifoiBKebOyDn9YL4elzXI_j9v_BbEk2SIePRtS7ir-9QME-IgwNm9fUalbvRPnWOnTidaAJVjIaluy43_wOmWPjz3jRIrOfh42slysWe60oIZZgRVwGGj70n2PSNUWVuvqtbYm5FSo-jckPUUg6iqEZTuUtwtgYRnnAvXcuFQdp6zJrGyDbQ',
@@ -255,7 +235,7 @@ class _IntelligenceScreenState extends State<IntelligenceScreen> {
             ),
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
             decoration: BoxDecoration(
-              color: const Color(0xFF0A0A0B).withValues(alpha: 0.8),
+              color: const Color(0xFFFFFEFC).withValues(alpha: 0.8),
               borderRadius: const BorderRadius.only(
                 topRight: Radius.circular(32),
                 bottomLeft: Radius.circular(32),
@@ -265,13 +245,6 @@ class _IntelligenceScreenState extends State<IntelligenceScreen> {
               border: Border.all(
                 color: CramaColors.tertiary.withValues(alpha: 0.2),
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: CramaColors.tertiary.withValues(alpha: 0.1),
-                  blurRadius: 20,
-                  spreadRadius: 5,
-                ),
-              ],
             ),
             child: isTyping
                 ? const TypingIndicator()
@@ -309,9 +282,9 @@ class _IntelligenceScreenState extends State<IntelligenceScreen> {
           constraints: const BoxConstraints(maxWidth: 800),
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: const Color(0xFF0A0A0B).withValues(alpha: 0.8),
-            borderRadius: BorderRadius.circular(32),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+            color: const Color(0xFFFFFEFC).withValues(alpha: 0.8),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: CramaColors.outlineVariant),
           ),
           child: Row(
             children: [
@@ -361,13 +334,6 @@ class _IntelligenceScreenState extends State<IntelligenceScreen> {
                     end: Alignment.bottomRight,
                   ),
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black54,
-                      blurRadius: 10,
-                      offset: Offset(0, 4),
-                    ),
-                  ],
                 ),
                 child: IconButton(
                   icon: const Icon(

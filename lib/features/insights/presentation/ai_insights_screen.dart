@@ -24,7 +24,7 @@ class AiInsightsScreen extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1200),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildMorningBriefing(context, isDesktop),
                     const SizedBox(height: 32),
@@ -52,9 +52,7 @@ class AiInsightsScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24),
         decoration: BoxDecoration(
           color: CramaColors.surface.withValues(alpha: 0.8),
-          border: Border(
-            bottom: BorderSide(color: Colors.white.withValues(alpha: 0.05)),
-          ),
+          border: Border(bottom: BorderSide(color: CramaColors.outlineVariant)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -84,7 +82,7 @@ class AiInsightsScreen extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+                border: Border.all(color: CramaColors.outlineVariant),
                 image: const DecorationImage(
                   image: NetworkImage(
                     'https://lh3.googleusercontent.com/aida-public/AB6AXuDcWgvd4ZUpTTsoStd7xN6PeBVYSaqoJCyXNODqRD6GItZISHRw5wNgkbqxf_Rj0m0JqTcn8iZTlPTD6DwjtCshJi0NqeX9PJumXiF3Dalqpr8LN9iq_mYk341yN8SaF-Pp6TBxofJjMl8rG1tN4ZNwWs-hasl1KAczmy9XGJY4Sl9XfMnanzUuFk3AbNlFPTQki2nYx-Vd2_pEBAXXdmRampzAtAqnaFcaVtCsFzViUjn4dG8bmG5d',
@@ -202,8 +200,10 @@ class AiInsightsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                Wrap(
+                  spacing: 16,
+                  runSpacing: 10,
+                  crossAxisAlignment: WrapCrossAlignment.end,
                   children: [
                     Text(
                       '\$142,500',
@@ -270,7 +270,7 @@ class AiInsightsScreen extends StatelessWidget {
   Widget _buildInsightsGrid(BuildContext context, bool isDesktop) {
     return Flex(
       direction: isDesktop ? Axis.horizontal : Axis.vertical,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           flex: isDesktop ? 2 : 0,
@@ -303,9 +303,7 @@ class AiInsightsScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: CramaColors.surfaceContainer.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.05),
-                    ),
+                    border: Border.all(color: CramaColors.outlineVariant),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -349,7 +347,7 @@ class AiInsightsScreen extends StatelessWidget {
                 _buildTrendRow(context, 'Silk Shirting', 'Steady', false),
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 12),
-                  child: Divider(color: Colors.white10),
+                  child: Divider(color: CramaColors.outlineVariant),
                 ),
                 _buildTrendRow(context, 'Bespoke Suiting (Navy)', '+5%', true),
               ],
@@ -379,7 +377,7 @@ class AiInsightsScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const Spacer(),
+                const SizedBox(height: 24),
                 Center(
                   child: Column(
                     children: [
@@ -388,9 +386,7 @@ class AiInsightsScreen extends StatelessWidget {
                         height: 64,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.1),
-                          ),
+                          border: Border.all(color: CramaColors.outlineVariant),
                           image: const DecorationImage(
                             image: NetworkImage(
                               'https://lh3.googleusercontent.com/aida-public/AB6AXuAg9j7EPZwdj6u1RkGna5vaAQ0NNJy8AT4B5m98OWnHee601T2hWHxVgSTDxQaIJVR9k1dYXcba22vWR5AY05NTXZNAQFlcex-wU6CCcx1qPzletQNW1xzYgky7dVRMR-eW64bv6KLtw7MzCQ9qeFliWFmQBquvAVXsiqkGaUz1x_OxgyNuH_VsWKLvYs5DdVlxy2c9o4N1OJI9NFCpnh1Yts7XJJgdJWcBg9hRurd0D2UBTaeMCvID',
@@ -414,15 +410,13 @@ class AiInsightsScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(height: 24),
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.1),
-                    ),
+                    border: Border.all(color: CramaColors.outlineVariant),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -465,11 +459,11 @@ class AiInsightsScreen extends StatelessWidget {
             color: isPositive
                 ? CramaColors.tertiary.withValues(alpha: 0.1)
                 : CramaColors.surfaceContainer,
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(6),
             border: Border.all(
               color: isPositive
                   ? CramaColors.tertiary.withValues(alpha: 0.2)
-                  : Colors.white.withValues(alpha: 0.05),
+                  : CramaColors.outlineVariant,
             ),
           ),
           child: Row(
@@ -540,14 +534,12 @@ class AiInsightsScreen extends StatelessWidget {
               Expanded(
                 flex: isDesktop ? 1 : 0,
                 child: Container(
-                  height: 220,
+                  constraints: const BoxConstraints(minHeight: 220),
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
                     color: CramaColors.surfaceContainer.withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.05),
-                    ),
+                    border: Border.all(color: CramaColors.outlineVariant),
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -575,9 +567,7 @@ class AiInsightsScreen extends StatelessWidget {
                         height: 40,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.1),
-                          ),
+                          border: Border.all(color: CramaColors.outlineVariant),
                         ),
                         child: const Icon(
                           Icons.arrow_forward_rounded,
@@ -603,12 +593,12 @@ class AiInsightsScreen extends StatelessWidget {
     String imageUrl,
   ) {
     return Container(
-      height: 220,
+      constraints: const BoxConstraints(minHeight: 220),
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: CramaColors.surfaceContainer.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+        border: Border.all(color: CramaColors.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -633,14 +623,14 @@ class AiInsightsScreen extends StatelessWidget {
               context,
             ).textTheme.bodyMedium?.copyWith(color: CramaColors.error),
           ),
-          const Spacer(),
+          const SizedBox(height: 24),
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 12),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.05),
+              color: CramaColors.outlineVariant,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+              border: Border.all(color: CramaColors.outlineVariant),
             ),
             child: Center(
               child: Text(

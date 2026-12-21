@@ -21,7 +21,8 @@ migrate_working_dir/
 # The .vscode folder contains launch configuration and tasks you configure in
 # VS Code which you may wish to be included in version control, so this line
 # is commented out by default.
-#.vscode/
+# VS Code workspace settings
+.vscode/
 
 # Secrets, environment files, and signing credentials
 .env
@@ -54,3 +55,14 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase backend dependencies and emulator artifacts
+backend/node_modules/
+.firebase/
+
+# Integration credentials stay in Secret Manager; local configuration is never committed.
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/.secret.local
+backend/.secrets.*

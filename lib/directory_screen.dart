@@ -1,3 +1,4 @@
+import 'core/theme/crama_colors.dart';
 import 'package:flutter/material.dart';
 
 import 'features/dashboard/presentation/dashboard_screen.dart';
@@ -22,22 +23,58 @@ class DirectoryScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('CRAMA - Screen Directory'),
-        backgroundColor: Colors.black,
+        backgroundColor: CramaColors.background,
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           _buildBtn(context, '1. Dashboard', const DashboardScreen()),
-          _buildBtn(context, '2. CRM - Customer List', const CustomersListScreen()),
-          _buildBtn(context, '3. CRM - Customer Profile', const CustomerProfileScreen()),
-          _buildBtn(context, '4. Billing - Finalize Checkout', const FinalizeBillingScreen()),
-          _buildBtn(context, '5. Billing - Premium Invoice', const PremiumInvoiceScreen()),
-          _buildBtn(context, '6. Inventory - Collection Archival', const InventoryScreen()),
-          _buildBtn(context, '7. Analytics - Intelligence', const AnalyticsScreen()),
+          _buildBtn(
+            context,
+            '2. CRM - Customer List',
+            const CustomersListScreen(),
+          ),
+          _buildBtn(
+            context,
+            '3. CRM - Customer Profile',
+            const CustomerProfileScreen(),
+          ),
+          _buildBtn(
+            context,
+            '4. Billing - Finalize Checkout',
+            const FinalizeBillingScreen(),
+          ),
+          _buildBtn(
+            context,
+            '5. Billing - Premium Invoice',
+            const PremiumInvoiceScreen(),
+          ),
+          _buildBtn(
+            context,
+            '6. Inventory - Collection Archival',
+            const InventoryScreen(),
+          ),
+          _buildBtn(
+            context,
+            '7. Analytics - Intelligence',
+            const AnalyticsScreen(),
+          ),
           _buildBtn(context, '8. Staff Core (HR)', const StaffScreen()),
-          _buildBtn(context, '9. Intelligence Center (Notifications)', const IntelligenceCenterScreen()),
-          _buildBtn(context, '10. Universal Search (Overlay)', const UniversalSearchScreen()),
-          _buildBtn(context, '11. AI Insights (Briefing)', const AiInsightsScreen()),
+          _buildBtn(
+            context,
+            '9. Intelligence Center (Notifications)',
+            const IntelligenceCenterScreen(),
+          ),
+          _buildBtn(
+            context,
+            '10. Universal Search (Overlay)',
+            const UniversalSearchScreen(),
+          ),
+          _buildBtn(
+            context,
+            '11. AI Insights (Briefing)',
+            const AiInsightsScreen(),
+          ),
           _buildBtn(context, '12. Pricing / Plans', const PricingScreen()),
           _buildBtn(context, '13. AI Copilot (Chat)', const CopilotScreen()),
         ],

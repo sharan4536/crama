@@ -1,609 +1,257 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/crama_colors.dart';
-import '../../../../shared/widgets/crama_card.dart';
-import 'widgets/sparkline.dart';
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/data/business_repository.dart';
+import '../../../core/data/business_models.dart';
+import '../../../shared/widgets/editorial.dart';
+import '../../../shared/widgets/crama_card.dart';
 
-class AnalyticsScreen extends StatelessWidget {
+String reportCsv(List<List<Object>> rows) => rows
+    .map(
+      (row) => row
+          .map((value) {
+            var cell = value.toString();
+            if (RegExp(r'^[=+\-@\t\r]').hasMatch(cell)) cell = "'$cell";
+            return '"${cell.replaceAll('"', '""')}"';
+          })
+          .join(','),
+    )
+    .join('\r\n');
+
+class AnalyticsScreen extends StatefulWidget {
   const AnalyticsScreen({super.key});
+  @override
+  State<AnalyticsScreen> createState() => _AnalyticsScreenState();
+}
 
+class _AnalyticsScreenState extends State<AnalyticsScreen> {
+  int _days = 30;
+  String? _selectedCurrency;
   @override
   Widget build(BuildContext context) {
-    final isDesktop = MediaQuery.of(context).size.width > 900;
-
+    final repo = StudioScope.of(context), now = DateTime.now();
+    final currencies = {
+      repo.currency,
+      ...repo.orders.map((o) => o.currency),
+      ...repo.records('expenses').map((e) => e['currency'] as String),
+    };
+    final selectedCurrency = currencies.contains(_selectedCurrency)
+        ? _selectedCurrency!
+        : repo.currency;
+    final from = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).subtract(Duration(days: _days - 1));
+    final orders = repo.orders
+        .where(
+          (o) =>
+              o.currency == selectedCurrency &&
+              (_days == 0 || !o.createdAt.isBefore(from)),
+        )
+        .toList();
+    final active = orders
+        .where((o) => o.stage != OrderStage.cancelled)
+        .toList();
+    final quoted = active.fold(0, (n, o) => n + o.totalCents),
+        received = active.fold(0, (n, o) => n + o.netPaidCents);
+    final overdue = active
+        .where(
+          (o) =>
+              [OrderStage.inProgress, OrderStage.ready].contains(o.stage) &&
+              o.dueDate.isBefore(DateTime(now.year, now.month, now.day)),
+        )
+        .toList();
     return Scaffold(
-      backgroundColor: CramaColors.background,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: CramaColors.onSurfaceVariant,
-          ),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ),
+      appBar: AppBar(title: const Text('Reports & analytics')),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: isDesktop ? 48.0 : 20.0,
-          vertical: 32.0,
-        ),
+        padding: const EdgeInsets.all(24),
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1400),
+            constraints: const BoxConstraints(maxWidth: 1100),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _buildHeader(context),
-                const SizedBox(height: 48),
-                _buildKPIGrid(context, isDesktop),
-                const SizedBox(height: 48),
-                _buildBentoGrid(context, isDesktop),
-                const SizedBox(height: 120),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildHeader(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Analytics Overview',
-          style: Theme.of(context).textTheme.displayLarge,
-        ),
-        const SizedBox(height: 8),
-        Text(
-          'Real-time intelligence and performance metrics.',
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(color: CramaColors.onSurfaceVariant),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildKPIGrid(BuildContext context, bool isDesktop) {
-    return Flex(
-      direction: isDesktop ? Axis.horizontal : Axis.vertical,
-      children: [
-        Expanded(
-          flex: isDesktop ? 1 : 0,
-          child: _buildKPICard(
-            context,
-            icon: Icons.attach_money_rounded,
-            iconColor: CramaColors.tertiary,
-            trendLabel: '12.4%',
-            isTrendUp: true,
-            title: 'Total Revenue',
-            value: '\$142.5k',
-            sparklineColor: CramaColors.tertiary,
-            dataPoints: [20, 30, 25, 40, 35, 60, 50, 70],
-            hasGlow: true,
-          ),
-        ),
-        SizedBox(width: isDesktop ? 24 : 0, height: isDesktop ? 0 : 24),
-        Expanded(
-          flex: isDesktop ? 1 : 0,
-          child: _buildKPICard(
-            context,
-            icon: Icons.credit_card_rounded,
-            iconColor: CramaColors.outline,
-            trendLabel: '3.2%',
-            isTrendUp: false,
-            title: 'Expenses',
-            value: '\$58.2k',
-            sparklineColor: CramaColors.outline,
-            dataPoints: [40, 35, 30, 45, 40, 55, 50, 60],
-          ),
-        ),
-        SizedBox(width: isDesktop ? 24 : 0, height: isDesktop ? 0 : 24),
-        Expanded(
-          flex: isDesktop ? 1 : 0,
-          child: _buildKPICard(
-            context,
-            icon: Icons.account_balance_rounded,
-            iconColor: CramaColors.tertiary,
-            trendLabel: '8.7%',
-            isTrendUp: true,
-            title: 'Net Profit',
-            value: '\$84.3k',
-            sparklineColor: CramaColors.tertiary,
-            dataPoints: [10, 20, 15, 30, 25, 40, 35, 50],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildKPICard(
-    BuildContext context, {
-    required IconData icon,
-    required Color iconColor,
-    required String trendLabel,
-    required bool isTrendUp,
-    required String title,
-    required String value,
-    required Color sparklineColor,
-    required List<double> dataPoints,
-    bool hasGlow = false,
-  }) {
-    return CramaCard(
-      padding: const EdgeInsets.all(32),
-      hasGlow: hasGlow,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: CramaColors.primaryContainer,
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.1),
-                  ),
+                const EditorialHeader(
+                  eyebrow: 'Studio performance',
+                  title: 'A clear view of your work.',
+                  subtitle: 'Reports built from your saved studio records.',
                 ),
-                child: Icon(icon, color: iconColor),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.1),
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+                const SizedBox(height: 24),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
                   children: [
-                    Icon(
-                      isTrendUp
-                          ? Icons.arrow_upward_rounded
-                          : Icons.arrow_downward_rounded,
-                      size: 14,
-                      color: isTrendUp
-                          ? CramaColors.tertiary
-                          : CramaColors.outlineVariant,
+                    DropdownButton<String>(
+                      value: selectedCurrency,
+                      items: currencies
+                          .map(
+                            (c) => DropdownMenuItem(value: c, child: Text(c)),
+                          )
+                          .toList(),
+                      onChanged: (v) => setState(() => _selectedCurrency = v),
                     ),
-                    const SizedBox(width: 4),
-                    Text(
-                      trendLabel,
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: isTrendUp
-                            ? CramaColors.tertiary
-                            : CramaColors.outlineVariant,
+                    for (final d in [7, 30, 0])
+                      ChoiceChip(
+                        label: Text(d == 0 ? 'All time' : 'Last $d days'),
+                        selected: _days == d,
+                        onSelected: (_) => setState(() => _days = d),
                       ),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.copy),
+                      label: const Text('Copy report CSV'),
+                      onPressed: () async {
+                        final csv = reportCsv([
+                          [
+                            'Order',
+                            'Customer',
+                            'Created',
+                            'Due',
+                            'Stage',
+                            'Currency',
+                            'Quoted',
+                            'Received to date',
+                            'Balance',
+                          ],
+                          for (final o in orders)
+                            [
+                              o.id,
+                              repo.customer(o.customerId)?.name ?? '',
+                              o.createdAt.toIso8601String(),
+                              o.dueDate.toIso8601String(),
+                              o.stage.label,
+                              o.currency,
+                              (o.totalCents / 100).toStringAsFixed(2),
+                              (o.netPaidCents / 100).toStringAsFixed(2),
+                              (o.balanceCents / 100).toStringAsFixed(2),
+                            ],
+                        ]);
+                        await Clipboard.setData(ClipboardData(text: csv));
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Report CSV copied. Paste it into a spreadsheet.',
+                              ),
+                            ),
+                          );
+                        }
+                      },
                     ),
                   ],
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: CramaColors.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            value,
-            style: Theme.of(
-              context,
-            ).textTheme.displayLarge?.copyWith(fontSize: 48),
-          ),
-          const SizedBox(height: 16),
-          SparklineWidget(color: sparklineColor, dataPoints: dataPoints),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBentoGrid(BuildContext context, bool isDesktop) {
-    if (isDesktop) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(flex: 2, child: _buildRevenueTrendsChart(context)),
-          const SizedBox(width: 24),
-          Expanded(
-            flex: 1,
-            child: Column(
-              children: [
-                _buildPopularDesigns(context),
-                const SizedBox(height: 24),
-                _buildTopCustomers(context),
-              ],
-            ),
-          ),
-        ],
-      );
-    } else {
-      return Column(
-        children: [
-          _buildRevenueTrendsChart(context),
-          const SizedBox(height: 24),
-          _buildPopularDesigns(context),
-          const SizedBox(height: 24),
-          _buildTopCustomers(context),
-        ],
-      );
-    }
-  }
-
-  Widget _buildRevenueTrendsChart(BuildContext context) {
-    return CramaCard(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Revenue Trends',
-                    style: Theme.of(
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16),
+                  child: Text(
+                    'The period filters order creation dates. Received amounts include all payments recorded against those orders to date; this is not a cash-flow or tax report. Cancelled orders are excluded from totals.',
+                  ),
+                ),
+                Wrap(
+                  spacing: 16,
+                  runSpacing: 16,
+                  children: [
+                    _metric(context, 'Orders', '${orders.length}'),
+                    _metric(
                       context,
-                    ).textTheme.displaySmall?.copyWith(fontSize: 32),
-                  ),
-                  Text(
-                    'Last 6 Months Trajectory',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: CramaColors.onSurfaceVariant,
+                      'Quoted value',
+                      formatMoney(quoted, currency: selectedCurrency),
                     ),
-                  ),
-                ],
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
+                    _metric(
+                      context,
+                      'Received to date',
+                      formatMoney(received, currency: selectedCurrency),
+                    ),
+                    _metric(
+                      context,
+                      'Outstanding',
+                      formatMoney(
+                        quoted - received,
+                        currency: selectedCurrency,
+                      ),
+                    ),
+                    _metric(context, 'Overdue orders', '${overdue.length}'),
+                    _metric(
+                      context,
+                      'Low-stock materials',
+                      '${repo.materials.where((m) => !m.archived && m.lowStock).length}',
+                    ),
+                  ],
                 ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.1),
-                  ),
-                ),
-                child: Text(
-                  'Export Report',
-                  style: Theme.of(context).textTheme.labelSmall,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 32),
-          // Large main chart placeholder
-          SizedBox(
-            height: 300,
-            width: double.infinity,
-            child: Stack(
-              children: [
-                // Axes
-                Positioned(
-                  left: 0,
-                  top: 0,
-                  bottom: 30,
+                const SizedBox(height: 24),
+                CramaCard(
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        '150k',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: CramaColors.outlineVariant,
-                        ),
+                        'Order stages',
+                        style: Theme.of(context).textTheme.titleLarge,
                       ),
-                      Text(
-                        '100k',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: CramaColors.outlineVariant,
+                      for (final stage in OrderStage.values)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                '${stage.label}: ${orders.where((o) => o.stage == stage).length}',
+                              ),
+                              const SizedBox(height: 6),
+                              LinearProgressIndicator(
+                                value: orders.isEmpty
+                                    ? 0
+                                    : orders
+                                              .where((o) => o.stage == stage)
+                                              .length /
+                                          orders.length,
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      Text(
-                        '50k',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: CramaColors.outlineVariant,
-                        ),
-                      ),
-                      Text(
-                        '0',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: CramaColors.outlineVariant,
-                        ),
-                      ),
                     ],
                   ),
                 ),
-                Positioned(
-                  left: 40,
-                  right: 0,
-                  bottom: 0,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Jan',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: CramaColors.outlineVariant,
-                        ),
-                      ),
-                      Text(
-                        'Feb',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: CramaColors.outlineVariant,
-                        ),
-                      ),
-                      Text(
-                        'Mar',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: CramaColors.outlineVariant,
-                        ),
-                      ),
-                      Text(
-                        'Apr',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: CramaColors.outlineVariant,
-                        ),
-                      ),
-                      Text(
-                        'May',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: CramaColors.outlineVariant,
-                        ),
-                      ),
-                      Text(
-                        'Jun',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: CramaColors.outlineVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Positioned(
-                  left: 40,
-                  right: 0,
-                  top: 0,
-                  bottom: 30,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      border: Border(
-                        left: BorderSide(
-                          color: Colors.white.withValues(alpha: 0.1),
-                        ),
-                        bottom: BorderSide(
-                          color: Colors.white.withValues(alpha: 0.1),
-                        ),
-                      ),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 16.0),
-                      child: SparklineWidget(
-                        color: CramaColors.tertiary,
-                        dataPoints: const [20, 30, 25, 45, 40, 80],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPopularDesigns(BuildContext context) {
-    return CramaCard(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Top Performing',
-            style: Theme.of(
-              context,
-            ).textTheme.displaySmall?.copyWith(fontSize: 24),
-          ),
-          const SizedBox(height: 24),
-          _buildDesignItem(
-            context,
-            'Architectural Ballgown',
-            '\$42k',
-            0.85,
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuAbzmcl6wBMB0JyBfvojuh2NwUX5IH75bmsRlZhtKDs1DLr3epk74465dAKr4dhnyKHb2fhWpP-K6_DLTbaCYtfft20wYSCtG--wtPbiXbDC0KNiWWuhFOvN3ZAZvmYfTStdoeBFTnPaWosde_js7dOIYj_GskGoogmh_nXSkPwrkYAB1G5m_RVEzHi0oScmlssxDlLry_IDWP_GTXoHmm0ul265ZPvuiw6g19UxPs-jHgGEtfVE413',
-          ),
-          const SizedBox(height: 16),
-          _buildDesignItem(
-            context,
-            'Midnight Velvet Suit',
-            '\$28k',
-            0.60,
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuA-BYGxKZ_RMgiZ6inryMM0uI5wFYe9zRTIXkRDqOeef4DaayiC2oAzNveEssxSELIdn1J7vnNzZZmBOtQA25pv-TnHATCXGmpz-WLz8Xtg2o0SHAGhYhkfq7p_p6c3xo8j3YiASzeI7-4g8JVOtCzJgRcwuRD5mmbyt0d4gyzi2sLjLL-nPLrBI5imkrNK1Sl1ZiiGlnYB39ebfmJ5c5W4K3HysMjG5M2BlaX_zYjdcXGmtQIZai82',
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildDesignItem(
-    BuildContext context,
-    String title,
-    String revenue,
-    double progress,
-    String imageUrl,
-  ) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        color: Colors.transparent,
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-              image: DecorationImage(
-                image: NetworkImage(imageUrl),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+                const SizedBox(height: 24),
                 Text(
-                  title,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  'Overdue orders',
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
-                const SizedBox(height: 8),
-                Container(
-                  height: 4,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: CramaColors.surfaceVariant,
-                    borderRadius: BorderRadius.circular(4),
+                if (overdue.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Text('No overdue active orders for this period.'),
                   ),
-                  child: FractionallySizedBox(
-                    alignment: Alignment.centerLeft,
-                    widthFactor: progress,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: CramaColors.tertiary,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
+                for (final o in overdue)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      '${o.id} · ${repo.customer(o.customerId)?.name ?? ''}',
                     ),
+                    subtitle: Text(
+                      'Due ${formatDate(o.dueDate)} · ${formatMoney(o.balanceCents, currency: o.currency)} outstanding',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () =>
+                        context.push('/orders/${Uri.encodeComponent(o.id)}'),
                   ),
-                ),
               ],
             ),
           ),
-          const SizedBox(width: 16),
-          Text(
-            revenue,
-            style: Theme.of(
-              context,
-            ).textTheme.labelSmall?.copyWith(color: CramaColors.tertiary),
-          ),
-        ],
+        ),
       ),
     );
   }
 
-  Widget _buildTopCustomers(BuildContext context) {
-    return CramaCard(
-      padding: const EdgeInsets.all(24),
+  Widget _metric(BuildContext context, String label, String value) => SizedBox(
+    width: 230,
+    child: CramaCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'VIP Clientele',
-            style: Theme.of(
-              context,
-            ).textTheme.displaySmall?.copyWith(fontSize: 24),
-          ),
-          const SizedBox(height: 24),
-          _buildClientItem(
-            context,
-            'Eleanor Vance',
-            'LTV: \$125k',
-            'PLATINUM',
-            CramaColors.tertiary,
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuDZkIeIbZeTMXAESxAJcXZUZg87a-eb7w0S-odEIVhOr0rMjHyekg-Q5vnw5l22c_3brVC7BDPmZZpvpEICTi_4NNUBwrbLsGrwPNGZJpiBm7U47DSsOlwstPQDNH5p5sMCjLcvV-nKrZZpyJ4LuptJCmMObSzjkZkqetB7oXmnAJXkK6mfyn5v2hiqCUCjoQTxkf8bg9Xaag_ft7_ORI3ptuDmxN04CAKPO9Po4CymCOLD5j3n1Vmr',
-          ),
-          const SizedBox(height: 16),
-          _buildClientItem(
-            context,
-            'Marcus Thorne',
-            'LTV: \$89k',
-            'GOLD',
-            CramaColors.secondary,
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuAUH2P-Gm5qC2TfQf8pocvm6BsR3CgTAhOXMvch8hgmmvn8kbWV7StHTrqBWZD5tdU8E6nPCgsy1HnrcQok8kwo20ULK-2JinE9CCZxc72oif5_QkXIDx8ExC3hkzRFgUV5dE7ZaMkOiFlOlvAPuXiQEDJgbHRn_pfhcldxjAVZW9RakYrkh62ThAlEpsSeRsc40MXcBIjH9RKOeuwV0FxwIT8Ra7Ay-RrrUBcHq-6ChuIqj_7XDSdd',
-          ),
+          Text(label),
+          const SizedBox(height: 10),
+          Text(value, style: Theme.of(context).textTheme.headlineSmall),
         ],
       ),
-    );
-  }
-
-  Widget _buildClientItem(
-    BuildContext context,
-    String name,
-    String ltv,
-    String tier,
-    Color tierColor,
-    String avatarUrl,
-  ) {
-    return Row(
-      children: [
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-            image: DecorationImage(
-              image: NetworkImage(avatarUrl),
-              fit: BoxFit.cover,
-            ),
-          ),
-        ),
-        const SizedBox(width: 16),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(name, style: Theme.of(context).textTheme.bodyMedium),
-              const SizedBox(height: 2),
-              Text(
-                ltv,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: CramaColors.outlineVariant,
-                ),
-              ),
-            ],
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          decoration: BoxDecoration(
-            color: tierColor.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(100),
-            border: Border.all(color: tierColor.withValues(alpha: 0.3)),
-          ),
-          child: Text(
-            tier,
-            style: TextStyle(
-              fontSize: 10,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 1.5,
-              color: tierColor,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+    ),
+  );
 }

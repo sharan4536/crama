@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Deployed only to the named CRAMA database. Business access is through the
+    // authenticated API; the Admin SDK verifies workspace membership there.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

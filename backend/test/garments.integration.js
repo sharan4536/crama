@@ -1,0 +1,30 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {initializeApp} from 'firebase-admin/app';
+import {getAuth} from 'firebase-admin/auth';
+import {getFirestore} from 'firebase-admin/firestore';
+import {garmentDefaults} from '../garments.js';
+if(!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_AUTH_EMULATOR_HOST) throw new Error('Emulators required');
+initializeApp({projectId:'demo-crama'});const auth=getAuth(),db=getFirestore('crama');
+const options={variant:'Straight',mainFabric:'Cotton',mainWidth:152.4,lining:'None',liningWidth:140,netWidth:150,cancanWidth:90,fullness:1,netLayers:0,cancanTiers:0,tierHeight:30,gather:2,waste:10,shrinkage:5,repeat:0,interfacing:false,trim:false};
+test('owner garment edits sync, order planning survives changes, staff cannot edit master',async()=>{
+ const email=`garments-${randomUUID()}@example.test`,password='emulator-password-123';
+ const user=await auth.createUser({email,password,emailVerified:true});
+ const signed=await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=demo-key',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})});const token=(await signed.json()).idToken;
+ async function call(method,path,body){const r=await fetch(`http://127.0.0.1:5001/demo-crama/asia-south1/cramaApi/${path}`,{method,headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:body==null?undefined:JSON.stringify(body)});return {status:r.status,data:r.status===204?null:await r.json()};}
+ const studio=await call('POST','workspaces',{name:'Garment Atelier'});assert.equal(studio.status,201);
+ const prefix=`workspaces/${studio.data.id}`;const g=garmentDefaults.find(g=>g.id==='M12');
+ let saved=await call('PUT',`${prefix}/garments/M12`,{...g,workflow:['Cutting','Stitching','Fitting'],name:'Studio trousers',priceCents:5000});assert.equal(saved.status,200,JSON.stringify(saved.data));
+ const c=await call('POST',`${prefix}/customers`,{requestId:'garment-customer',name:'Fabric Customer'});assert.equal(c.status,201);
+ const measurements={waist:36,hips:42,length:40,inseam:29,thigh:23,knee:16,ankle:14,rise:11};
+ const draft={id:'fabric-draft',customerId:c.data.id,garmentId:'M12',measurements,priceCents:5000,dueDate:'2030-01-01',fabricOptions:options};
+ assert.equal((await call('PUT',`${prefix}/drafts/fabric-draft`,draft)).status,200);
+ const order=await call('POST',`${prefix}/orders`,draft);assert.equal(order.status,201,JSON.stringify(order.data));assert.equal(order.data.fabricOptions.mainWidth,152.4);assert.equal(order.data.garmentSpecs[0].name,'Studio trousers');
+ saved=await call('PUT',`${prefix}/garments/M12`,{...g,name:'Renamed',archived:true,workflow:['Cutting','Stitching']});assert.equal(saved.status,200);
+ const snapshot=await call('GET',`${prefix}/snapshot`);assert.equal(snapshot.data.orders[0].garmentSpecs[0].name,'Studio trousers');assert.equal(snapshot.data.garments[0].archived,true);
+ assert.equal((await call('POST',`${prefix}/orders`,{...draft,id:'new-order'})).status,400);
+ await db.doc(`crama_v1_workspaces/${studio.data.id}/members/${user.uid}`).update({role:'staff'});
+ assert.equal((await call('PUT',`${prefix}/garments/M12`,{...g,workflow:['Cutting']})).status,403);
+ const staff=await call('GET',`${prefix}/snapshot`);assert.equal(staff.data.garments.length,1);
+});

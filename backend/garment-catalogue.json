@@ -1,0 +1,1848 @@
+{
+  "measurementLabels": {
+    "chest": "Bust / chest",
+    "waist": "Waist",
+    "hips": "Hips",
+    "shoulder": "Shoulder",
+    "length": "Garment length",
+    "upperBust": "Upper bust",
+    "underBust": "Under bust",
+    "armhole": "Armhole",
+    "sleeveLength": "Sleeve length",
+    "sleeveRound": "Sleeve round",
+    "frontNeck": "Front neck depth",
+    "backNeck": "Back neck depth",
+    "bustPoint": "Shoulder to bust point",
+    "bustDistance": "Bust point distance",
+    "inseam": "Inseam",
+    "thigh": "Thigh round",
+    "knee": "Knee round",
+    "ankle": "Ankle round",
+    "rise": "Rise",
+    "topLength": "Top length",
+    "bottomLength": "Bottom length",
+    "drapeLength": "Drape length",
+    "drapeWidth": "Drape width",
+    "head": "Head circumference",
+    "W03_chest": "Kurti \u00b7 Bust / chest",
+    "W03_waist": "Kurti \u00b7 Waist",
+    "W03_hips": "Kurti \u00b7 Hips",
+    "W03_shoulder": "Kurti \u00b7 Shoulder",
+    "W03_length": "Kurti \u00b7 Garment length",
+    "W03_armhole": "Kurti \u00b7 Armhole",
+    "W03_sleeveLength": "Kurti \u00b7 Sleeve length",
+    "W03_sleeveRound": "Kurti \u00b7 Sleeve round",
+    "W12_waist": "Salwar \u00b7 Waist",
+    "W12_hips": "Salwar \u00b7 Hips",
+    "W12_length": "Salwar \u00b7 Garment length",
+    "W12_inseam": "Salwar \u00b7 Inseam",
+    "W12_thigh": "Salwar \u00b7 Thigh round",
+    "W12_knee": "Salwar \u00b7 Knee round",
+    "W12_ankle": "Salwar \u00b7 Ankle round",
+    "W12_rise": "Salwar \u00b7 Rise",
+    "W17_drapeLength": "Dupatta \u00b7 Drape length",
+    "W17_drapeWidth": "Dupatta \u00b7 Drape width",
+    "W11_waist": "Skirt \u00b7 Waist",
+    "W11_hips": "Skirt \u00b7 Hips",
+    "W11_length": "Skirt \u00b7 Garment length",
+    "W01_length": "Blouse \u00b7 Garment length",
+    "W01_chest": "Blouse \u00b7 Bust / chest",
+    "W01_upperBust": "Blouse \u00b7 Upper bust",
+    "W01_underBust": "Blouse \u00b7 Under bust",
+    "W01_waist": "Blouse \u00b7 Waist",
+    "W01_shoulder": "Blouse \u00b7 Shoulder",
+    "W01_armhole": "Blouse \u00b7 Armhole",
+    "W01_sleeveLength": "Blouse \u00b7 Sleeve length",
+    "W01_sleeveRound": "Blouse \u00b7 Sleeve round",
+    "W01_frontNeck": "Blouse \u00b7 Front neck depth",
+    "W01_backNeck": "Blouse \u00b7 Back neck depth",
+    "W01_bustPoint": "Blouse \u00b7 Shoulder to bust point",
+    "W01_bustDistance": "Blouse \u00b7 Bust point distance",
+    "W20_chest": "Crop Top \u00b7 Bust / chest",
+    "W20_waist": "Crop Top \u00b7 Waist",
+    "W20_hips": "Crop Top \u00b7 Hips",
+    "W20_shoulder": "Crop Top \u00b7 Shoulder",
+    "W20_length": "Crop Top \u00b7 Garment length",
+    "W20_armhole": "Crop Top \u00b7 Armhole",
+    "W20_sleeveLength": "Crop Top \u00b7 Sleeve length",
+    "W20_sleeveRound": "Crop Top \u00b7 Sleeve round",
+    "W15_waist": "Pants \u00b7 Waist",
+    "W15_hips": "Pants \u00b7 Hips",
+    "W15_length": "Pants \u00b7 Garment length",
+    "W15_inseam": "Pants \u00b7 Inseam",
+    "W15_thigh": "Pants \u00b7 Thigh round",
+    "W15_knee": "Pants \u00b7 Knee round",
+    "W15_ankle": "Pants \u00b7 Ankle round",
+    "W15_rise": "Pants \u00b7 Rise",
+    "W06_waist": "Lehenga \u00b7 Waist",
+    "W06_hips": "Lehenga \u00b7 Hips",
+    "W06_length": "Lehenga \u00b7 Garment length",
+    "M01_chest": "Kurta \u00b7 Bust / chest",
+    "M01_waist": "Kurta \u00b7 Waist",
+    "M01_hips": "Kurta \u00b7 Hips",
+    "M01_shoulder": "Kurta \u00b7 Shoulder",
+    "M01_length": "Kurta \u00b7 Garment length",
+    "M01_armhole": "Kurta \u00b7 Armhole",
+    "M01_sleeveLength": "Kurta \u00b7 Sleeve length",
+    "M01_sleeveRound": "Kurta \u00b7 Sleeve round",
+    "M02_waist": "Pyjama \u00b7 Waist",
+    "M02_hips": "Pyjama \u00b7 Hips",
+    "M02_length": "Pyjama \u00b7 Garment length",
+    "M02_inseam": "Pyjama \u00b7 Inseam",
+    "M02_thigh": "Pyjama \u00b7 Thigh round",
+    "M02_knee": "Pyjama \u00b7 Knee round",
+    "M02_ankle": "Pyjama \u00b7 Ankle round",
+    "M02_rise": "Pyjama \u00b7 Rise",
+    "M09_drapeLength": "Dhoti \u00b7 Drape length",
+    "M09_drapeWidth": "Dhoti \u00b7 Drape width",
+    "M07_chest": "Pathani Kurta \u00b7 Bust / chest",
+    "M07_waist": "Pathani Kurta \u00b7 Waist",
+    "M07_hips": "Pathani Kurta \u00b7 Hips",
+    "M07_shoulder": "Pathani Kurta \u00b7 Shoulder",
+    "M07_length": "Pathani Kurta \u00b7 Garment length",
+    "M07_armhole": "Pathani Kurta \u00b7 Armhole",
+    "M07_sleeveLength": "Pathani Kurta \u00b7 Sleeve length",
+    "M07_sleeveRound": "Pathani Kurta \u00b7 Sleeve round",
+    "M08_waist": "Salwar \u00b7 Waist",
+    "M08_hips": "Salwar \u00b7 Hips",
+    "M08_length": "Salwar \u00b7 Garment length",
+    "M08_inseam": "Salwar \u00b7 Inseam",
+    "M08_thigh": "Salwar \u00b7 Thigh round",
+    "M08_knee": "Salwar \u00b7 Knee round",
+    "M08_ankle": "Salwar \u00b7 Ankle round",
+    "M08_rise": "Salwar \u00b7 Rise",
+    "W14_waist": "Palazzo \u00b7 Waist",
+    "W14_hips": "Palazzo \u00b7 Hips",
+    "W14_length": "Palazzo \u00b7 Garment length",
+    "W14_inseam": "Palazzo \u00b7 Inseam",
+    "W14_thigh": "Palazzo \u00b7 Thigh round",
+    "W14_knee": "Palazzo \u00b7 Knee round",
+    "W14_ankle": "Palazzo \u00b7 Ankle round",
+    "W14_rise": "Palazzo \u00b7 Rise",
+    "W08_waist": "Sharara \u00b7 Waist",
+    "W08_hips": "Sharara \u00b7 Hips",
+    "W08_length": "Sharara \u00b7 Garment length",
+    "W08_inseam": "Sharara \u00b7 Inseam",
+    "W08_thigh": "Sharara \u00b7 Thigh round",
+    "W08_knee": "Sharara \u00b7 Knee round",
+    "W08_ankle": "Sharara \u00b7 Ankle round",
+    "W08_rise": "Sharara \u00b7 Rise",
+    "M03_chest": "Sherwani \u00b7 Bust / chest",
+    "M03_waist": "Sherwani \u00b7 Waist",
+    "M03_hips": "Sherwani \u00b7 Hips",
+    "M03_shoulder": "Sherwani \u00b7 Shoulder",
+    "M03_length": "Sherwani \u00b7 Garment length",
+    "M03_armhole": "Sherwani \u00b7 Armhole",
+    "M03_sleeveLength": "Sherwani \u00b7 Sleeve length",
+    "M03_sleeveRound": "Sherwani \u00b7 Sleeve round",
+    "M12_waist": "Ethnic Trousers \u00b7 Waist",
+    "M12_hips": "Ethnic Trousers \u00b7 Hips",
+    "M12_length": "Ethnic Trousers \u00b7 Garment length",
+    "M12_inseam": "Ethnic Trousers \u00b7 Inseam",
+    "M12_thigh": "Ethnic Trousers \u00b7 Thigh round",
+    "M12_knee": "Ethnic Trousers \u00b7 Knee round",
+    "M12_ankle": "Ethnic Trousers \u00b7 Ankle round",
+    "M12_rise": "Ethnic Trousers \u00b7 Rise",
+    "M15_drapeLength": "Angavastram \u00b7 Drape length",
+    "M15_drapeWidth": "Angavastram \u00b7 Drape width",
+    "M05_chest": "Bandhgala \u00b7 Bust / chest",
+    "M05_waist": "Bandhgala \u00b7 Waist",
+    "M05_hips": "Bandhgala \u00b7 Hips",
+    "M05_shoulder": "Bandhgala \u00b7 Shoulder",
+    "M05_length": "Bandhgala \u00b7 Garment length",
+    "M05_armhole": "Bandhgala \u00b7 Armhole",
+    "M05_sleeveLength": "Bandhgala \u00b7 Sleeve length",
+    "M05_sleeveRound": "Bandhgala \u00b7 Sleeve round",
+    "M06_chest": "Nehru Jacket \u00b7 Bust / chest",
+    "M06_waist": "Nehru Jacket \u00b7 Waist",
+    "M06_hips": "Nehru Jacket \u00b7 Hips",
+    "M06_shoulder": "Nehru Jacket \u00b7 Shoulder",
+    "M06_length": "Nehru Jacket \u00b7 Garment length",
+    "M06_armhole": "Nehru Jacket \u00b7 Armhole",
+    "M06_sleeveLength": "Nehru Jacket \u00b7 Sleeve length",
+    "M06_sleeveRound": "Nehru Jacket \u00b7 Sleeve round"
+  },
+  "garments": [
+    {
+      "id": "W01",
+      "name": "Blouse",
+      "category": "Women",
+      "description": "Made-to-measure blouse. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Normal",
+        "Princess Cut",
+        "Katori",
+        "Bridal",
+        "Padded",
+        "Corset",
+        "Designer"
+      ],
+      "recipe": "blouse",
+      "measurements": [
+        "length",
+        "chest",
+        "upperBust",
+        "underBust",
+        "waist",
+        "shoulder",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound",
+        "frontNeck",
+        "backNeck",
+        "bustPoint",
+        "bustDistance"
+      ],
+      "components": []
+    },
+    {
+      "id": "W02",
+      "name": "Saree",
+      "category": "Women",
+      "description": "Made-to-measure saree. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Pre-stitched",
+        "Ready-to-wear",
+        "Dhoti Saree"
+      ],
+      "recipe": "drape",
+      "measurements": [
+        "drapeLength",
+        "drapeWidth"
+      ],
+      "components": []
+    },
+    {
+      "id": "W03",
+      "name": "Kurti",
+      "category": "Women",
+      "description": "Made-to-measure kurti. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Straight",
+        "A-line",
+        "Flared",
+        "Short",
+        "Long",
+        "Angrakha",
+        "Kaftan"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "W04",
+      "name": "Salwar Kameez",
+      "category": "Women",
+      "description": "Made-to-measure salwar kameez. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular",
+        "Punjabi",
+        "Patiala",
+        "Churidar"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "W03_chest",
+        "W03_waist",
+        "W03_hips",
+        "W03_shoulder",
+        "W03_length",
+        "W03_armhole",
+        "W03_sleeveLength",
+        "W03_sleeveRound",
+        "W12_waist",
+        "W12_hips",
+        "W12_length",
+        "W12_inseam",
+        "W12_thigh",
+        "W12_knee",
+        "W12_ankle",
+        "W12_rise",
+        "W17_drapeLength",
+        "W17_drapeWidth"
+      ],
+      "components": [
+        "W03",
+        "W12",
+        "W17"
+      ]
+    },
+    {
+      "id": "W05",
+      "name": "Anarkali",
+      "category": "Women",
+      "description": "Made-to-measure anarkali. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular",
+        "Floor-length",
+        "Layered",
+        "Jacket Style"
+      ],
+      "recipe": "dress",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "topLength",
+        "bottomLength",
+        "armhole",
+        "sleeveLength"
+      ],
+      "components": []
+    },
+    {
+      "id": "W06",
+      "name": "Lehenga",
+      "category": "Women",
+      "description": "Made-to-measure lehenga. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Circular",
+        "A-line",
+        "Panelled",
+        "Mermaid",
+        "Bridal"
+      ],
+      "recipe": "skirt",
+      "measurements": [
+        "waist",
+        "hips",
+        "length"
+      ],
+      "components": []
+    },
+    {
+      "id": "W07",
+      "name": "Half Saree",
+      "category": "Women",
+      "description": "Made-to-measure half saree. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Langa Voni",
+        "Davani",
+        "Designer Half Saree"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "W11_waist",
+        "W11_hips",
+        "W11_length",
+        "W01_length",
+        "W01_chest",
+        "W01_upperBust",
+        "W01_underBust",
+        "W01_waist",
+        "W01_shoulder",
+        "W01_armhole",
+        "W01_sleeveLength",
+        "W01_sleeveRound",
+        "W01_frontNeck",
+        "W01_backNeck",
+        "W01_bustPoint",
+        "W01_bustDistance",
+        "W17_drapeLength",
+        "W17_drapeWidth"
+      ],
+      "components": [
+        "W11",
+        "W01",
+        "W17"
+      ]
+    },
+    {
+      "id": "W08",
+      "name": "Sharara",
+      "category": "Women",
+      "description": "Made-to-measure sharara. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Bridal",
+        "Designer"
+      ],
+      "recipe": "trousers",
+      "measurements": [
+        "waist",
+        "hips",
+        "length",
+        "inseam",
+        "thigh",
+        "knee",
+        "ankle",
+        "rise"
+      ],
+      "components": []
+    },
+    {
+      "id": "W09",
+      "name": "Gharara",
+      "category": "Women",
+      "description": "Made-to-measure gharara. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Bridal"
+      ],
+      "recipe": "trousers",
+      "measurements": [
+        "waist",
+        "hips",
+        "length",
+        "inseam",
+        "thigh",
+        "knee",
+        "ankle",
+        "rise"
+      ],
+      "components": []
+    },
+    {
+      "id": "W10",
+      "name": "Gown",
+      "category": "Women",
+      "description": "Made-to-measure gown. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Ethnic",
+        "Bridal",
+        "Party Wear",
+        "Indo-Western"
+      ],
+      "recipe": "dress",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "topLength",
+        "bottomLength",
+        "armhole",
+        "sleeveLength"
+      ],
+      "components": []
+    },
+    {
+      "id": "W11",
+      "name": "Skirt",
+      "category": "Women",
+      "description": "Made-to-measure skirt. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Ghagra",
+        "Pattu Langa",
+        "Pleated",
+        "Flared"
+      ],
+      "recipe": "skirt",
+      "measurements": [
+        "waist",
+        "hips",
+        "length"
+      ],
+      "components": []
+    },
+    {
+      "id": "W12",
+      "name": "Salwar",
+      "category": "Women",
+      "description": "Made-to-measure salwar. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular",
+        "Patiala",
+        "Semi-Patiala"
+      ],
+      "recipe": "trousers",
+      "measurements": [
+        "waist",
+        "hips",
+        "length",
+        "inseam",
+        "thigh",
+        "knee",
+        "ankle",
+        "rise"
+      ],
+      "components": []
+    },
+    {
+      "id": "W13",
+      "name": "Churidar",
+      "category": "Women",
+      "description": "Made-to-measure churidar. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular",
+        "Stretchable"
+      ],
+      "recipe": "trousers",
+      "measurements": [
+        "waist",
+        "hips",
+        "length",
+        "inseam",
+        "thigh",
+        "knee",
+        "ankle",
+        "rise"
+      ],
+      "components": []
+    },
+    {
+      "id": "W14",
+      "name": "Palazzo",
+      "category": "Women",
+      "description": "Made-to-measure palazzo. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Straight",
+        "Wide-leg",
+        "Flared"
+      ],
+      "recipe": "trousers",
+      "measurements": [
+        "waist",
+        "hips",
+        "length",
+        "inseam",
+        "thigh",
+        "knee",
+        "ankle",
+        "rise"
+      ],
+      "components": []
+    },
+    {
+      "id": "W15",
+      "name": "Pants",
+      "category": "Women",
+      "description": "Made-to-measure pants. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Cigarette",
+        "Straight",
+        "Dhoti",
+        "Tulip"
+      ],
+      "recipe": "trousers",
+      "measurements": [
+        "waist",
+        "hips",
+        "length",
+        "inseam",
+        "thigh",
+        "knee",
+        "ankle",
+        "rise"
+      ],
+      "components": []
+    },
+    {
+      "id": "W16",
+      "name": "Petticoat",
+      "category": "Women",
+      "description": "Made-to-measure petticoat. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular",
+        "Fish Cut",
+        "Saree Shapewear"
+      ],
+      "recipe": "skirt",
+      "measurements": [
+        "waist",
+        "hips",
+        "length"
+      ],
+      "components": []
+    },
+    {
+      "id": "W17",
+      "name": "Dupatta",
+      "category": "Women",
+      "description": "Made-to-measure dupatta. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular",
+        "Designer",
+        "Bridal"
+      ],
+      "recipe": "drape",
+      "measurements": [
+        "drapeLength",
+        "drapeWidth"
+      ],
+      "components": []
+    },
+    {
+      "id": "W18",
+      "name": "Ethnic Jacket",
+      "category": "Women",
+      "description": "Made-to-measure ethnic jacket. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Short",
+        "Long",
+        "Sleeveless"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "W19",
+      "name": "Co-ord Set",
+      "category": "Women",
+      "description": "Made-to-measure co-ord set. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Ethnic",
+        "Indo-Western"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "W20_chest",
+        "W20_waist",
+        "W20_hips",
+        "W20_shoulder",
+        "W20_length",
+        "W20_armhole",
+        "W20_sleeveLength",
+        "W20_sleeveRound",
+        "W15_waist",
+        "W15_hips",
+        "W15_length",
+        "W15_inseam",
+        "W15_thigh",
+        "W15_knee",
+        "W15_ankle",
+        "W15_rise"
+      ],
+      "components": [
+        "W20",
+        "W15"
+      ]
+    },
+    {
+      "id": "W20",
+      "name": "Crop Top",
+      "category": "Women",
+      "description": "Made-to-measure crop top. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular",
+        "Designer",
+        "Embroidered"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "W21",
+      "name": "Frock",
+      "category": "Women",
+      "description": "Made-to-measure frock. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Designer"
+      ],
+      "recipe": "dress",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "topLength",
+        "bottomLength",
+        "armhole",
+        "sleeveLength"
+      ],
+      "components": []
+    },
+    {
+      "id": "W22",
+      "name": "Kaftan",
+      "category": "Women",
+      "description": "Made-to-measure kaftan. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Short",
+        "Long"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "W23",
+      "name": "Jumpsuit",
+      "category": "Women",
+      "description": "Made-to-measure jumpsuit. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Ethnic",
+        "Indo-Western"
+      ],
+      "recipe": "jumpsuit",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "topLength",
+        "bottomLength",
+        "inseam",
+        "rise",
+        "sleeveLength"
+      ],
+      "components": []
+    },
+    {
+      "id": "W24",
+      "name": "Choli",
+      "category": "Women",
+      "description": "Made-to-measure choli. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Designer",
+        "Bridal"
+      ],
+      "recipe": "blouse",
+      "measurements": [
+        "length",
+        "chest",
+        "upperBust",
+        "underBust",
+        "waist",
+        "shoulder",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound",
+        "frontNeck",
+        "backNeck",
+        "bustPoint",
+        "bustDistance"
+      ],
+      "components": []
+    },
+    {
+      "id": "M01",
+      "name": "Kurta",
+      "category": "Men",
+      "description": "Made-to-measure kurta. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Short",
+        "Long",
+        "Straight",
+        "Angrakha",
+        "Asymmetric"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "M02",
+      "name": "Pyjama",
+      "category": "Men",
+      "description": "Made-to-measure pyjama. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular",
+        "Aligarh",
+        "Straight"
+      ],
+      "recipe": "trousers",
+      "measurements": [
+        "waist",
+        "hips",
+        "length",
+        "inseam",
+        "thigh",
+        "knee",
+        "ankle",
+        "rise"
+      ],
+      "components": []
+    },
+    {
+      "id": "M03",
+      "name": "Sherwani",
+      "category": "Men",
+      "description": "Made-to-measure sherwani. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Wedding",
+        "Designer",
+        "Indo-Western"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "M04",
+      "name": "Achkan",
+      "category": "Men",
+      "description": "Made-to-measure achkan. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Wedding"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "M05",
+      "name": "Bandhgala",
+      "category": "Men",
+      "description": "Made-to-measure bandhgala. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Jodhpuri",
+        "Classic",
+        "Designer"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "M06",
+      "name": "Nehru Jacket",
+      "category": "Men",
+      "description": "Made-to-measure nehru jacket. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular",
+        "Embroidered",
+        "Designer"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "M07",
+      "name": "Pathani Kurta",
+      "category": "Men",
+      "description": "Made-to-measure pathani kurta. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Designer"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "M08",
+      "name": "Salwar",
+      "category": "Men",
+      "description": "Made-to-measure salwar. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular",
+        "Pathani"
+      ],
+      "recipe": "trousers",
+      "measurements": [
+        "waist",
+        "hips",
+        "length",
+        "inseam",
+        "thigh",
+        "knee",
+        "ankle",
+        "rise"
+      ],
+      "components": []
+    },
+    {
+      "id": "M09",
+      "name": "Dhoti",
+      "category": "Men",
+      "description": "Made-to-measure dhoti. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Pre-stitched",
+        "Panchakacham"
+      ],
+      "recipe": "drape",
+      "measurements": [
+        "drapeLength",
+        "drapeWidth"
+      ],
+      "components": []
+    },
+    {
+      "id": "M10",
+      "name": "Dhoti Pants",
+      "category": "Men",
+      "description": "Made-to-measure dhoti pants. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular",
+        "Draped"
+      ],
+      "recipe": "trousers",
+      "measurements": [
+        "waist",
+        "hips",
+        "length",
+        "inseam",
+        "thigh",
+        "knee",
+        "ankle",
+        "rise"
+      ],
+      "components": []
+    },
+    {
+      "id": "M11",
+      "name": "Churidar",
+      "category": "Men",
+      "description": "Made-to-measure churidar. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Slim Fit"
+      ],
+      "recipe": "trousers",
+      "measurements": [
+        "waist",
+        "hips",
+        "length",
+        "inseam",
+        "thigh",
+        "knee",
+        "ankle",
+        "rise"
+      ],
+      "components": []
+    },
+    {
+      "id": "M12",
+      "name": "Ethnic Trousers",
+      "category": "Men",
+      "description": "Made-to-measure ethnic trousers. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Straight",
+        "Jodhpuri"
+      ],
+      "recipe": "trousers",
+      "measurements": [
+        "waist",
+        "hips",
+        "length",
+        "inseam",
+        "thigh",
+        "knee",
+        "ankle",
+        "rise"
+      ],
+      "components": []
+    },
+    {
+      "id": "M13",
+      "name": "Indo-Western Jacket",
+      "category": "Men",
+      "description": "Made-to-measure indo-western jacket. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Draped",
+        "Asymmetric",
+        "Designer"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "M14",
+      "name": "Veshti / Pancha",
+      "category": "Men",
+      "description": "Made-to-measure veshti / pancha. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Ready-to-wear"
+      ],
+      "recipe": "drape",
+      "measurements": [
+        "drapeLength",
+        "drapeWidth"
+      ],
+      "components": []
+    },
+    {
+      "id": "M15",
+      "name": "Angavastram",
+      "category": "Men",
+      "description": "Made-to-measure angavastram. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Designer"
+      ],
+      "recipe": "drape",
+      "measurements": [
+        "drapeLength",
+        "drapeWidth"
+      ],
+      "components": []
+    },
+    {
+      "id": "M16",
+      "name": "Safa / Pagdi",
+      "category": "Men",
+      "description": "Made-to-measure safa / pagdi. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Traditional",
+        "Wedding"
+      ],
+      "recipe": "headwrap",
+      "measurements": [
+        "head",
+        "drapeLength",
+        "drapeWidth"
+      ],
+      "components": []
+    },
+    {
+      "id": "K01",
+      "name": "Pattu Pavadai",
+      "category": "Kids",
+      "description": "Made-to-measure pattu pavadai. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "W11_waist",
+        "W11_hips",
+        "W11_length",
+        "W01_length",
+        "W01_chest",
+        "W01_upperBust",
+        "W01_underBust",
+        "W01_waist",
+        "W01_shoulder",
+        "W01_armhole",
+        "W01_sleeveLength",
+        "W01_sleeveRound",
+        "W01_frontNeck",
+        "W01_backNeck",
+        "W01_bustPoint",
+        "W01_bustDistance"
+      ],
+      "components": [
+        "W11",
+        "W01"
+      ]
+    },
+    {
+      "id": "K02",
+      "name": "Langa Voni",
+      "category": "Kids",
+      "description": "Made-to-measure langa voni. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "W11_waist",
+        "W11_hips",
+        "W11_length",
+        "W01_length",
+        "W01_chest",
+        "W01_upperBust",
+        "W01_underBust",
+        "W01_waist",
+        "W01_shoulder",
+        "W01_armhole",
+        "W01_sleeveLength",
+        "W01_sleeveRound",
+        "W01_frontNeck",
+        "W01_backNeck",
+        "W01_bustPoint",
+        "W01_bustDistance",
+        "W17_drapeLength",
+        "W17_drapeWidth"
+      ],
+      "components": [
+        "W11",
+        "W01",
+        "W17"
+      ]
+    },
+    {
+      "id": "K03",
+      "name": "Lehenga Choli",
+      "category": "Kids",
+      "description": "Made-to-measure lehenga choli. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "W06_waist",
+        "W06_hips",
+        "W06_length",
+        "W01_length",
+        "W01_chest",
+        "W01_upperBust",
+        "W01_underBust",
+        "W01_waist",
+        "W01_shoulder",
+        "W01_armhole",
+        "W01_sleeveLength",
+        "W01_sleeveRound",
+        "W01_frontNeck",
+        "W01_backNeck",
+        "W01_bustPoint",
+        "W01_bustDistance",
+        "W17_drapeLength",
+        "W17_drapeWidth"
+      ],
+      "components": [
+        "W06",
+        "W01",
+        "W17"
+      ]
+    },
+    {
+      "id": "K04",
+      "name": "Ethnic Frock",
+      "category": "Kids",
+      "description": "Made-to-measure ethnic frock. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "dress",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "topLength",
+        "bottomLength",
+        "armhole",
+        "sleeveLength"
+      ],
+      "components": []
+    },
+    {
+      "id": "K05",
+      "name": "Anarkali",
+      "category": "Kids",
+      "description": "Made-to-measure anarkali. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "dress",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "topLength",
+        "bottomLength",
+        "armhole",
+        "sleeveLength"
+      ],
+      "components": []
+    },
+    {
+      "id": "K06",
+      "name": "Kurti",
+      "category": "Kids",
+      "description": "Made-to-measure kurti. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "K07",
+      "name": "Salwar Suit",
+      "category": "Kids",
+      "description": "Made-to-measure salwar suit. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "W03_chest",
+        "W03_waist",
+        "W03_hips",
+        "W03_shoulder",
+        "W03_length",
+        "W03_armhole",
+        "W03_sleeveLength",
+        "W03_sleeveRound",
+        "W12_waist",
+        "W12_hips",
+        "W12_length",
+        "W12_inseam",
+        "W12_thigh",
+        "W12_knee",
+        "W12_ankle",
+        "W12_rise",
+        "W17_drapeLength",
+        "W17_drapeWidth"
+      ],
+      "components": [
+        "W03",
+        "W12",
+        "W17"
+      ]
+    },
+    {
+      "id": "K08",
+      "name": "Kurta Pyjama",
+      "category": "Kids",
+      "description": "Made-to-measure kurta pyjama. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "M01_chest",
+        "M01_waist",
+        "M01_hips",
+        "M01_shoulder",
+        "M01_length",
+        "M01_armhole",
+        "M01_sleeveLength",
+        "M01_sleeveRound",
+        "M02_waist",
+        "M02_hips",
+        "M02_length",
+        "M02_inseam",
+        "M02_thigh",
+        "M02_knee",
+        "M02_ankle",
+        "M02_rise"
+      ],
+      "components": [
+        "M01",
+        "M02"
+      ]
+    },
+    {
+      "id": "K09",
+      "name": "Kurta Dhoti",
+      "category": "Kids",
+      "description": "Made-to-measure kurta dhoti. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "M01_chest",
+        "M01_waist",
+        "M01_hips",
+        "M01_shoulder",
+        "M01_length",
+        "M01_armhole",
+        "M01_sleeveLength",
+        "M01_sleeveRound",
+        "M09_drapeLength",
+        "M09_drapeWidth"
+      ],
+      "components": [
+        "M01",
+        "M09"
+      ]
+    },
+    {
+      "id": "K10",
+      "name": "Sherwani",
+      "category": "Kids",
+      "description": "Made-to-measure sherwani. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "K11",
+      "name": "Nehru Jacket",
+      "category": "Kids",
+      "description": "Made-to-measure nehru jacket. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "top",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "length",
+        "armhole",
+        "sleeveLength",
+        "sleeveRound"
+      ],
+      "components": []
+    },
+    {
+      "id": "K12",
+      "name": "Pathani Suit",
+      "category": "Kids",
+      "description": "Made-to-measure pathani suit. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "M07_chest",
+        "M07_waist",
+        "M07_hips",
+        "M07_shoulder",
+        "M07_length",
+        "M07_armhole",
+        "M07_sleeveLength",
+        "M07_sleeveRound",
+        "M08_waist",
+        "M08_hips",
+        "M08_length",
+        "M08_inseam",
+        "M08_thigh",
+        "M08_knee",
+        "M08_ankle",
+        "M08_rise"
+      ],
+      "components": [
+        "M07",
+        "M08"
+      ]
+    },
+    {
+      "id": "K13",
+      "name": "Ethnic Gown",
+      "category": "Kids",
+      "description": "Made-to-measure ethnic gown. Tailor-reviewed fabric planning.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "dress",
+      "measurements": [
+        "chest",
+        "waist",
+        "hips",
+        "shoulder",
+        "topLength",
+        "bottomLength",
+        "armhole",
+        "sleeveLength"
+      ],
+      "components": []
+    },
+    {
+      "id": "S01",
+      "name": "Lehenga Choli Set",
+      "category": "Garment Sets",
+      "description": "Each component has its own measurements and material estimate.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "W06_waist",
+        "W06_hips",
+        "W06_length",
+        "W01_length",
+        "W01_chest",
+        "W01_upperBust",
+        "W01_underBust",
+        "W01_waist",
+        "W01_shoulder",
+        "W01_armhole",
+        "W01_sleeveLength",
+        "W01_sleeveRound",
+        "W01_frontNeck",
+        "W01_backNeck",
+        "W01_bustPoint",
+        "W01_bustDistance",
+        "W17_drapeLength",
+        "W17_drapeWidth"
+      ],
+      "components": [
+        "W06",
+        "W01",
+        "W17"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "Half Saree Set",
+      "category": "Garment Sets",
+      "description": "Each component has its own measurements and material estimate.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "W11_waist",
+        "W11_hips",
+        "W11_length",
+        "W01_length",
+        "W01_chest",
+        "W01_upperBust",
+        "W01_underBust",
+        "W01_waist",
+        "W01_shoulder",
+        "W01_armhole",
+        "W01_sleeveLength",
+        "W01_sleeveRound",
+        "W01_frontNeck",
+        "W01_backNeck",
+        "W01_bustPoint",
+        "W01_bustDistance",
+        "W17_drapeLength",
+        "W17_drapeWidth"
+      ],
+      "components": [
+        "W11",
+        "W01",
+        "W17"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "Salwar Kameez Set",
+      "category": "Garment Sets",
+      "description": "Each component has its own measurements and material estimate.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "W03_chest",
+        "W03_waist",
+        "W03_hips",
+        "W03_shoulder",
+        "W03_length",
+        "W03_armhole",
+        "W03_sleeveLength",
+        "W03_sleeveRound",
+        "W12_waist",
+        "W12_hips",
+        "W12_length",
+        "W12_inseam",
+        "W12_thigh",
+        "W12_knee",
+        "W12_ankle",
+        "W12_rise",
+        "W17_drapeLength",
+        "W17_drapeWidth"
+      ],
+      "components": [
+        "W03",
+        "W12",
+        "W17"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "Palazzo Set",
+      "category": "Garment Sets",
+      "description": "Each component has its own measurements and material estimate.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "W03_chest",
+        "W03_waist",
+        "W03_hips",
+        "W03_shoulder",
+        "W03_length",
+        "W03_armhole",
+        "W03_sleeveLength",
+        "W03_sleeveRound",
+        "W14_waist",
+        "W14_hips",
+        "W14_length",
+        "W14_inseam",
+        "W14_thigh",
+        "W14_knee",
+        "W14_ankle",
+        "W14_rise",
+        "W17_drapeLength",
+        "W17_drapeWidth"
+      ],
+      "components": [
+        "W03",
+        "W14",
+        "W17"
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "Sharara Set",
+      "category": "Garment Sets",
+      "description": "Each component has its own measurements and material estimate.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "W03_chest",
+        "W03_waist",
+        "W03_hips",
+        "W03_shoulder",
+        "W03_length",
+        "W03_armhole",
+        "W03_sleeveLength",
+        "W03_sleeveRound",
+        "W08_waist",
+        "W08_hips",
+        "W08_length",
+        "W08_inseam",
+        "W08_thigh",
+        "W08_knee",
+        "W08_ankle",
+        "W08_rise",
+        "W17_drapeLength",
+        "W17_drapeWidth"
+      ],
+      "components": [
+        "W03",
+        "W08",
+        "W17"
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "Kurta Pyjama Set",
+      "category": "Garment Sets",
+      "description": "Each component has its own measurements and material estimate.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "M01_chest",
+        "M01_waist",
+        "M01_hips",
+        "M01_shoulder",
+        "M01_length",
+        "M01_armhole",
+        "M01_sleeveLength",
+        "M01_sleeveRound",
+        "M02_waist",
+        "M02_hips",
+        "M02_length",
+        "M02_inseam",
+        "M02_thigh",
+        "M02_knee",
+        "M02_ankle",
+        "M02_rise"
+      ],
+      "components": [
+        "M01",
+        "M02"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "Kurta Dhoti Set",
+      "category": "Garment Sets",
+      "description": "Each component has its own measurements and material estimate.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "M01_chest",
+        "M01_waist",
+        "M01_hips",
+        "M01_shoulder",
+        "M01_length",
+        "M01_armhole",
+        "M01_sleeveLength",
+        "M01_sleeveRound",
+        "M09_drapeLength",
+        "M09_drapeWidth"
+      ],
+      "components": [
+        "M01",
+        "M09"
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "Sherwani Set",
+      "category": "Garment Sets",
+      "description": "Each component has its own measurements and material estimate.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "M03_chest",
+        "M03_waist",
+        "M03_hips",
+        "M03_shoulder",
+        "M03_length",
+        "M03_armhole",
+        "M03_sleeveLength",
+        "M03_sleeveRound",
+        "M12_waist",
+        "M12_hips",
+        "M12_length",
+        "M12_inseam",
+        "M12_thigh",
+        "M12_knee",
+        "M12_ankle",
+        "M12_rise",
+        "M15_drapeLength",
+        "M15_drapeWidth"
+      ],
+      "components": [
+        "M03",
+        "M12",
+        "M15"
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "Jodhpuri Suit",
+      "category": "Garment Sets",
+      "description": "Each component has its own measurements and material estimate.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "M05_chest",
+        "M05_waist",
+        "M05_hips",
+        "M05_shoulder",
+        "M05_length",
+        "M05_armhole",
+        "M05_sleeveLength",
+        "M05_sleeveRound",
+        "M12_waist",
+        "M12_hips",
+        "M12_length",
+        "M12_inseam",
+        "M12_thigh",
+        "M12_knee",
+        "M12_ankle",
+        "M12_rise"
+      ],
+      "components": [
+        "M05",
+        "M12"
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "Three-piece Ethnic Set",
+      "category": "Garment Sets",
+      "description": "Each component has its own measurements and material estimate.",
+      "priceCents": 0,
+      "variants": [
+        "Regular"
+      ],
+      "recipe": "set",
+      "measurements": [
+        "M01_chest",
+        "M01_waist",
+        "M01_hips",
+        "M01_shoulder",
+        "M01_length",
+        "M01_armhole",
+        "M01_sleeveLength",
+        "M01_sleeveRound",
+        "M06_chest",
+        "M06_waist",
+        "M06_hips",
+        "M06_shoulder",
+        "M06_length",
+        "M06_armhole",
+        "M06_sleeveLength",
+        "M06_sleeveRound",
+        "M02_waist",
+        "M02_hips",
+        "M02_length",
+        "M02_inseam",
+        "M02_thigh",
+        "M02_knee",
+        "M02_ankle",
+        "M02_rise"
+      ],
+      "components": [
+        "M01",
+        "M06",
+        "M02"
+      ]
+    }
+  ]
+}
