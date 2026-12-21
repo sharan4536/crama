@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/data/business_models.dart';
+import '../../../../core/l10n/crama_l10n.dart';
 import '../../../../shared/widgets/editorial.dart';
 import '../../../../shared/widgets/measurement_studio.dart';
 
@@ -24,20 +25,21 @@ class CaptureMeasurementsStep extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const EditorialHeader(
-          eyebrow: 'Made to measure',
-          title: 'A perfect fit starts here.',
-          subtitle:
-              'A little guidance, every step of the way. Select a point on the body to record the measurement.',
+        EditorialHeader(
+          eyebrow: context.tr('Made to measure'),
+          title: context.tr('A perfect fit starts here.'),
+          subtitle: context.tr(
+            'A little guidance, every step of the way. Select a point on the body to record the measurement.',
+          ),
         ),
         const SizedBox(height: 24),
         if (garment.requiredMeasurements.isEmpty)
-          const Text('This item does not require body measurements.')
+          Text(context.tr('This item does not require body measurements.'))
         else ...[
           OutlinedButton.icon(
             onPressed: onLoadPrevious,
             icon: const Icon(Icons.history_rounded),
-            label: const Text('Load previous measurements'),
+            label: Text(context.tr('Load previous measurements')),
           ),
           const SizedBox(height: 24),
           MeasurementStudio(

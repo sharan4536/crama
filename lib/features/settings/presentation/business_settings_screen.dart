@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import '../../staff/presentation/team_access_screen.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/operations_models.dart';
+import '../../../core/l10n/crama_l10n.dart';
+import '../../../core/l10n/locale_controller.dart';
 import '../../../shared/widgets/editorial.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/operation_form.dart';
@@ -12,8 +14,10 @@ class BusinessSettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final repo = StudioScope.of(context), profile = repo.businessProfile;
+    final currentLang =
+        CramaLocale.maybeOf(context)?.currentLanguage ?? CramaLanguage.english;
     return Scaffold(
-      appBar: AppBar(title: const Text('Business profile')),
+      appBar: AppBar(title: Text(context.tr('Business profile'))),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Center(
@@ -22,34 +26,43 @@ class BusinessSettingsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const EditorialHeader(
-                  eyebrow: 'Your business',
-                  title: 'The details behind your craft.',
-                  subtitle: 'Shared business details for your studio.',
+                EditorialHeader(
+                  eyebrow: context.tr('Your business'),
+                  title: context.tr('The details behind your craft.'),
+                  subtitle: context.tr(
+                    'Shared business details for your studio.',
+                  ),
                 ),
                 const SizedBox(height: 24),
                 Wrap(
                   spacing: 12,
                   runSpacing: 12,
                   children: [
+                    OutlinedButton.icon(
+                      onPressed: () => showLanguageSelector(context),
+                      icon: const Icon(Icons.language_rounded, size: 18),
+                      label: Text(
+                        '${context.tr('Language')}: ${currentLang.nativeName}',
+                      ),
+                    ),
                     OutlinedButton(
                       onPressed: () => context.push('/finance-settings'),
-                      child: const Text('Country, currency & tax'),
+                      child: Text(context.tr('Country, currency & tax')),
                     ),
                     if (repo.canManageStock)
                       OutlinedButton(
                         onPressed: () => context.push('/team-access'),
-                        child: const Text('Workspace access'),
+                        child: Text(context.tr('Workspace access')),
                       ),
                     if (!repo.isDemo)
                       OutlinedButton(
                         onPressed: () => joinStudioForm(context, repo),
-                        child: const Text('Join invited studio'),
+                        child: Text(context.tr('Join invited studio')),
                       ),
                     if (repo.onSwitchWorkspace != null)
                       OutlinedButton(
                         onPressed: repo.onSwitchWorkspace,
-                        child: const Text('Switch studio'),
+                        child: Text(context.tr('Switch studio')),
                       ),
                   ],
                 ),
@@ -66,21 +79,43 @@ class BusinessSettingsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        'Address: ${profile.address.isEmpty ? 'Not set' : profile.address}',
+                        context.tr('Address: {value}', {
+                          'value': profile.address.isEmpty
+                              ? context.tr('Not set')
+                              : profile.address,
+                        }),
                       ),
                       Text(
-                        'Phone: ${profile.phone.isEmpty ? 'Not set' : profile.phone}',
+                        context.tr('Phone: {value}', {
+                          'value': profile.phone.isEmpty
+                              ? context.tr('Not set')
+                              : profile.phone,
+                        }),
                       ),
                       Text(
-                        'Email: ${profile.email.isEmpty ? 'Not set' : profile.email}',
+                        context.tr('Email: {value}', {
+                          'value': profile.email.isEmpty
+                              ? context.tr('Not set')
+                              : profile.email,
+                        }),
                       ),
                       Text(
-                        'Tax identifier: ${profile.taxId.isEmpty ? 'Not set' : profile.taxId}',
+                        context.tr('Tax identifier: {value}', {
+                          'value': profile.taxId.isEmpty
+                              ? context.tr('Not set')
+                              : profile.taxId,
+                        }),
                       ),
                       const SizedBox(height: 16),
-                      Text('Workspace currency: ${repo.currency}'),
-                      const Text(
-                        'Country, currency and tax settings apply to future records. Existing monetary records keep their original currency.',
+                      Text(
+                        context.tr('Workspace currency: {currency}', {
+                          'currency': repo.currency,
+                        }),
+                      ),
+                      Text(
+                        context.tr(
+                          'Country, currency and tax settings apply to future records. Existing monetary records keep their original currency.',
+                        ),
                       ),
                       const SizedBox(height: 16),
                       if (repo.memberRole == 'owner')
@@ -134,11 +169,13 @@ class BusinessSettingsScreen extends StatelessWidget {
                             save: (v) =>
                                 repo.saveProfile(BusinessProfile.fromJson(v)),
                           ),
-                          child: const Text('Edit business profile'),
+                          child: Text(context.tr('Edit business profile')),
                         )
                       else
-                        const Text(
-                          'Only the studio owner can change these details.',
+                        Text(
+                          context.tr(
+                            'Only the studio owner can change these details.',
+                          ),
                         ),
                     ],
                   ),

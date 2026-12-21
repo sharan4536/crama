@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../core/data/business_repository.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../shared/widgets/operation_form.dart';
 
 class TeamAccessScreen extends StatefulWidget {
@@ -91,19 +92,24 @@ class _TeamAccessScreenState extends State<TeamAccessScreen> {
         await showDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
-            title: const Text('Invitation ready'),
+            title: Text(ctx.tr('Invitation ready')),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Share this code with ${result['email']}. They can choose “Join invited studio” after verifying their email.',
+                    ctx.tr(
+                      'Share this code with {email}. They can choose “Join invited studio” after verifying their email.',
+                      {'email': result['email']},
+                    ),
                   ),
                   const SizedBox(height: 16),
                   SelectableText(result['code']),
                   const SizedBox(height: 12),
-                  Text('Expires: ${result['expiresAt']}'),
+                  Text(
+                    ctx.tr('Expires: {date}', {'date': result['expiresAt']}),
+                  ),
                 ],
               ),
             ),
@@ -113,15 +119,17 @@ class _TeamAccessScreenState extends State<TeamAccessScreen> {
                   await Clipboard.setData(ClipboardData(text: result['code']));
                   if (ctx.mounted) {
                     ScaffoldMessenger.of(ctx).showSnackBar(
-                      const SnackBar(content: Text('Invitation code copied.')),
+                      SnackBar(
+                        content: Text(ctx.tr('Invitation code copied.')),
+                      ),
                     );
                   }
                 },
-                child: const Text('Copy code'),
+                child: Text(ctx.tr('Copy code')),
               ),
               FilledButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Done'),
+                child: Text(ctx.tr('Done')),
               ),
             ],
           ),
@@ -134,14 +142,16 @@ class _TeamAccessScreenState extends State<TeamAccessScreen> {
   Widget build(BuildContext context) {
     final repo = StudioScope.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Workspace access')),
+      appBar: AppBar(title: Text(context.tr('Workspace access'))),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Workspace access is separate from employee/payroll records. Only the studio owner can invite, change roles or revoke access.',
+            Text(
+              context.tr(
+                'Workspace access is separate from employee/payroll records. Only the studio owner can invite, change roles or revoke access.',
+              ),
             ),
             const SizedBox(height: 20),
             if (repo.memberRole == 'owner')
@@ -150,7 +160,7 @@ class _TeamAccessScreenState extends State<TeamAccessScreen> {
                 children: [
                   FilledButton(
                     onPressed: () => _invite(repo),
-                    child: const Text('Invite member'),
+                    child: Text(context.tr('Invite member')),
                   ),
                   OutlinedButton(
                     onPressed: () => showOperationForm(
@@ -176,25 +186,25 @@ class _TeamAccessScreenState extends State<TeamAccessScreen> {
                         });
                       },
                     ),
-                    child: const Text('Revoke invitation'),
+                    child: Text(context.tr('Revoke invitation')),
                   ),
                 ],
               ),
             if (_busy) const Center(child: CircularProgressIndicator()),
-            if (_error != null) Text(_error!),
+            if (_error != null) Text(context.tr(_error!)),
             TextButton(
               onPressed: _busy ? null : _load,
-              child: const Text('Refresh members'),
+              child: Text(context.tr('Refresh members')),
             ),
             for (final member in _members)
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(
                   (member['email'] as String).isEmpty
-                      ? 'Studio owner'
+                      ? context.tr('Studio owner')
                       : member['email'],
                 ),
-                subtitle: Text(member['role']),
+                subtitle: Text(context.tr('${member['role']}')),
                 trailing:
                     member['role'] == 'owner' || repo.memberRole != 'owner'
                     ? null
@@ -227,7 +237,7 @@ class _TeamAccessScreenState extends State<TeamAccessScreen> {
                           );
                           if (saved == true) _load();
                         },
-                        child: const Text('Manage'),
+                        child: Text(context.tr('Manage')),
                       ),
               ),
           ],

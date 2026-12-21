@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/data/business_models.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../core/theme/crama_colors.dart';
 import '../../../shared/widgets/measurement_studio.dart';
 
@@ -77,9 +78,9 @@ class _CustomerMeasurementsViewState extends State<CustomerMeasurementsView> {
     );
     final garment = Garment(
       id: source?.id ?? 'saved-customer-measurements',
-      name: source?.name ?? 'Saved measurements',
-      category: source?.category ?? 'Customer',
-      description: 'Saved customer measurements',
+      name: source?.name ?? context.tr('Saved measurements'),
+      category: source?.category ?? context.tr('Customer'),
+      description: context.tr('Saved customer measurements'),
       priceCents: 0,
       recipe: source?.recipe ?? (hasComponents ? 'set' : 'unsupported'),
       requiredMeasurements: values.keys.toList(),
@@ -95,7 +96,11 @@ class _CustomerMeasurementsViewState extends State<CustomerMeasurementsView> {
           Padding(
             padding: const EdgeInsets.only(bottom: 16),
             child: Text(
-              '${order.itemName} · ${order.id} · recorded ${formatDate(order.createdAt)}',
+              context.tr('{item} · {id} · recorded {date}', {
+                'item': order.itemName,
+                'id': order.id,
+                'date': formatDate(order.createdAt),
+              }),
               style: const TextStyle(
                 fontSize: 12,
                 color: CramaColors.onSurfaceVariant,

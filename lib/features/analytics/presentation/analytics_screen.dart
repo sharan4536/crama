@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/business_models.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../shared/widgets/editorial.dart';
 import '../../../shared/widgets/crama_card.dart';
 
@@ -63,7 +64,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
         )
         .toList();
     return Scaffold(
-      appBar: AppBar(title: const Text('Reports & analytics')),
+      appBar: AppBar(title: Text(context.tr('Reports & analytics'))),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Center(
@@ -72,10 +73,12 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const EditorialHeader(
-                  eyebrow: 'Studio performance',
-                  title: 'A clear view of your work.',
-                  subtitle: 'Reports built from your saved studio records.',
+                EditorialHeader(
+                  eyebrow: context.tr('Studio performance'),
+                  title: context.tr('A clear view of your work.'),
+                  subtitle: context.tr(
+                    'Reports built from your saved studio records.',
+                  ),
                 ),
                 const SizedBox(height: 24),
                 Wrap(
@@ -93,13 +96,17 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                     ),
                     for (final d in [7, 30, 0])
                       ChoiceChip(
-                        label: Text(d == 0 ? 'All time' : 'Last $d days'),
+                        label: Text(
+                          d == 0
+                              ? context.tr('All time')
+                              : context.tr('Last {days} days', {'days': '$d'}),
+                        ),
                         selected: _days == d,
                         onSelected: (_) => setState(() => _days = d),
                       ),
                     OutlinedButton.icon(
                       icon: const Icon(Icons.copy),
-                      label: const Text('Copy report CSV'),
+                      label: Text(context.tr('Copy report CSV')),
                       onPressed: () async {
                         final csv = reportCsv([
                           [
@@ -129,9 +136,11 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                         await Clipboard.setData(ClipboardData(text: csv));
                         if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
+                            SnackBar(
                               content: Text(
-                                'Report CSV copied. Paste it into a spreadsheet.',
+                                context.tr(
+                                  'Report CSV copied. Paste it into a spreadsheet.',
+                                ),
                               ),
                             ),
                           );
@@ -140,39 +149,45 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                     ),
                   ],
                 ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
                   child: Text(
-                    'The period filters order creation dates. Received amounts include all payments recorded against those orders to date; this is not a cash-flow or tax report. Cancelled orders are excluded from totals.',
+                    context.tr(
+                      'The period filters order creation dates. Received amounts include all payments recorded against those orders to date; this is not a cash-flow or tax report. Cancelled orders are excluded from totals.',
+                    ),
                   ),
                 ),
                 Wrap(
                   spacing: 16,
                   runSpacing: 16,
                   children: [
-                    _metric(context, 'Orders', '${orders.length}'),
+                    _metric(context, context.tr('Orders'), '${orders.length}'),
                     _metric(
                       context,
-                      'Quoted value',
+                      context.tr('Quoted value'),
                       formatMoney(quoted, currency: selectedCurrency),
                     ),
                     _metric(
                       context,
-                      'Received to date',
+                      context.tr('Received to date'),
                       formatMoney(received, currency: selectedCurrency),
                     ),
                     _metric(
                       context,
-                      'Outstanding',
+                      context.tr('Outstanding'),
                       formatMoney(
                         quoted - received,
                         currency: selectedCurrency,
                       ),
                     ),
-                    _metric(context, 'Overdue orders', '${overdue.length}'),
                     _metric(
                       context,
-                      'Low-stock materials',
+                      context.tr('Overdue orders'),
+                      '${overdue.length}',
+                    ),
+                    _metric(
+                      context,
+                      context.tr('Low-stock materials'),
                       '${repo.materials.where((m) => !m.archived && m.lowStock).length}',
                     ),
                   ],
@@ -183,7 +198,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        'Order stages',
+                        context.tr('Order stages'),
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       for (final stage in OrderStage.values)
@@ -193,7 +208,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Text(
-                                '${stage.label}: ${orders.where((o) => o.stage == stage).length}',
+                                '${context.tr(stage.label)}: ${orders.where((o) => o.stage == stage).length}',
                               ),
                               const SizedBox(height: 6),
                               LinearProgressIndicator(
@@ -212,13 +227,15 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  'Overdue orders',
+                  context.tr('Overdue orders'),
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 if (overdue.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text('No overdue active orders for this period.'),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      context.tr('No overdue active orders for this period.'),
+                    ),
                   ),
                 for (final o in overdue)
                   ListTile(
@@ -227,7 +244,13 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                       '${o.id} · ${repo.customer(o.customerId)?.name ?? ''}',
                     ),
                     subtitle: Text(
-                      'Due ${formatDate(o.dueDate)} · ${formatMoney(o.balanceCents, currency: o.currency)} outstanding',
+                      context.tr('Due {date} · {amount} outstanding', {
+                        'date': formatDate(o.dueDate),
+                        'amount': formatMoney(
+                          o.balanceCents,
+                          currency: o.currency,
+                        ),
+                      }),
                     ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () =>

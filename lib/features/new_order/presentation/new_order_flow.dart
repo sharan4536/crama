@@ -4,6 +4,7 @@ import '../../../core/data/business_models.dart';
 import '../../../core/data/fabric_estimator.dart';
 import '../../garments/presentation/fabric_planner.dart';
 import '../../../core/data/business_repository.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../core/theme/crama_colors.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/editorial.dart';
@@ -177,7 +178,9 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
       if (!mounted) return false;
       setState(() => _dirty = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Draft saved. Resume it from Orders.')),
+        SnackBar(
+          content: Text(context.tr('Draft saved. Resume it from Orders.')),
+        ),
       );
       return true;
     } catch (error) {
@@ -194,22 +197,24 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
       final choice = await showDialog<String>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Keep your work?'),
-          content: const Text(
-            'Save a draft to continue later, or discard your unsaved changes.',
+          title: Text(context.tr('Keep your work?')),
+          content: Text(
+            context.tr(
+              'Save a draft to continue later, or discard your unsaved changes.',
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, 'stay'),
-              child: const Text('Keep editing'),
+              child: Text(context.tr('Keep editing')),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, 'discard'),
-              child: const Text('Discard changes'),
+              child: Text(context.tr('Discard changes')),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, 'save'),
-              child: const Text('Save draft'),
+              child: Text(context.tr('Save draft')),
             ),
           ],
         ),
@@ -251,7 +256,11 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
       });
       context.go('/orders/${order.id}');
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${order.id} created successfully.')),
+        SnackBar(
+          content: Text(
+            context.tr('{id} created successfully.', {'id': order.id}),
+          ),
+        ),
       );
     } catch (error) {
       if (mounted) _showError(error);
@@ -277,6 +286,7 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
     }
     final repository = StudioScope.of(context);
     const steps = ['Customer', 'Garment', 'Measurements', 'Review'];
+    final stepName = context.tr(steps[_step]);
     return PopScope(
       canPop: (!_dirty || _allowPop) && !_busy,
       onPopInvokedWithResult: (didPop, result) {
@@ -285,7 +295,9 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
-            tooltip: _step == 0 ? 'Back to orders' : 'Previous step',
+            tooltip: _step == 0
+                ? context.tr('Back to orders')
+                : context.tr('Previous step'),
             onPressed: _busy
                 ? null
                 : () {
@@ -300,14 +312,17 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
                   },
             icon: const Icon(Icons.arrow_back_rounded),
           ),
-          title: const Text('New order', style: TextStyle(fontSize: 16)),
+          title: Text(
+            context.tr('New order'),
+            style: const TextStyle(fontSize: 16),
+          ),
           actions: [
             TextButton(
               onPressed: _busy ? null : _saveDraft,
-              child: const Text('Save draft'),
+              child: Text(context.tr('Save draft')),
             ),
             IconButton(
-              tooltip: 'Close order',
+              tooltip: context.tr('Close order'),
               onPressed: _busy ? null : _close,
               icon: const Icon(Icons.close_rounded),
             ),
@@ -325,7 +340,12 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'STEP ${_step + 1} OF 4 · ${steps[_step].toUpperCase()}',
+                        context.tr('STEP {step} OF 4 · {name}', {
+                          'step': '${_step + 1}',
+                          'name': context.isIndicLocale
+                              ? stepName
+                              : stepName.toUpperCase(),
+                        }),
                         style: Theme.of(context).textTheme.labelSmall,
                       ),
                       const SizedBox(height: 10),
@@ -356,7 +376,7 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
                             Padding(
                               padding: const EdgeInsets.only(bottom: 20),
                               child: Text(
-                                _error!,
+                                context.tr(_error!),
                                 style: TextStyle(
                                   color: Theme.of(context).colorScheme.error,
                                 ),
@@ -486,7 +506,7 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
               children: [
                 Expanded(
                   child: Text(
-                    '${_step + 1} / 4 · ${steps[_step]}',
+                    '${_step + 1} / 4 · $stepName',
                     style: const TextStyle(
                       fontSize: 12,
                       color: CramaColors.onSurfaceVariant,
@@ -503,10 +523,10 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
                       : _next,
                   child: Text(
                     _busy
-                        ? 'Saving…'
+                        ? context.tr('Saving…')
                         : _step == 3
-                        ? 'Create order'
-                        : 'Continue',
+                        ? context.tr('Create order')
+                        : context.tr('Continue'),
                   ),
                 ),
               ],
@@ -520,11 +540,12 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
   Widget _review(BusinessRepository repository) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const EditorialHeader(
-        eyebrow: 'The final details',
-        title: 'Ready for the workroom.',
-        subtitle:
-            'Review the commission, quote and delivery date before creating the order.',
+      EditorialHeader(
+        eyebrow: context.tr('The final details'),
+        title: context.tr('Ready for the workroom.'),
+        subtitle: context.tr(
+          'Review the commission, quote and delivery date before creating the order.',
+        ),
       ),
       const SizedBox(height: 24),
       CramaCard(
@@ -533,11 +554,11 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
           children: [
             Text(
               repository.customer(_customerId ?? '')?.name ??
-                  'Customer not selected',
+                  context.tr('Customer not selected'),
               style: Theme.of(context).textTheme.displaySmall,
             ),
             const SizedBox(height: 8),
-            Text(_garment?.name ?? 'Garment not selected'),
+            Text(_garment?.name ?? context.tr('Garment not selected')),
             if (_garment?.requiredMeasurements.isNotEmpty == true) ...[
               const SizedBox(height: 18),
               Wrap(
@@ -546,7 +567,7 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
                 children: [
                   for (final key in _garment!.requiredMeasurements)
                     Text(
-                      '${measurementLabels[key]}: ${_measurements[key]!.text} in',
+                      '${_garment!.label(key).split(' · ').map(context.tr).join(' · ')}: ${_measurements[key]!.text} in',
                       style: const TextStyle(fontSize: 12),
                     ),
                 ],
@@ -562,12 +583,16 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
         onChanged: (_) => _changed(),
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         decoration: InputDecoration(
-          labelText: 'Quoted price ($_currency)',
+          labelText: context.tr('Quoted price ({currency})', {
+            'currency': _currency,
+          }),
           prefixText: '$_currency ',
         ),
         validator: (value) =>
             parseMoney(value ?? '') == null || parseMoney(value ?? '')! <= 0
-            ? 'Enter a positive price with up to two decimal places.'
+            ? context.tr(
+                'Enter a positive price with up to two decimal places.',
+              )
             : null,
       ),
       const SizedBox(height: 20),
@@ -577,13 +602,15 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
         onChanged: (_) => _changed(),
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         decoration: InputDecoration(
-          labelText: 'Deposit received ($_currency)',
+          labelText: context.tr('Deposit received ({currency})', {
+            'currency': _currency,
+          }),
           prefixText: '$_currency ',
         ),
         validator: (value) {
           final amount = parseMoney(value ?? '');
           return amount == null || amount > (parseMoney(_price.text) ?? 0)
-              ? 'Enter a deposit between zero and the quoted price.'
+              ? context.tr('Enter a deposit between zero and the quoted price.')
               : null;
         },
       ),
@@ -606,7 +633,9 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
           }
         },
         icon: const Icon(Icons.calendar_today_outlined, size: 18),
-        label: Text('Delivery · ${formatDate(_dueDate)}'),
+        label: Text(
+          context.tr('Delivery · {date}', {'date': formatDate(_dueDate)}),
+        ),
       ),
       const SizedBox(height: 20),
       TextFormField(
@@ -614,8 +643,8 @@ class _NewOrderFlowState extends State<NewOrderFlow> {
         onChanged: (_) => _changed(),
         maxLines: 4,
         maxLength: 2000,
-        decoration: const InputDecoration(
-          labelText: 'Atelier notes (optional)',
+        decoration: InputDecoration(
+          labelText: context.tr('Atelier notes (optional)'),
           alignLabelWithHint: true,
         ),
       ),
@@ -630,9 +659,14 @@ class _DemoNotice extends StatelessWidget {
     width: double.infinity,
     color: CramaColors.secondaryContainer,
     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
-    child: const Text(
-      'Demo workspace · Changes last for this session only. Backend connection is being set up.',
-      style: TextStyle(fontSize: 11, color: CramaColors.onSecondaryContainer),
+    child: Text(
+      context.tr(
+        'Demo workspace · Changes last for this session only. Backend connection is being set up.',
+      ),
+      style: const TextStyle(
+        fontSize: 11,
+        color: CramaColors.onSecondaryContainer,
+      ),
     ),
   );
 }

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/data/business_models.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/fabric_estimator.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../shared/widgets/editorial.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/operation_form.dart';
@@ -32,28 +33,29 @@ class _GarmentMasterScreenState extends State<GarmentMasterScreen> {
         )
         .toList();
     return Scaffold(
-      appBar: AppBar(title: const Text('Garment master')),
+      appBar: AppBar(title: Text(context.tr('Garment master'))),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
           EditorialHeader(
-            eyebrow: 'The cutting room',
-            title: 'Every silhouette, considered.',
-            subtitle:
-                '63 Indian garment and set templates, plus your existing catalogue. Estimates use measurements, individual bolt widths and chosen layers.',
+            eyebrow: context.tr('The cutting room'),
+            title: context.tr('Every silhouette, considered.'),
+            subtitle: context.tr(
+              '63 Indian garment and set templates, plus your existing catalogue. Estimates use measurements, individual bolt widths and chosen layers.',
+            ),
             action: repo.memberRole == 'owner'
                 ? OutlinedButton.icon(
                     onPressed: () => editGarment(context, repo),
                     icon: const Icon(Icons.add),
-                    label: const Text('Custom garment'),
+                    label: Text(context.tr('Custom garment')),
                   )
                 : null,
           ),
           const SizedBox(height: 24),
           TextField(
-            decoration: const InputDecoration(
-              labelText: 'Search garments and variants',
-              prefixIcon: Icon(Icons.search),
+            decoration: InputDecoration(
+              labelText: context.tr('Search garments and variants'),
+              prefixIcon: const Icon(Icons.search),
             ),
             onChanged: (v) => setState(() => _query = v),
           ),
@@ -67,7 +69,7 @@ class _GarmentMasterScreenState extends State<GarmentMasterScreen> {
                 ...repo.garments.map((g) => g.category).toSet(),
               ])
                 ChoiceChip(
-                  label: Text(c),
+                  label: Text(c == 'All' ? context.tr('All') : c),
                   selected: _group == c,
                   onSelected: (_) => setState(() => _group = c),
                 ),
@@ -76,7 +78,7 @@ class _GarmentMasterScreenState extends State<GarmentMasterScreen> {
           if (repo.memberRole == 'owner')
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Show deactivated garments'),
+              title: Text(context.tr('Show deactivated garments')),
               value: _archived,
               onChanged: (v) => setState(() => _archived = v),
             ),
@@ -89,7 +91,7 @@ class _GarmentMasterScreenState extends State<GarmentMasterScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${g.id} · ${g.name}${g.archived ? ' · Deactivated' : ''}',
+                      '${g.id} · ${g.name}${g.archived ? ' · ${context.tr('Deactivated')}' : ''}',
                       style: Theme.of(context).textTheme.displaySmall,
                     ),
                     const SizedBox(height: 8),
@@ -97,15 +99,41 @@ class _GarmentMasterScreenState extends State<GarmentMasterScreen> {
                     const SizedBox(height: 8),
                     Text(
                       g.components.isEmpty
-                          ? '${g.requiredMeasurements.length} measurement fields · ${g.recipe} rule'
-                          : 'Components: ${g.components.map((id) => repo.garments.where((c) => c.id == id).firstOrNull?.name ?? id).join(' + ')}',
+                          ? context.tr(
+                              '{count} measurement fields · {recipe} rule',
+                              {
+                                'count': '${g.requiredMeasurements.length}',
+                                'recipe': g.recipe,
+                              },
+                            )
+                          : context.tr('Components: {items}', {
+                              'items': g.components
+                                  .map(
+                                    (id) =>
+                                        repo.garments
+                                            .where((c) => c.id == id)
+                                            .firstOrNull
+                                            ?.name ??
+                                        id,
+                                  )
+                                  .join(' + '),
+                            }),
                     ),
                     Text(
                       g.priceCents == 0
-                          ? 'Stitching charge: quote per order'
-                          : 'Stitching charge: ${formatMoney(g.priceCents, currency: g.currency ?? 'USD')}',
+                          ? context.tr('Stitching charge: quote per order')
+                          : context.tr('Stitching charge: {amount}', {
+                              'amount': formatMoney(
+                                g.priceCents,
+                                currency: g.currency ?? 'USD',
+                              ),
+                            }),
                     ),
-                    Text('Workflow: ${g.workflow.join(' → ')}'),
+                    Text(
+                      context.tr('Workflow: {steps}', {
+                        'steps': g.workflow.join(' → '),
+                      }),
+                    ),
                     const SizedBox(height: 12),
                     Wrap(
                       spacing: 12,
@@ -116,12 +144,12 @@ class _GarmentMasterScreenState extends State<GarmentMasterScreen> {
                             onPressed: () => context.push(
                               '/fabric-estimate?id=${Uri.encodeComponent(g.id)}',
                             ),
-                            child: const Text('Estimate materials'),
+                            child: Text(context.tr('Estimate materials')),
                           ),
                         if (repo.memberRole == 'owner') ...[
                           TextButton(
                             onPressed: () => editGarment(context, repo, old: g),
-                            child: const Text('Edit'),
+                            child: Text(context.tr('Edit')),
                           ),
                           TextButton(
                             onPressed: () => editGarment(
@@ -130,7 +158,7 @@ class _GarmentMasterScreenState extends State<GarmentMasterScreen> {
                               old: g,
                               duplicate: true,
                             ),
-                            child: const Text('Duplicate'),
+                            child: Text(context.tr('Duplicate')),
                           ),
                         ],
                       ],
@@ -139,7 +167,7 @@ class _GarmentMasterScreenState extends State<GarmentMasterScreen> {
                 ),
               ),
             ),
-          if (items.isEmpty) const Text('No matching garments.'),
+          if (items.isEmpty) Text(context.tr('No matching garments.')),
         ],
       ),
     );
@@ -215,7 +243,9 @@ Future<void> editGarment(
       ),
       OperationField(
         'price',
-        'Stitching charge (${repo.currency})',
+        context.tr('Stitching charge ({currency})', {
+          'currency': repo.currency,
+        }),
         value:
             ((base.currency == null || base.currency == repo.currency)
                     ? base.priceCents / 100
@@ -321,7 +351,7 @@ class _FabricEstimateScreenState extends State<FabricEstimateScreen> {
     if (g == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const Center(child: Text('Garment not found.')),
+        body: Center(child: Text(context.tr('Garment not found.'))),
       );
     }
     for (final k in g.requiredMeasurements) {
@@ -340,17 +370,21 @@ class _FabricEstimateScreenState extends State<FabricEstimateScreen> {
           e.key: n / (_cm ? 2.54 : 1),
     };
     return Scaffold(
-      appBar: AppBar(title: Text('${g.name} · materials')),
+      appBar: AppBar(
+        title: Text(context.tr('{name} · materials', {'name': g.name})),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
           Text(
-            'Enter actual measurements',
+            context.tr('Enter actual measurements'),
             style: Theme.of(context).textTheme.displayMedium,
           ),
           const SizedBox(height: 12),
-          const Text(
-            'Height and size labels do not uniquely determine a cutting length. Use waist, hips and finished lengths measured by your tailor. For kids, enter the child’s measurements; adult defaults are not applied.',
+          Text(
+            context.tr(
+              'Height and size labels do not uniquely determine a cutting length. Use waist, hips and finished lengths measured by your tailor. For kids, enter the child’s measurements; adult defaults are not applied.',
+            ),
           ),
           const SizedBox(height: 24),
           MeasurementStudio(
@@ -371,8 +405,10 @@ class _FabricEstimateScreenState extends State<FabricEstimateScreen> {
             }),
           ),
           if (g.recipe == 'unsupported')
-            const Text(
-              'A tailor-entered plan is needed for this legacy garment. Choose a master template to calculate materials.',
+            Text(
+              context.tr(
+                'A tailor-entered plan is needed for this legacy garment. Choose a master template to calculate materials.',
+              ),
             ),
           FabricPlanner(
             key: ValueKey(g.id),

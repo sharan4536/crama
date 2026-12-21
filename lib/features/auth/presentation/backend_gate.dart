@@ -1,8 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/firebase_auth_api.dart';
 import '../../../core/data/firebase_business_repository.dart';
+import '../../../core/l10n/crama_l10n.dart';
+import '../../../core/l10n/locale_controller.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/crama_theme.dart';
 import '../../../main.dart';
@@ -13,11 +16,13 @@ class BackendGate extends StatefulWidget {
   final BackendConfig config;
   final SessionStore? sessionStore;
   final FirebaseAuthApi? auth;
+  final LocaleController? localeController;
   const BackendGate({
     super.key,
     required this.config,
     this.sessionStore,
     this.auth,
+    this.localeController,
   });
   @override
   State<BackendGate> createState() => _BackendGateState();
@@ -26,6 +31,9 @@ class BackendGate extends StatefulWidget {
 class _BackendGateState extends State<BackendGate> with WidgetsBindingObserver {
   late FirebaseAuthApi _auth;
   late bool _ownsAuth;
+  LocaleController? _ownedLocaleController;
+  LocaleController get _localeController =>
+      widget.localeController ?? _ownedLocaleController!;
   FirebaseBusinessRepository? _repository;
   String? _error, _restoreError, _user;
   bool _verified = false, _busy = false, _restoring = true;
@@ -36,6 +44,10 @@ class _BackendGateState extends State<BackendGate> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    if (widget.localeController == null) {
+      _ownedLocaleController = LocaleController(store: SecureLocaleStore());
+      unawaited(_ownedLocaleController!.load());
+    }
     _ownsAuth = widget.auth == null;
     _auth =
         (widget.auth ??
@@ -59,6 +71,7 @@ class _BackendGateState extends State<BackendGate> with WidgetsBindingObserver {
     _auth.removeListener(_onAuth);
     _repository?.dispose();
     if (_ownsAuth) _auth.dispose();
+    _ownedLocaleController?.dispose();
     _studioName.dispose();
     super.dispose();
   }
@@ -297,172 +310,218 @@ class _BackendGateState extends State<BackendGate> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    if (_repository != null) return CramaApp(repository: _repository);
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: CramaTheme.editorialTheme,
-      home: _restoring
-          ? const Scaffold(
-              body: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    CircularProgressIndicator(),
-                    SizedBox(height: 16),
-                    Text('Restoring your studio session…'),
-                  ],
-                ),
-              ),
-            )
-          : _restoreError != null && !_auth.signedIn
-          ? Scaffold(
-              body: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 440),
-                  child: Padding(
-                    padding: const EdgeInsets.all(28),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          'Reconnect your studio.',
-                          style: Theme.of(context).textTheme.displayMedium,
-                        ),
-                        const SizedBox(height: 12),
-                        Text(_restoreError!),
-                        const SizedBox(height: 24),
-                        FilledButton(
-                          onPressed: _restoreSession,
-                          child: const Text('Try again'),
-                        ),
-                        const SizedBox(height: 12),
-                        OutlinedButton(
-                          onPressed: () {
-                            _auth.signOut();
-                            setState(() => _restoreError = null);
-                          },
-                          child: const Text('Sign in with another account'),
-                        ),
-                      ],
+    if (_repository != null) {
+      return CramaApp(
+        repository: _repository,
+        localeController: _localeController,
+      );
+    }
+    return AnimatedBuilder(
+      animation: _localeController,
+      builder: (context, _) => CramaLocale(
+        controller: _localeController,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          locale: _localeController.locale,
+          supportedLocales: CramaLanguage.supportedLocales,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          theme: CramaTheme.themeFor(_localeController.locale),
+          home: Builder(
+            builder: (ctx) => _restoring
+                ? Scaffold(
+                    body: Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const CircularProgressIndicator(),
+                          const SizedBox(height: 16),
+                          Text(ctx.tr('Restoring your studio session…')),
+                        ],
+                      ),
                     ),
-                  ),
-                ),
-              ),
-            )
-          : !_auth.signedIn
-          ? AuthScreen(auth: _auth)
-          : Scaffold(
-              appBar: AppBar(
-                actions: [
-                  TextButton(
-                    onPressed: _auth.signOut,
-                    child: const Text('Sign out'),
-                  ),
-                ],
-              ),
-              body: Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(28),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 480),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          !_auth.emailVerified
-                              ? 'A studio of your own.'
-                              : _workspaces.isEmpty
-                              ? 'Name your studio.'
-                              : 'Choose your studio.',
-                          style: Theme.of(context).textTheme.displayMedium,
-                        ),
-                        const SizedBox(height: 18),
-                        if (!_auth.emailVerified) ...[
-                          Text(
-                            'Verify ${_auth.email ?? 'your email address'} to open your workspace.',
-                          ),
-                          const SizedBox(height: 24),
-                          FilledButton(
-                            onPressed: _busy ? null : () => _verify(true),
-                            child: const Text('Send verification email'),
-                          ),
-                          const SizedBox(height: 12),
-                          OutlinedButton(
-                            onPressed: _busy ? null : () => _verify(false),
-                            child: const Text('I’ve verified my email'),
-                          ),
-                        ] else if (_workspaces.isEmpty &&
-                            !_busy &&
-                            _error == null) ...[
-                          TextField(
-                            controller: _studioName,
-                            maxLength: 120,
-                            decoration: const InputDecoration(
-                              labelText: 'Studio name',
-                            ),
-                          ),
-                          const SizedBox(height: 20),
-                          FilledButton(
-                            onPressed: _busy ? null : _createStudio,
-                            child: const Text('Create workspace'),
-                          ),
-                        ] else if (_workspaces.isNotEmpty) ...[
-                          for (final workspace in _workspaces)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              child: OutlinedButton(
-                                onPressed: _busy
-                                    ? null
-                                    : () async {
-                                        setState(() => _busy = true);
-                                        try {
-                                          await _open(workspace, _generation);
-                                        } catch (_) {
-                                          if (mounted) {
-                                            setState(
-                                              () => _error =
-                                                  'The studio could not be loaded. Please try again.',
-                                            );
-                                          }
-                                        } finally {
-                                          if (mounted) {
-                                            setState(() => _busy = false);
-                                          }
-                                        }
-                                      },
-                                child: Text(workspace['name'] as String),
+                  )
+                : _restoreError != null && !_auth.signedIn
+                ? Scaffold(
+                    body: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 440),
+                        child: Padding(
+                          padding: const EdgeInsets.all(28),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                ctx.tr('Reconnect your studio.'),
+                                style: Theme.of(ctx).textTheme.displayMedium,
                               ),
-                            ),
-                        ],
-                        if (_busy)
-                          const Padding(
-                            padding: EdgeInsets.all(24),
-                            child: Center(child: CircularProgressIndicator()),
+                              const SizedBox(height: 12),
+                              Text(ctx.tr(_restoreError!)),
+                              const SizedBox(height: 24),
+                              FilledButton(
+                                onPressed: _restoreSession,
+                                child: Text(ctx.tr('Try again')),
+                              ),
+                              const SizedBox(height: 12),
+                              OutlinedButton(
+                                onPressed: () {
+                                  _auth.signOut();
+                                  setState(() => _restoreError = null);
+                                },
+                                child: Text(
+                                  ctx.tr('Sign in with another account'),
+                                ),
+                              ),
+                            ],
                           ),
-                        if (_auth.emailVerified && !_busy)
-                          Builder(
-                            builder: (buttonContext) => OutlinedButton(
-                              onPressed: () => _joinStudio(buttonContext),
-                              child: const Text('Join invited studio'),
-                            ),
+                        ),
+                      ),
+                    ),
+                  )
+                : !_auth.signedIn
+                ? AuthScreen(auth: _auth)
+                : Scaffold(
+                    appBar: AppBar(
+                      actions: [
+                        TextButton.icon(
+                          onPressed: () => showLanguageSelector(ctx),
+                          icon: const Icon(Icons.language_rounded, size: 18),
+                          label: Text(
+                            _localeController.currentLanguage.nativeName,
                           ),
-                        if (_error != null) ...[
-                          const SizedBox(height: 20),
-                          Text(_error!, style: const TextStyle(fontSize: 13)),
-                          if (_auth.emailVerified)
-                            TextButton(
-                              onPressed: _busy ? null : _loadWorkspaces,
-                              child: const Text('Try again'),
-                            ),
-                        ],
+                        ),
+                        TextButton(
+                          onPressed: _auth.signOut,
+                          child: Text(ctx.tr('Sign out')),
+                        ),
                       ],
                     ),
+                    body: Center(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.all(28),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 480),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                !_auth.emailVerified
+                                    ? ctx.tr('A studio of your own.')
+                                    : _workspaces.isEmpty
+                                    ? ctx.tr('Name your studio.')
+                                    : ctx.tr('Choose your studio.'),
+                                style: Theme.of(ctx).textTheme.displayMedium,
+                              ),
+                              const SizedBox(height: 18),
+                              if (!_auth.emailVerified) ...[
+                                Text(
+                                  ctx.tr(
+                                    'Verify {email} to open your workspace.',
+                                    {
+                                      'email':
+                                          _auth.email ??
+                                          ctx.tr('your email address'),
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(height: 24),
+                                FilledButton(
+                                  onPressed: _busy ? null : () => _verify(true),
+                                  child: Text(
+                                    ctx.tr('Send verification email'),
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                OutlinedButton(
+                                  onPressed: _busy
+                                      ? null
+                                      : () => _verify(false),
+                                  child: Text(ctx.tr('I’ve verified my email')),
+                                ),
+                              ] else if (_workspaces.isEmpty &&
+                                  !_busy &&
+                                  _error == null) ...[
+                                TextField(
+                                  controller: _studioName,
+                                  maxLength: 120,
+                                  decoration: InputDecoration(
+                                    labelText: ctx.tr('Studio name'),
+                                  ),
+                                ),
+                                const SizedBox(height: 20),
+                                FilledButton(
+                                  onPressed: _busy ? null : _createStudio,
+                                  child: Text(ctx.tr('Create workspace')),
+                                ),
+                              ] else if (_workspaces.isNotEmpty) ...[
+                                for (final workspace in _workspaces)
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 8,
+                                    ),
+                                    child: OutlinedButton(
+                                      onPressed: _busy
+                                          ? null
+                                          : () async {
+                                              setState(() => _busy = true);
+                                              try {
+                                                await _open(
+                                                  workspace,
+                                                  _generation,
+                                                );
+                                              } catch (_) {
+                                                if (mounted) {
+                                                  setState(
+                                                    () => _error =
+                                                        'The studio could not be loaded. Please try again.',
+                                                  );
+                                                }
+                                              } finally {
+                                                if (mounted) {
+                                                  setState(() => _busy = false);
+                                                }
+                                              }
+                                            },
+                                      child: Text(workspace['name'] as String),
+                                    ),
+                                  ),
+                              ],
+                              if (_busy)
+                                const Padding(
+                                  padding: EdgeInsets.all(24),
+                                  child: Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                ),
+                              if (_auth.emailVerified && !_busy)
+                                Builder(
+                                  builder: (buttonContext) => OutlinedButton(
+                                    onPressed: () => _joinStudio(buttonContext),
+                                    child: Text(ctx.tr('Join invited studio')),
+                                  ),
+                                ),
+                              if (_error != null) ...[
+                                const SizedBox(height: 20),
+                                Text(
+                                  ctx.tr(_error!),
+                                  style: const TextStyle(fontSize: 13),
+                                ),
+                                if (_auth.emailVerified)
+                                  TextButton(
+                                    onPressed: _busy ? null : _loadWorkspaces,
+                                    child: Text(ctx.tr('Try again')),
+                                  ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            ),
+          ),
+        ),
+      ),
     );
   }
 }

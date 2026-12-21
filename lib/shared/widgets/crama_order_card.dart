@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/crama_colors.dart';
 import '../../core/data/business_models.dart';
+import '../../core/l10n/crama_l10n.dart';
 import 'crama_card.dart';
 import 'editorial.dart';
 
@@ -86,13 +87,15 @@ class CramaOrderCard extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 EditorialBadge(
-                  status == OrderStatus.inProgress
-                      ? 'In progress'
-                      : status == OrderStatus.ready
-                      ? 'Ready for pickup'
-                      : status == OrderStatus.cancelled
-                      ? 'Cancelled'
-                      : 'Delivered',
+                  context.tr(
+                    status == OrderStatus.inProgress
+                        ? 'In progress'
+                        : status == OrderStatus.ready
+                        ? 'Ready for pickup'
+                        : status == OrderStatus.cancelled
+                        ? 'Cancelled'
+                        : 'Delivered',
+                  ),
                   color: color,
                 ),
                 Text(
@@ -116,7 +119,9 @@ class CramaOrderCard extends StatelessWidget {
             ),
             const SizedBox(height: 7),
             Text(
-              progressLabel.isEmpty ? 'Order complete' : progressLabel,
+              progressLabel.isEmpty
+                  ? context.tr('Order complete')
+                  : context.tr(progressLabel),
               style: const TextStyle(
                 fontSize: 10,
                 color: CramaColors.onSurfaceVariant,
@@ -134,8 +139,14 @@ class CramaOrderCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               balance > 0
-                  ? '${formatMoney((balance * 100).round(), currency: currency)} balance'
-                  : 'Paid in full',
+                  ? context.tr('{amount} balance', {
+                      'amount': formatMoney(
+                        (balance * 100).round(),
+                        currency: currency,
+                      ),
+                    })
+                  : context.tr('Paid in full'),
+              textAlign: TextAlign.end,
               style: TextStyle(
                 fontSize: 11,
                 color: balance > 0 ? CramaColors.error : CramaColors.tertiary,
@@ -161,9 +172,9 @@ class CramaOrderCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(child: details),
-                const SizedBox(width: 24),
-                amount,
+                Expanded(flex: 5, child: details),
+                const SizedBox(width: 16),
+                Flexible(flex: 4, child: amount),
               ],
             ),
           ],

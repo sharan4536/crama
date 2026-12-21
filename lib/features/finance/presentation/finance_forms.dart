@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/business_models.dart';
 import '../../../core/data/finance_models.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../shared/widgets/operation_form.dart';
 
 String? validAmount(String value) => parseMoney(value) == null
@@ -63,7 +64,9 @@ Future<void> employeeForm(
       ),
       OperationField(
         'rate',
-        'Pay rate (${old?['currency'] ?? repo.currency})',
+        context.tr('Pay rate ({currency})', {
+          'currency': old?['currency'] ?? repo.currency,
+        }),
         value: ((old?['rateCents'] ?? 0) / 100).toStringAsFixed(2),
         validate: validAmount,
       ),
@@ -95,7 +98,7 @@ Future<void> attendanceForm(
       .toList();
   if (employees.isEmpty) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Add an active employee first.')),
+      SnackBar(content: Text(context.tr('Add an active employee first.'))),
     );
     return;
   }
@@ -151,7 +154,9 @@ Future<void> payrollForm(BuildContext context, BusinessRepository repo) async {
   final employees = repo.records('employees');
   if (employees.isEmpty) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Add an employee and attendance first.')),
+      SnackBar(
+        content: Text(context.tr('Add an employee and attendance first.')),
+      ),
     );
     return;
   }
@@ -227,30 +232,50 @@ Future<void> payrollForm(BuildContext context, BusinessRepository repo) async {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Review payroll'),
+          title: Text(ctx.tr('Review payroll')),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('${preview['employeeName']} · ${preview['month']}'),
-                Text('Paid days: ${(preview['paidHalfDays'] as int) / 2}'),
                 Text(
-                  'Base earnings: ${formatMoney(preview['baseCents'], currency: c)}',
+                  ctx.tr('Paid days: {days}', {
+                    'days': '${(preview['paidHalfDays'] as int) / 2}',
+                  }),
                 ),
                 Text(
-                  'Additions: ${formatMoney(preview['additionsCents'], currency: c)}',
+                  ctx.tr('Base earnings: {amount}', {
+                    'amount': formatMoney(preview['baseCents'], currency: c),
+                  }),
                 ),
                 Text(
-                  'Deductions: ${formatMoney(preview['deductionsCents'], currency: c)}',
+                  ctx.tr('Additions: {amount}', {
+                    'amount': formatMoney(
+                      preview['additionsCents'],
+                      currency: c,
+                    ),
+                  }),
+                ),
+                Text(
+                  ctx.tr('Deductions: {amount}', {
+                    'amount': formatMoney(
+                      preview['deductionsCents'],
+                      currency: c,
+                    ),
+                  }),
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Net pay: ${formatMoney(preview['netCents'], currency: c)}',
+                  ctx.tr('Net pay: {amount}', {
+                    'amount': formatMoney(preview['netCents'], currency: c),
+                  }),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Issuing freezes this calculation and locks attendance. Payment is recorded separately after you pay the employee.',
+                Text(
+                  ctx.tr(
+                    'Issuing freezes this calculation and locks attendance. Payment is recorded separately after you pay the employee.',
+                  ),
                 ),
               ],
             ),
@@ -258,11 +283,11 @@ Future<void> payrollForm(BuildContext context, BusinessRepository repo) async {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Revise'),
+              child: Text(ctx.tr('Revise')),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Issue payroll'),
+              child: Text(ctx.tr('Issue payroll')),
             ),
           ],
         ),
@@ -287,8 +312,10 @@ Future<void> expenseForm(BuildContext context, BusinessRepository repo) async {
   await showOperationForm(
     context,
     title: 'Record expense',
-    help:
-        'Record a business expense already incurred, in ${repo.currency}. This does not send a payment.',
+    help: context.tr(
+      'Record a business expense already incurred, in {currency}. This does not send a payment.',
+      {'currency': repo.currency},
+    ),
     fields: [
       OperationField(
         'date',
@@ -320,7 +347,7 @@ Future<void> expenseForm(BuildContext context, BusinessRepository repo) async {
       ),
       OperationField(
         'amount',
-        'Amount (${repo.currency})',
+        context.tr('Amount ({currency})', {'currency': repo.currency}),
         validate: positiveAmount,
       ),
       const OperationField(

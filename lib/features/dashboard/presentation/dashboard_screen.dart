@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/crama_colors.dart';
 import '../../../core/data/business_models.dart';
 import '../../../core/data/business_repository.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../core/theme/crama_typography.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/editorial.dart';
@@ -32,16 +33,21 @@ class DashboardScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const EditorialHeader(
-              eyebrow: 'The daily edit',
-              title: 'A well-crafted day.',
-              subtitle: 'Welcome back. Here’s your studio at a glance.',
+            EditorialHeader(
+              eyebrow: context.tr('The daily edit'),
+              title: context.tr('A well-crafted day.'),
+              subtitle: context.tr(
+                'Welcome back. Here’s your studio at a glance.',
+              ),
             ),
             const SizedBox(height: 28),
             _hero(context, wide),
             const SizedBox(height: 12),
             Text(
-              'Financial totals in ${repository.currency}. Reports show each currency separately.',
+              context.tr(
+                'Financial totals in {currency}. Reports show each currency separately.',
+                {'currency': repository.currency},
+              ),
             ),
             const SizedBox(height: 24),
             LayoutBuilder(
@@ -53,33 +59,36 @@ class DashboardScreen extends StatelessWidget {
                   children: [
                     _metric(
                       context,
-                      'TOTAL COLLECTED',
+                      context.tr('TOTAL COLLECTED'),
                       formatMoney(collected, currency: repository.currency),
-                      'Payments received across commissions',
+                      context.tr('Payments received across commissions'),
                       Icons.north_east_rounded,
                       (box.maxWidth - (columns - 1) * 14) / columns,
                     ),
                     _metric(
                       context,
-                      'ACTIVE ORDERS',
+                      context.tr('ACTIVE ORDERS'),
                       '${active.length}',
-                      '${active.where((order) => order.stage == OrderStage.ready).length} ready for pickup',
+                      context.tr('{count} ready for pickup', {
+                        'count':
+                            '${active.where((order) => order.stage == OrderStage.ready).length}',
+                      }),
                       Icons.checkroom_outlined,
                       (box.maxWidth - (columns - 1) * 14) / columns,
                     ),
                     _metric(
                       context,
-                      'YOUR CUSTOMERS',
+                      context.tr('YOUR CUSTOMERS'),
                       '${repository.customers.length}',
-                      'Relationships, beautifully kept',
+                      context.tr('Relationships, beautifully kept'),
                       Icons.people_outline_rounded,
                       (box.maxWidth - (columns - 1) * 14) / columns,
                     ),
                     _metric(
                       context,
-                      'OUTSTANDING',
+                      context.tr('OUTSTANDING'),
                       formatMoney(outstanding, currency: repository.currency),
-                      'Balance across active commissions',
+                      context.tr('Balance across active commissions'),
                       Icons.layers_outlined,
                       (box.maxWidth - (columns - 1) * 14) / columns,
                     ),
@@ -89,9 +98,9 @@ class DashboardScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
             EditorialSectionTitle(
-              'Make room for what’s next',
+              context.tr('Make room for what’s next'),
               trailing: Text(
-                'QUICK ACTIONS',
+                context.tr('QUICK ACTIONS'),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: CramaColors.outline,
                   fontSize: 9,
@@ -115,21 +124,27 @@ class DashboardScreen extends StatelessWidget {
               _note(context),
             ],
             const SizedBox(height: 28),
-            const Row(
+            Row(
               children: [
-                Expanded(child: Divider()),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(
-                    'THOUGHTFULLY MADE FOR YOUR STUDIO',
-                    style: TextStyle(
-                      fontSize: 8,
-                      letterSpacing: 1.4,
-                      color: CramaColors.outline,
+                const Expanded(child: Divider()),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: constraints.maxWidth * 0.72,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                      context.tr('THOUGHTFULLY MADE FOR YOUR STUDIO'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 8,
+                        letterSpacing: context.isIndicLocale ? 0 : 1.4,
+                        color: CramaColors.outline,
+                      ),
                     ),
                   ),
                 ),
-                Expanded(child: Divider()),
+                const Expanded(child: Divider()),
               ],
             ),
             const SizedBox(height: 12),
@@ -153,44 +168,57 @@ class DashboardScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'A SPACE FOR YOUR CRAFT',
+                Text(
+                  context.tr('A SPACE FOR YOUR CRAFT'),
                   style: TextStyle(
                     fontSize: 9,
                     fontWeight: FontWeight.w600,
-                    letterSpacing: 2,
+                    letterSpacing: context.isIndicLocale ? 0 : 2,
                     color: CramaColors.primary,
                   ),
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Every detail,\nbeautifully in hand.',
+                  context.tr('Every detail,\nbeautifully in hand.'),
                   style: Theme.of(context).textTheme.displayMedium?.copyWith(
                     fontSize: wide ? 42 : 32,
                     color: CramaColors.onPrimaryContainer,
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text(
-                  'From the first fitting to the final stitch.\nKeep your boutique moving with care.',
-                  style: TextStyle(
+                Text(
+                  context.tr(
+                    'From the first fitting to the final stitch.\nKeep your boutique moving with care.',
+                  ),
+                  style: const TextStyle(
                     fontSize: 12,
                     height: 1.7,
                     color: CramaColors.primary,
                   ),
                 ),
                 const SizedBox(height: 18),
-                TextButton.icon(
+                TextButton(
                   style: TextButton.styleFrom(
                     padding: EdgeInsets.zero,
                     alignment: Alignment.centerLeft,
                   ),
                   onPressed: () => context.go('/orders'),
-                  icon: const Text(
-                    'View your orders',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          context.tr('View your orders'),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.arrow_forward_rounded, size: 16),
+                    ],
                   ),
-                  label: const Icon(Icons.arrow_forward_rounded, size: 16),
                 ),
               ],
             ),
@@ -218,9 +246,9 @@ class DashboardScreen extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 9,
-              letterSpacing: 1,
+              letterSpacing: context.isIndicLocale ? 0 : 1,
               color: CramaColors.onSurfaceVariant,
             ),
           ),
@@ -301,7 +329,7 @@ class DashboardScreen extends StatelessWidget {
                     Icon(item.$3, size: 22, color: CramaColors.primary),
                     const SizedBox(height: 16),
                     Text(
-                      item.$1,
+                      context.tr(item.$1),
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -309,7 +337,7 @@ class DashboardScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      item.$2,
+                      context.tr(item.$2),
                       style: const TextStyle(
                         fontSize: 10,
                         color: CramaColors.onSurfaceVariant,
@@ -329,10 +357,13 @@ class DashboardScreen extends StatelessWidget {
     return Column(
       children: [
         EditorialSectionTitle(
-          'On the worktable',
+          context.tr('On the worktable'),
           trailing: TextButton(
             onPressed: () => context.go('/orders'),
-            child: const Text('View all', style: TextStyle(fontSize: 11)),
+            child: Text(
+              context.tr('View all'),
+              style: const TextStyle(fontSize: 11),
+            ),
           ),
         ),
         CramaCard(
@@ -340,18 +371,19 @@ class DashboardScreen extends StatelessWidget {
           child: Column(
             children: [
               if (repository.orders.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.all(24),
-                  child: Text('Your first commission starts here.'),
+                Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(context.tr('Your first commission starts here.')),
                 ),
               for (final order in repository.orders.take(3))
                 InkWell(
                   onTap: () => context.push('/orders/${order.id}'),
                   child: _workRow(
                     repository.customer(order.customerId)?.initials ?? '?',
-                    repository.customer(order.customerId)?.name ?? 'Customer',
+                    repository.customer(order.customerId)?.name ??
+                        context.tr('Customer'),
                     '${order.itemName} · ${order.id}',
-                    order.stage.label,
+                    context.tr(order.stage.label),
                     order.stage == OrderStage.ready
                         ? CramaColors.tertiary
                         : CramaColors.primary,
@@ -416,38 +448,58 @@ class DashboardScreen extends StatelessWidget {
         .length;
     return Column(
       children: [
-        const EditorialSectionTitle('The studio notebook'),
+        EditorialSectionTitle(context.tr('The studio notebook')),
         CramaCard(
           hasGlow: true,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const EditorialBadge(
-                'THE NEXT SEVEN DAYS',
+              EditorialBadge(
+                context.tr('THE NEXT SEVEN DAYS'),
                 color: CramaColors.primary,
               ),
               const SizedBox(height: 20),
               Text(
-                '$upcoming ${upcoming == 1 ? 'commission needs' : 'commissions need'} your eye.',
+                upcoming == 1
+                    ? context.tr('{count} commission needs your eye.', {
+                        'count': '$upcoming',
+                      })
+                    : context.tr('{count} commissions need your eye.', {
+                        'count': '$upcoming',
+                      }),
                 style: Theme.of(context).textTheme.displaySmall,
               ),
               const SizedBox(height: 14),
-              const Text(
-                'Review upcoming delivery dates and move finished pieces to ready for pickup.',
-                style: TextStyle(
+              Text(
+                context.tr(
+                  'Review upcoming delivery dates and move finished pieces to ready for pickup.',
+                ),
+                style: const TextStyle(
                   fontSize: 12,
                   height: 1.7,
                   color: CramaColors.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 18),
-              TextButton.icon(
-                onPressed: () => context.go('/orders'),
-                icon: const Text(
-                  'Review commissions',
-                  style: TextStyle(fontSize: 11),
+              TextButton(
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  alignment: Alignment.centerLeft,
                 ),
-                label: const Icon(Icons.arrow_forward_rounded, size: 16),
+                onPressed: () => context.go('/orders'),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        context.tr('Review commissions'),
+                        style: const TextStyle(fontSize: 11),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    const Icon(Icons.arrow_forward_rounded, size: 16),
+                  ],
+                ),
               ),
             ],
           ),

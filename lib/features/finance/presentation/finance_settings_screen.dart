@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/business_models.dart';
 import '../../../core/data/finance_models.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../shared/widgets/editorial.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/operation_form.dart';
@@ -12,7 +13,7 @@ class FinanceSettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final repo = StudioScope.of(context), settings = repo.financeSettings;
     return Scaffold(
-      appBar: AppBar(title: const Text('Country, currency & tax')),
+      appBar: AppBar(title: Text(context.tr('Country, currency & tax'))),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Center(
@@ -21,11 +22,12 @@ class FinanceSettingsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const EditorialHeader(
-                  eyebrow: 'Your business preferences',
-                  title: 'The right settings for your studio.',
-                  subtitle:
-                      'Choose country, currency, business time zone and invoice tax treatment.',
+                EditorialHeader(
+                  eyebrow: context.tr('Your business preferences'),
+                  title: context.tr('The right settings for your studio.'),
+                  subtitle: context.tr(
+                    'Choose country, currency, business time zone and invoice tax treatment.',
+                  ),
                 ),
                 const SizedBox(height: 24),
                 CramaCard(
@@ -33,26 +35,56 @@ class FinanceSettingsScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        'Country: ${countryChoices[settings['country']] ?? settings['country']}',
+                        context.tr('Country: {country}', {
+                          'country': context.tr(
+                            countryChoices[settings['country']] ??
+                                '${settings['country']}',
+                          ),
+                        }),
                       ),
-                      Text('New-record currency: ${repo.currency}'),
-                      Text('Business time zone: ${settings['timeZone']}'),
-                      Text('Invoice prefix: ${settings['invoicePrefix']}'),
                       Text(
-                        'Tax: ${settings['taxMode'] == 'inclusive' ? '${settings['taxLabel']} · ${(settings['taxBps'] as int) / 100}% included in quoted total' : 'No tax applied'}',
+                        context.tr('New-record currency: {currency}', {
+                          'currency': repo.currency,
+                        }),
+                      ),
+                      Text(
+                        context.tr('Business time zone: {zone}', {
+                          'zone': settings['timeZone'],
+                        }),
+                      ),
+                      Text(
+                        context.tr('Invoice prefix: {prefix}', {
+                          'prefix': settings['invoicePrefix'],
+                        }),
+                      ),
+                      Text(
+                        settings['taxMode'] == 'inclusive'
+                            ? context.tr(
+                                'Tax: {label} · {rate}% included in quoted total',
+                                {
+                                  'label': settings['taxLabel'],
+                                  'rate':
+                                      '${(settings['taxBps'] as int) / 100}',
+                                },
+                              )
+                            : context.tr('Tax: No tax applied'),
                       ),
                       const SizedBox(height: 20),
-                      const Text(
-                        'Currency changes apply to new records only. Historical amounts are never converted or relabelled. Set the tax rate your business uses; country selection does not choose a tax rate or file returns.',
+                      Text(
+                        context.tr(
+                          'Currency changes apply to new records only. Historical amounts are never converted or relabelled. Set the tax rate your business uses; country selection does not choose a tax rate or file returns.',
+                        ),
                       ),
                       const SizedBox(height: 20),
                       if (repo.memberRole == 'owner')
                         FilledButton(
                           onPressed: () => _settingsForm(context, repo),
-                          child: const Text('Edit finance settings'),
+                          child: Text(context.tr('Edit finance settings')),
                         )
                       else
-                        const Text('Only the owner can edit these settings.'),
+                        Text(
+                          context.tr('Only the owner can edit these settings.'),
+                        ),
                     ],
                   ),
                 ),

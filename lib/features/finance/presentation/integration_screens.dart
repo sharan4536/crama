@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/business_models.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/editorial.dart';
 
@@ -14,9 +15,11 @@ Future<void> _openHosted(BuildContext context, String value) async {
       !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Could not open the secure provider link. Copy it and open it in your browser.',
+            context.tr(
+              'Could not open the secure provider link. Copy it and open it in your browser.',
+            ),
           ),
         ),
       );
@@ -53,18 +56,20 @@ class _PaymentDialogState extends State<_PaymentDialog> {
       final yes = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Cancel this payment link?'),
-          content: const Text(
-            'The link will stop accepting new payments. If it was already paid, wait for confirmation before recording another payment.',
+          title: Text(ctx.tr('Cancel this payment link?')),
+          content: Text(
+            ctx.tr(
+              'The link will stop accepting new payments. If it was already paid, wait for confirmation before recording another payment.',
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Keep link'),
+              child: Text(ctx.tr('Keep link')),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Cancel link'),
+              child: Text(ctx.tr('Cancel link')),
             ),
           ],
         ),
@@ -102,7 +107,9 @@ class _PaymentDialogState extends State<_PaymentDialog> {
     return PopScope(
       canPop: !_busy,
       child: AlertDialog(
-        title: Text('Payment link · ${widget.orderId}'),
+        title: Text(
+          context.tr('Payment link · {orderId}', {'orderId': widget.orderId}),
+        ),
         content: SizedBox(
           width: 480,
           child: SingleChildScrollView(
@@ -111,15 +118,22 @@ class _PaymentDialogState extends State<_PaymentDialog> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Order balance: ${formatMoney(order?.balanceCents ?? 0, currency: order?.currency ?? 'USD')}',
+                  context.tr('Order balance: {amount}', {
+                    'amount': formatMoney(
+                      order?.balanceCents ?? 0,
+                      currency: order?.currency ?? 'USD',
+                    ),
+                  }),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'While a link is active, manual payment entries and credits are blocked to prevent collecting the same balance twice. Payment is recorded only after server verification.',
+                Text(
+                  context.tr(
+                    'While a link is active, manual payment entries and credits are blocked to prevent collecting the same balance twice. Payment is recorded only after server verification.',
+                  ),
                 ),
                 if (_result != null)
                   Text(
-                    'Provider status: ${_result!['status']}${_result!['mode'] == 'test' ? ' · TEST MODE' : ''}',
+                    '${context.tr('Provider status: {status}', {'status': context.tr('${_result!['status']}')})}${_result!['mode'] == 'test' ? ' · ${context.tr('TEST MODE')}' : ''}',
                   ),
                 if (url != null) ...[
                   const SizedBox(height: 16),
@@ -129,20 +143,22 @@ class _PaymentDialogState extends State<_PaymentDialog> {
                     children: [
                       TextButton(
                         onPressed: () => _openHosted(context, url),
-                        child: const Text('Open secure checkout'),
+                        child: Text(context.tr('Open secure checkout')),
                       ),
                       TextButton(
                         onPressed: () async {
                           await Clipboard.setData(ClipboardData(text: url));
                           if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Payment link copied.'),
+                              SnackBar(
+                                content: Text(
+                                  context.tr('Payment link copied.'),
+                                ),
                               ),
                             );
                           }
                         },
-                        child: const Text('Copy link'),
+                        child: Text(context.tr('Copy link')),
                       ),
                     ],
                   ),
@@ -153,7 +169,7 @@ class _PaymentDialogState extends State<_PaymentDialog> {
                     child: Semantics(
                       liveRegion: true,
                       child: Text(
-                        _error!,
+                        context.tr(_error!),
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.error,
                         ),
@@ -170,15 +186,15 @@ class _PaymentDialogState extends State<_PaymentDialog> {
                       onPressed: _busy || (order?.balanceCents ?? 0) <= 0
                           ? null
                           : () => _act('create'),
-                      child: const Text('Create / reuse link'),
+                      child: Text(context.tr('Create / reuse link')),
                     ),
                     OutlinedButton(
                       onPressed: _busy ? null : () => _act('refresh'),
-                      child: const Text('Refresh status'),
+                      child: Text(context.tr('Refresh status')),
                     ),
                     TextButton(
                       onPressed: _busy ? null : () => _act('cancel'),
-                      child: const Text('Cancel active link'),
+                      child: Text(context.tr('Cancel active link')),
                     ),
                   ],
                 ),
@@ -189,7 +205,7 @@ class _PaymentDialogState extends State<_PaymentDialog> {
         actions: [
           TextButton(
             onPressed: _busy ? null : () => Navigator.pop(context),
-            child: const Text('Close'),
+            child: Text(context.tr('Close')),
           ),
         ],
       ),
@@ -247,20 +263,22 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       final yes = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Cancel subscription renewal?'),
+          title: Text(ctx.tr('Cancel subscription renewal?')),
           content: Text(
             path.endsWith('cancel-checkout')
-                ? 'This cancels the pending checkout before activation.'
-                : 'Renewal will be cancelled with the provider. Active access continues until the provider confirms its end date.',
+                ? ctx.tr('This cancels the pending checkout before activation.')
+                : ctx.tr(
+                    'Renewal will be cancelled with the provider. Active access continues until the provider confirms its end date.',
+                  ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Keep subscription'),
+              child: Text(ctx.tr('Keep subscription')),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Confirm cancellation'),
+              child: Text(ctx.tr('Confirm cancellation')),
             ),
           ],
         ),
@@ -299,59 +317,65 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
         status = _status,
         subscription = status?['subscription'] as Map? ?? {};
     return Scaffold(
-      appBar: AppBar(title: const Text('Studio subscription')),
+      appBar: AppBar(title: Text(context.tr('Studio subscription'))),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const EditorialHeader(
-              eyebrow: 'Your studio plan',
-              title: 'Room for your next chapter.',
-              subtitle: 'Provider-backed plans and subscription status.',
+            EditorialHeader(
+              eyebrow: context.tr('Your studio plan'),
+              title: context.tr('Room for your next chapter.'),
+              subtitle: context.tr(
+                'Provider-backed plans and subscription status.',
+              ),
             ),
             const SizedBox(height: 24),
             if (_busy) const Center(child: CircularProgressIndicator()),
-            if (_error != null) Text(_error!),
+            if (_error != null) Text(context.tr(_error!)),
             if (_status?['planError'] != null) Text(_status!['planError']),
             OutlinedButton(
               onPressed: _busy ? null : _load,
-              child: const Text('Refresh subscription status'),
+              child: Text(context.tr('Refresh subscription status')),
             ),
             if (status != null && status['paymentsConfigured'] != true)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 24),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 24),
                 child: Text(
-                  'No payment provider is configured yet. Plans and checkout will appear after the studio’s provider credentials, signed webhook and approved plan prices are connected.',
+                  context.tr(
+                    'No payment provider is configured yet. Plans and checkout will appear after the studio’s provider credentials, signed webhook and approved plan prices are connected.',
+                  ),
                 ),
               ),
             if (status?['paymentMode'] == 'test' &&
                 status?['paymentsConfigured'] == true)
-              const Text('TEST MODE · provider test credentials are in use.'),
+              Text(
+                context.tr('TEST MODE · provider test credentials are in use.'),
+              ),
             Text(
-              'Status: ${subscription['status'] ?? 'Not active'}${subscription['planName'] != null ? ' · ${subscription['planName']}' : ''}',
+              '${context.tr('Status')}: ${context.tr('${subscription['status'] ?? 'Not active'}')}${subscription['planName'] != null ? ' · ${subscription['planName']}' : ''}',
             ),
             if (subscription['cancelScheduled'] == true)
-              const Text('Cancellation is scheduled with the provider.'),
+              Text(context.tr('Cancellation is scheduled with the provider.')),
             if (status?['pendingSubscription'] != null)
               Wrap(
                 spacing: 8,
                 children: [
-                  const Text('A subscription checkout is pending.'),
+                  Text(context.tr('A subscription checkout is pending.')),
                   if (status!['pendingSubscription']['url'] != null)
                     TextButton(
                       onPressed: () => _openHosted(
                         context,
                         status['pendingSubscription']['url'],
                       ),
-                      child: const Text('Continue checkout'),
+                      child: Text(context.tr('Continue checkout')),
                     ),
                   if (repo.memberRole == 'owner')
                     TextButton(
                       onPressed: _busy
                           ? null
                           : () => _action('subscription/cancel-checkout'),
-                      child: const Text('Cancel pending checkout'),
+                      child: Text(context.tr('Cancel pending checkout')),
                     ),
                 ],
               ),
@@ -369,17 +393,20 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         Text(
-                          '${plan['amountCents'] == null ? 'Provider pricing' : formatMoney(plan['amountCents'], currency: plan['currency'])} / ${plan['intervalCount'] ?? 1} ${plan['interval'] ?? 'period'}',
+                          '${plan['amountCents'] == null ? context.tr('Provider pricing') : formatMoney(plan['amountCents'], currency: plan['currency'])} / ${plan['intervalCount'] ?? 1} ${plan['interval'] ?? 'period'}',
                         ),
                         if (plan['cycles'] != null)
                           Text(
-                            '${plan['cycles']} billing cycles; cancel renewal from this screen.',
+                            context.tr(
+                              '{cycles} billing cycles; cancel renewal from this screen.',
+                              {'cycles': '${plan['cycles']}'},
+                            ),
                           ),
                         FilledButton(
                           onPressed: _busy || subscription['entitled'] == true
                               ? null
                               : () => _action('subscription', plan['id']),
-                          child: const Text('Open provider checkout'),
+                          child: Text(context.tr('Open provider checkout')),
                         ),
                       ],
                     ),
@@ -391,19 +418,21 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   onPressed: _busy
                       ? null
                       : () => _action('subscription/portal'),
-                  child: const Text('Manage billing with provider'),
+                  child: Text(context.tr('Manage billing with provider')),
                 ),
               if (subscription['entitled'] == true)
                 TextButton(
                   onPressed: _busy
                       ? null
                       : () => _action('subscription/cancel'),
-                  child: const Text('Cancel renewal'),
+                  child: Text(context.tr('Cancel renewal')),
                 ),
             ],
             const SizedBox(height: 20),
-            const Text(
-              'Checkout completion alone does not activate a plan. Status changes only after a verified provider response or signed webhook.',
+            Text(
+              context.tr(
+                'Checkout completion alone does not activate a plan. Status changes only after a verified provider response or signed webhook.',
+              ),
             ),
           ],
         ),
@@ -501,29 +530,39 @@ class _AIConsoleScreenState extends State<AIConsoleScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Boutique Copilot')),
+    appBar: AppBar(title: Text(context.tr('Boutique Copilot'))),
     body: SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const EditorialHeader(
-            eyebrow: 'A second perspective',
-            title: 'Consider your next move.',
-            subtitle: 'Ask for suggestions based on aggregate studio counts.',
+          EditorialHeader(
+            eyebrow: context.tr('A second perspective'),
+            title: context.tr('Consider your next move.'),
+            subtitle: context.tr(
+              'Ask for suggestions based on aggregate studio counts.',
+            ),
           ),
           const SizedBox(height: 24),
           if (_status != null && _status!['aiConfigured'] != true)
-            const Text(
-              'Choose an AI provider and configure its server-side API key and model to enable Copilot.',
+            Text(
+              context.tr(
+                'Choose an AI provider and configure its server-side API key and model to enable Copilot.',
+              ),
             ),
           if (_status?['aiConfigured'] == true)
             Text(
-              'Your question and aggregate customer/order/material counts are sent to ${_status!['aiProvider']}. Customer contact details, measurements and payroll records are not sent automatically. Suggestions cannot change records. Daily studio limit: ${_status!['aiDailyLimit']} requests.',
+              context.tr(
+                'Your question and aggregate customer/order/material counts are sent to {provider}. Customer contact details, measurements and payroll records are not sent automatically. Suggestions cannot change records. Daily studio limit: {limit} requests.',
+                {
+                  'provider': _status!['aiProvider'],
+                  'limit': '${_status!['aiDailyLimit']}',
+                },
+              ),
             ),
           TextButton(
             onPressed: _busy ? null : _load,
-            child: const Text('Refresh AI availability'),
+            child: Text(context.tr('Refresh AI availability')),
           ),
           for (final message in _messages)
             Padding(
@@ -555,14 +594,16 @@ class _AIConsoleScreenState extends State<AIConsoleScreen> {
             maxLength: 2000,
             minLines: 2,
             maxLines: 5,
-            decoration: const InputDecoration(
-              labelText: 'Ask about your studio',
+            decoration: InputDecoration(
+              labelText: context.tr('Ask about your studio'),
             ),
           ),
           if (_error != null) ...[
-            Semantics(liveRegion: true, child: Text(_error!)),
-            const Text(
-              'Retrying the same question checks its original request. Start a new attempt only if you want to use another daily request.',
+            Semantics(liveRegion: true, child: Text(context.tr(_error!))),
+            Text(
+              context.tr(
+                'Retrying the same question checks its original request. Start a new attempt only if you want to use another daily request.',
+              ),
             ),
             TextButton(
               onPressed: _busy
@@ -572,7 +613,7 @@ class _AIConsoleScreenState extends State<AIConsoleScreen> {
                       _pendingQuestion = null;
                       _error = null;
                     }),
-              child: const Text('Start a new attempt'),
+              child: Text(context.tr('Start a new attempt')),
             ),
           ],
           FilledButton(
@@ -582,7 +623,9 @@ class _AIConsoleScreenState extends State<AIConsoleScreen> {
                     _status?['aiConfigured'] != true
                 ? null
                 : _send,
-            child: Text(_busy ? 'Please wait…' : 'Ask Copilot'),
+            child: Text(
+              _busy ? context.tr('Please wait…') : context.tr('Ask Copilot'),
+            ),
           ),
         ],
       ),

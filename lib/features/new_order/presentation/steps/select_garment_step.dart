@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/data/business_models.dart';
+import '../../../../core/l10n/crama_l10n.dart';
 import '../../../../core/theme/crama_colors.dart';
 import '../../../../shared/widgets/crama_card.dart';
 import '../../../../shared/widgets/editorial.dart';
@@ -37,16 +38,17 @@ class _SelectGarmentStepState extends State<SelectGarmentStep> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const EditorialHeader(
-          eyebrow: 'Choose the foundation',
-          title: 'A piece, with possibility.',
-          subtitle:
-              'Select a garment. You can adjust the quoted price at review.',
+        EditorialHeader(
+          eyebrow: context.tr('Choose the foundation'),
+          title: context.tr('A piece, with possibility.'),
+          subtitle: context.tr(
+            'Select a garment. You can adjust the quoted price at review.',
+          ),
         ),
         const SizedBox(height: 24),
         TextField(
-          decoration: const InputDecoration(
-            labelText: 'Find a garment or variant',
+          decoration: InputDecoration(
+            labelText: context.tr('Find a garment or variant'),
           ),
           onChanged: (v) => setState(() => _query = v),
         ),
@@ -108,8 +110,14 @@ class _SelectGarmentStepState extends State<SelectGarmentStep> {
                         const SizedBox(height: 12),
                         Text(
                           garment.priceCents == 0
-                              ? 'Quote stitching charge at review'
-                              : '${garment.currency ?? 'USD'} reference · ${formatMoney(garment.priceCents, currency: garment.currency ?? 'USD')}',
+                              ? context.tr('Quote stitching charge at review')
+                              : context.tr('{currency} reference · {amount}', {
+                                  'currency': garment.currency ?? 'USD',
+                                  'amount': formatMoney(
+                                    garment.priceCents,
+                                    currency: garment.currency ?? 'USD',
+                                  ),
+                                }),
                           style: const TextStyle(fontSize: 12),
                         ),
                       ],

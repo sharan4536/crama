@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/l10n/crama_l10n.dart';
 import '../../core/theme/crama_colors.dart';
 import 'editorial.dart';
 import '../../features/crm/presentation/customer_form_dialog.dart';
@@ -16,19 +17,19 @@ class AIActionSheet extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'CRAMA Intelligence',
+                  context.tr('CRAMA Intelligence'),
                   style: TextStyle(
                     fontSize: 12,
-                    letterSpacing: 1.2,
+                    letterSpacing: context.isIndicLocale ? 0 : 1.2,
                     fontWeight: FontWeight.w600,
                     color: CramaColors.primary,
                   ),
                 ),
               ),
               IconButton(
-                tooltip: 'Close',
+                tooltip: context.tr('Close'),
                 onPressed: () => Navigator.of(context).pop(),
                 icon: const Icon(Icons.close_rounded, size: 20),
               ),
@@ -36,13 +37,16 @@ class AIActionSheet extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'A little help. A lot of possibility.',
+            context.tr('A little help. A lot of possibility.'),
             style: Theme.of(context).textTheme.displayMedium,
           ),
           const SizedBox(height: 10),
-          const Text(
-            'Choose a starting point for your studio.',
-            style: TextStyle(color: CramaColors.onSurfaceVariant, fontSize: 13),
+          Text(
+            context.tr('Choose a starting point for your studio.'),
+            style: const TextStyle(
+              color: CramaColors.onSurfaceVariant,
+              fontSize: 13,
+            ),
           ),
           const SizedBox(height: 24),
           LayoutBuilder(
@@ -102,7 +106,7 @@ class AIActionSheet extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
-                                  action.$2,
+                                  context.tr(action.$2),
                                   style: const TextStyle(fontSize: 12),
                                 ),
                               ],
@@ -116,8 +120,8 @@ class AIActionSheet extends StatelessWidget {
             },
           ),
           const SizedBox(height: 24),
-          const EditorialBadge(
-            'Your studio companion',
+          EditorialBadge(
+            context.tr('Your studio companion'),
             color: CramaColors.primary,
           ),
         ],

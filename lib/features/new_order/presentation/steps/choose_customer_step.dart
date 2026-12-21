@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/data/business_models.dart';
+import '../../../../core/l10n/crama_l10n.dart';
 import '../../../../core/theme/crama_colors.dart';
 import '../../../../shared/widgets/crama_card.dart';
 import '../../../../shared/widgets/editorial.dart';
@@ -34,31 +35,31 @@ class _ChooseCustomerStepState extends State<ChooseCustomerStep> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const EditorialHeader(
-          eyebrow: 'Start with a person',
-          title: 'Who are we creating for?',
-          subtitle: 'Choose a customer or add someone new.',
+        EditorialHeader(
+          eyebrow: context.tr('Start with a person'),
+          title: context.tr('Who are we creating for?'),
+          subtitle: context.tr('Choose a customer or add someone new.'),
         ),
         const SizedBox(height: 24),
         TextField(
           key: const Key('customer-search'),
           onChanged: (value) => setState(() => _query = value),
-          decoration: const InputDecoration(
-            hintText: 'Search by name, phone or email',
-            prefixIcon: Icon(Icons.search_rounded),
+          decoration: InputDecoration(
+            hintText: context.tr('Search by name, phone or email'),
+            prefixIcon: const Icon(Icons.search_rounded),
           ),
         ),
         const SizedBox(height: 18),
         OutlinedButton.icon(
           onPressed: widget.onAddCustomer,
           icon: const Icon(Icons.person_add_outlined),
-          label: const Text('New customer'),
+          label: Text(context.tr('New customer')),
         ),
         const SizedBox(height: 20),
         if (customers.isEmpty)
-          const Padding(
-            padding: EdgeInsets.all(24),
-            child: Text('No customers match your search.'),
+          Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(context.tr('No customers match your search.')),
           ),
         for (final customer in customers)
           Padding(

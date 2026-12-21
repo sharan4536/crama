@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/data/business_repository.dart';
+import '../../core/l10n/crama_l10n.dart';
 import 'editorial.dart';
 
 /// Prototype modules must not show sample records as a connected studio's data.
@@ -14,7 +15,7 @@ class FeatureGate extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back to workspace',
+          tooltip: context.tr('Back to workspace'),
           onPressed: () =>
               context.canPop() ? context.pop() : context.go('/dashboard'),
           icon: const Icon(Icons.arrow_back_rounded),
@@ -30,19 +31,22 @@ class FeatureGate extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 EditorialHeader(
-                  eyebrow: 'Your workspace',
-                  title: feature,
-                  subtitle:
-                      'This module is not yet available for your connected workspace.',
+                  eyebrow: context.tr('Your workspace'),
+                  title: context.tr(feature),
+                  subtitle: context.tr(
+                    'This module is not yet available for your connected workspace.',
+                  ),
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  'Customers and commissions are connected. More business workflows are being implemented next.',
+                Text(
+                  context.tr(
+                    'Customers and commissions are connected. More business workflows are being implemented next.',
+                  ),
                 ),
                 const SizedBox(height: 24),
                 FilledButton(
                   onPressed: () => context.go('/orders'),
-                  child: const Text('Go to orders'),
+                  child: Text(context.tr('Go to orders')),
                 ),
               ],
             ),

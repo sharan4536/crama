@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../core/theme/crama_colors.dart';
 import '../../../core/theme/crama_typography.dart';
 import '../../../shared/widgets/editorial.dart';
@@ -6,17 +7,21 @@ import '../../../shared/widgets/editorial.dart';
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
   @override
-  Widget build(BuildContext context) => const Scaffold(
+  Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
       child: Center(
         child: SingleChildScrollView(
-          padding: EdgeInsets.all(32),
+          padding: const EdgeInsets.all(32),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(width: 150, height: 190, child: AtelierIllustration()),
-              SizedBox(height: 32),
-              Text(
+              const SizedBox(
+                width: 150,
+                height: 190,
+                child: AtelierIllustration(),
+              ),
+              const SizedBox(height: 32),
+              const Text(
                 'crama',
                 style: TextStyle(
                   fontFamily: CramaTypography.editorial,
@@ -25,25 +30,25 @@ class SplashScreen extends StatelessWidget {
                   letterSpacing: -3,
                 ),
               ),
-              SizedBox(height: 18),
+              const SizedBox(height: 18),
               Text(
-                'THE BOUTIQUE WORKSPACE',
+                context.tr('THE BOUTIQUE WORKSPACE'),
                 style: TextStyle(
                   fontSize: 10,
-                  letterSpacing: 3,
+                  letterSpacing: context.isIndicLocale ? 0 : 3,
                   color: CramaColors.primary,
                 ),
               ),
-              SizedBox(height: 28),
+              const SizedBox(height: 28),
               Text(
-                'More room for what you love.',
-                style: TextStyle(
+                context.tr('More room for what you love.'),
+                style: const TextStyle(
                   fontSize: 13,
                   color: CramaColors.onSurfaceVariant,
                 ),
               ),
-              SizedBox(height: 40),
-              SizedBox(
+              const SizedBox(height: 40),
+              const SizedBox(
                 width: 110,
                 child: LinearProgressIndicator(
                   minHeight: 2,

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../core/l10n/crama_l10n.dart';
+import '../../../core/l10n/locale_controller.dart';
 import '../../../core/theme/crama_colors.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/editorial.dart';
@@ -24,11 +26,12 @@ class MoreScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const EditorialHeader(
-                      eyebrow: 'Behind the scenes',
-                      title: 'A studio, well considered.',
-                      subtitle:
-                          'Your team, your business, and all the finer details.',
+                    EditorialHeader(
+                      eyebrow: context.tr('Behind the scenes'),
+                      title: context.tr('A studio, well considered.'),
+                      subtitle: context.tr(
+                        'Your team, your business, and all the finer details.',
+                      ),
                     ),
                     const SizedBox(height: 32),
                     _buildSection(context, 'Business Management', [
@@ -144,6 +147,14 @@ class MoreScreen extends StatelessWidget {
                       ),
                       _buildMenuItem(
                         context,
+                        Icons.language_rounded,
+                        CramaLocale.maybeOf(context) != null
+                            ? '${context.tr('Language')} · ${CramaLocale.maybeOf(context)!.currentLanguage.nativeName}'
+                            : context.tr('Language'),
+                        () => showLanguageSelector(context),
+                      ),
+                      _buildMenuItem(
+                        context,
                         Icons.help_outline_rounded,
                         'Support & Help',
                         () => _showComingSoon(context, 'Support & Help'),
@@ -169,7 +180,11 @@ class MoreScreen extends StatelessWidget {
   void _showComingSoon(BuildContext context, String feature) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('$feature feature is coming soon!'),
+        content: Text(
+          context.tr('{feature} feature is coming soon!', {
+            'feature': context.tr(feature),
+          }),
+        ),
         backgroundColor: CramaColors.surfaceVariant,
         behavior: SnackBarBehavior.floating,
       ),
@@ -183,10 +198,10 @@ class MoreScreen extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(left: 8.0, bottom: 12.0),
           child: Text(
-            title,
+            context.tr(title),
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: CramaColors.onSurfaceVariant,
-              letterSpacing: 1.5,
+              letterSpacing: context.isIndicLocale ? 0 : 1.5,
             ),
           ),
         ),
@@ -216,7 +231,7 @@ class MoreScreen extends StatelessWidget {
               const SizedBox(width: 16),
               Expanded(
                 child: Text(
-                  label,
+                  context.tr(label),
                   style: Theme.of(
                     context,
                   ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),

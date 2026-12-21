@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/data/business_models.dart';
+import '../../core/l10n/crama_l10n.dart';
 import '../../core/theme/crama_colors.dart';
 
 const _signal = Color(0xFFBD4949);
@@ -116,11 +117,11 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                label(key),
+                context.tr(label(key)),
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
               const SizedBox(height: 8),
-              Text(_guide(key)),
+              Text(context.tr(_guide(key))),
               const SizedBox(height: 20),
               TextFormField(
                 key: const Key('active-measurement-input'),
@@ -131,10 +132,13 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
                 ),
                 textInputAction: TextInputAction.done,
                 decoration: InputDecoration(
-                  labelText: label(key),
+                  labelText: context.tr(label(key)),
                   suffixText: widget.centimetres ? 'cm' : 'in',
                 ),
-                validator: (s) => measurementError(key, s, widget.centimetres),
+                validator: (s) {
+                  final err = measurementError(key, s, widget.centimetres);
+                  return err == null ? null : context.tr(err);
+                },
                 onChanged: (_) {
                   widget.onChanged();
                   if (mounted) setState(() {});
@@ -150,7 +154,7 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
                   onPressed: () {
                     if (form.currentState!.validate()) Navigator.pop(context);
                   },
-                  child: const Text('Save measurement'),
+                  child: Text(context.tr('Save measurement')),
                 ),
               ),
             ],
@@ -164,7 +168,7 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
   @override
   Widget build(BuildContext context) {
     if (fields.isEmpty) {
-      return const Text('This item does not require body measurements.');
+      return Text(context.tr('This item does not require body measurements.'));
     }
     if (!fields.contains(_active)) {
       final firstGroup = fields.where((k) => group(k) == group(fields.first));
@@ -211,8 +215,13 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
                     const SizedBox(width: 8),
                     Text(
                       widget.readOnly
-                          ? '${fields.length} saved measurements'
-                          : '$completed of ${fields.length} measurements',
+                          ? context.tr('{total} saved measurements', {
+                              'total': '${fields.length}',
+                            })
+                          : context.tr('{done} of {total} measurements', {
+                              'done': '$completed',
+                              'total': '${fields.length}',
+                            }),
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                   ],
@@ -240,7 +249,9 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
                     for (final g in fields.map(group).toSet())
                       ChoiceChip(
                         label: Text(
-                          groupLabel(fields.firstWhere((k) => group(k) == g)),
+                          context.tr(
+                            groupLabel(fields.firstWhere((k) => group(k) == g)),
+                          ),
                         ),
                         selected: group(_active!) == g,
                         onSelected: (_) =>
@@ -267,13 +278,13 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Padding(
-                            padding: EdgeInsets.only(left: 8),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 8),
                             child: Text(
-                              'THE MEASUREMENT MAP',
+                              context.tr('THE MEASUREMENT MAP'),
                               style: TextStyle(
                                 fontSize: 10,
-                                letterSpacing: 1.5,
+                                letterSpacing: context.isIndicLocale ? 0 : 1.5,
                                 color: CramaColors.onSurfaceVariant,
                               ),
                             ),
@@ -283,7 +294,9 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
                           ))
                             IconButton(
                               key: const Key('measurement-view-toggle'),
-                              tooltip: _back ? 'Show front' : 'Show back',
+                              tooltip: _back
+                                  ? context.tr('Show front')
+                                  : context.tr('Show back'),
                               onPressed: () => setState(() => _back = !_back),
                               icon: const Icon(
                                 Icons.flip_camera_android_outlined,
@@ -336,10 +349,16 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
                           Flexible(
                             child: Text(
                               widget.readOnly
-                                  ? 'Select a point to view its saved measurement'
+                                  ? context.tr(
+                                      'Select a point to view its saved measurement',
+                                    )
                                   : compact
-                                  ? 'Tap a point to enter a measurement'
-                                  : 'Hover to explore · click a point to enter',
+                                  ? context.tr(
+                                      'Tap a point to enter a measurement',
+                                    )
+                                  : context.tr(
+                                      'Hover to explore · click a point to enter',
+                                    ),
                               style: const TextStyle(
                                 fontSize: 12,
                                 color: CramaColors.onSurfaceVariant,
@@ -360,14 +379,14 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              label(_hover ?? _active!),
+                              context.tr(label(_hover ?? _active!)),
                               style: const TextStyle(
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                             const SizedBox(height: 5),
                             Text(
-                              _guide(_hover ?? _active!),
+                              context.tr(_guide(_hover ?? _active!)),
                               style: const TextStyle(
                                 fontSize: 12,
                                 height: 1.5,
@@ -385,16 +404,20 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
                   children: [
                     Text(
                       widget.readOnly
-                          ? 'Saved measurements, at a glance.'
-                          : 'A fit that feels personal.',
+                          ? context.tr('Saved measurements, at a glance.')
+                          : context.tr('A fit that feels personal.'),
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                     const SizedBox(height: 8),
                     Text(
                       widget.readOnly
-                          ? 'Select a point to highlight the corresponding saved value. Switching units changes the display only.'
-                          : 'Select a body point or enter a value below. Keep the tape comfortable and follow your tailor’s measuring method.',
-                      style: TextStyle(
+                          ? context.tr(
+                              'Select a point to highlight the corresponding saved value. Switching units changes the display only.',
+                            )
+                          : context.tr(
+                              'Select a body point or enter a value below. Keep the tape comfortable and follow your tailor’s measuring method.',
+                            ),
+                      style: const TextStyle(
                         fontSize: 13,
                         height: 1.6,
                         color: CramaColors.onSurfaceVariant,
@@ -432,7 +455,11 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
                                     decimal: true,
                                   ),
                               decoration: InputDecoration(
-                                labelText: widget.garment.label(k),
+                                labelText: widget.garment
+                                    .label(k)
+                                    .split(' · ')
+                                    .map(context.tr)
+                                    .join(' · '),
                                 suffixText: widget.centimetres ? 'cm' : 'in',
                                 prefixIcon: Icon(
                                   filled(k)
@@ -451,8 +478,14 @@ class _MeasurementStudioState extends State<MeasurementStudio> {
                                   ),
                                 ),
                               ),
-                              validator: (s) =>
-                                  measurementError(k, s, widget.centimetres),
+                              validator: (s) {
+                                final err = measurementError(
+                                  k,
+                                  s,
+                                  widget.centimetres,
+                                );
+                                return err == null ? null : context.tr(err);
+                              },
                             ),
                           ),
                         ),

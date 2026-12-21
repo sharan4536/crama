@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/data/business_models.dart';
 import '../../../core/data/business_repository.dart';
+import '../../../core/l10n/crama_l10n.dart';
 
 Future<Customer?> showCustomerForm(BuildContext context) =>
     showDialog<Customer>(
@@ -61,7 +62,7 @@ class _CustomerFormState extends State<_CustomerForm> {
   Widget build(BuildContext context) => PopScope(
     canPop: !_saving,
     child: AlertDialog(
-      title: const Text('New customer'),
+      title: Text(context.tr('New customer')),
       content: SizedBox(
         width: 420,
         child: SingleChildScrollView(
@@ -75,39 +76,41 @@ class _CustomerFormState extends State<_CustomerForm> {
                   controller: _name,
                   autofocus: true,
                   textCapitalization: TextCapitalization.words,
-                  decoration: const InputDecoration(labelText: 'Full name'),
+                  decoration: InputDecoration(
+                    labelText: context.tr('Full name'),
+                  ),
                   validator: (value) => (value?.trim().length ?? 0) < 2
-                      ? 'Enter at least two characters.'
+                      ? context.tr('Enter at least two characters.')
                       : null,
                 ),
                 const SizedBox(height: 18),
                 TextFormField(
                   controller: _phone,
                   keyboardType: TextInputType.phone,
-                  decoration: const InputDecoration(
-                    labelText: 'Phone (optional)',
+                  decoration: InputDecoration(
+                    labelText: context.tr('Phone (optional)'),
                   ),
                 ),
                 const SizedBox(height: 18),
                 TextFormField(
                   controller: _email,
                   keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'Email (optional)',
+                  decoration: InputDecoration(
+                    labelText: context.tr('Email (optional)'),
                   ),
                   validator: (value) =>
                       value!.trim().isNotEmpty &&
                           !RegExp(
                             r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
                           ).hasMatch(value.trim())
-                      ? 'Enter a valid email address.'
+                      ? context.tr('Enter a valid email address.')
                       : null,
                 ),
                 if (_error != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 16),
                     child: Text(
-                      _error!,
+                      context.tr(_error!),
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.error,
                       ),
@@ -121,11 +124,13 @@ class _CustomerFormState extends State<_CustomerForm> {
       actions: [
         TextButton(
           onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.tr('Cancel')),
         ),
         FilledButton(
           onPressed: _saving ? null : _save,
-          child: Text(_saving ? 'Saving…' : 'Save customer'),
+          child: Text(
+            _saving ? context.tr('Saving…') : context.tr('Save customer'),
+          ),
         ),
       ],
     ),

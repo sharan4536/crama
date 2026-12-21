@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/data/business_repository.dart';
+import '../../core/l10n/crama_l10n.dart';
 
 class OperationField {
   final String name, label, value;
@@ -106,7 +107,7 @@ class _OperationFormState extends State<_OperationForm> {
   Widget build(BuildContext context) => PopScope(
     canPop: !_busy,
     child: AlertDialog(
-      title: Text(widget.title),
+      title: Text(context.tr(widget.title)),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -119,7 +120,7 @@ class _OperationFormState extends State<_OperationForm> {
                 if (widget.help != null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 16),
-                    child: Text(widget.help!),
+                    child: Text(context.tr(widget.help!)),
                   ),
                 for (final field in widget.fields)
                   Padding(
@@ -129,13 +130,15 @@ class _OperationFormState extends State<_OperationForm> {
                             key: Key('operation-${field.name}'),
                             initialValue: field.value,
                             isExpanded: true,
-                            decoration: InputDecoration(labelText: field.label),
+                            decoration: InputDecoration(
+                              labelText: context.tr(field.label),
+                            ),
                             items: field.choices!.entries
                                 .map(
                                   (e) => DropdownMenuItem(
                                     value: e.key,
                                     child: Text(
-                                      e.value,
+                                      context.tr(e.value),
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
@@ -144,10 +147,17 @@ class _OperationFormState extends State<_OperationForm> {
                             onChanged: _busy || !field.enabled
                                 ? null
                                 : (v) => _values[field.name]!.text = v ?? '',
-                            validator: (v) =>
-                                field.required && (v == null || v.isEmpty)
-                                ? 'Choose ${field.label.toLowerCase()}.'
-                                : field.validate?.call(v ?? ''),
+                            validator: (v) {
+                              if (field.required && (v == null || v.isEmpty)) {
+                                return context.tr('Choose {field}.', {
+                                  'field': context
+                                      .tr(field.label)
+                                      .toLowerCase(),
+                                });
+                              }
+                              final err = field.validate?.call(v ?? '');
+                              return err == null ? null : context.tr(err);
+                            },
                           )
                         : TextFormField(
                             key: Key('operation-${field.name}'),
@@ -157,12 +167,12 @@ class _OperationFormState extends State<_OperationForm> {
                             minLines: field.multiline ? 2 : 1,
                             maxLines: field.multiline ? 4 : 1,
                             decoration: InputDecoration(
-                              labelText: field.label,
+                              labelText: context.tr(field.label),
                               counterText: '',
                               suffixIcon: !field.date
                                   ? null
                                   : IconButton(
-                                      tooltip: 'Choose date',
+                                      tooltip: context.tr('Choose date'),
                                       icon: const Icon(
                                         Icons.calendar_month_outlined,
                                       ),
@@ -196,17 +206,25 @@ class _OperationFormState extends State<_OperationForm> {
                                             },
                                     ),
                             ),
-                            validator: (v) =>
-                                field.required && (v?.trim().isEmpty ?? true)
-                                ? 'Enter ${field.label.toLowerCase()}.'
-                                : field.validate?.call(v?.trim() ?? ''),
+                            validator: (v) {
+                              if (field.required &&
+                                  (v?.trim().isEmpty ?? true)) {
+                                return context.tr('Enter {field}.', {
+                                  'field': context
+                                      .tr(field.label)
+                                      .toLowerCase(),
+                                });
+                              }
+                              final err = field.validate?.call(v?.trim() ?? '');
+                              return err == null ? null : context.tr(err);
+                            },
                           ),
                   ),
                 if (_error != null)
                   Semantics(
                     liveRegion: true,
                     child: Text(
-                      _error!,
+                      context.tr(_error!),
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.error,
                       ),
@@ -220,11 +238,13 @@ class _OperationFormState extends State<_OperationForm> {
       actions: [
         TextButton(
           onPressed: _busy ? null : () => Navigator.pop(context, false),
-          child: const Text('Cancel'),
+          child: Text(context.tr('Cancel')),
         ),
         FilledButton(
           onPressed: _busy ? null : _save,
-          child: Text(_busy ? 'Saving…' : widget.button),
+          child: Text(
+            _busy ? context.tr('Saving…') : context.tr(widget.button),
+          ),
         ),
       ],
     ),

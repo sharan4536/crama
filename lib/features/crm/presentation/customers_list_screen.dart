@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/data/business_repository.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../core/theme/crama_colors.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/editorial.dart';
@@ -31,36 +32,41 @@ class _CustomersListScreenState extends State<CustomersListScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             EditorialHeader(
-              eyebrow: 'The address book',
-              title: 'Good relationships. Great craft.',
-              subtitle:
-                  'A thoughtful home for the people behind every commission.',
+              eyebrow: context.tr('The address book'),
+              title: context.tr('Good relationships. Great craft.'),
+              subtitle: context.tr(
+                'A thoughtful home for the people behind every commission.',
+              ),
               action: FilledButton.icon(
                 onPressed: () => showCustomerForm(context),
                 icon: const Icon(Icons.person_add_outlined, size: 18),
-                label: const Text('New customer'),
+                label: Text(context.tr('New customer')),
               ),
             ),
             const SizedBox(height: 28),
             TextField(
               onChanged: (value) => setState(() => _query = value),
-              decoration: const InputDecoration(
-                hintText: 'Search customers...',
-                prefixIcon: Icon(Icons.search_rounded),
+              decoration: InputDecoration(
+                hintText: context.tr('Search customers...'),
+                prefixIcon: const Icon(Icons.search_rounded),
               ),
             ),
             const SizedBox(height: 28),
             EditorialSectionTitle(
-              'Your customers',
+              context.tr('Your customers'),
               trailing: EditorialBadge(
-                '${customers.length} customers',
+                context.tr('{count} customers', {
+                  'count': '${customers.length}',
+                }),
                 color: CramaColors.onSurfaceVariant,
               ),
             ),
             if (customers.isEmpty)
-              const CramaCard(
+              CramaCard(
                 child: Text(
-                  'No customers found. Add a customer or try a different search.',
+                  context.tr(
+                    'No customers found. Add a customer or try a different search.',
+                  ),
                 ),
               ),
             for (final customer in customers)
@@ -94,7 +100,10 @@ class _CustomersListScreenState extends State<CustomersListScreen> {
                             ],
                             const SizedBox(height: 10),
                             Text(
-                              '${repository.orders.where((order) => order.customerId == customer.id).length} commissions',
+                              context.tr('{count} commissions', {
+                                'count':
+                                    '${repository.orders.where((order) => order.customerId == customer.id).length}',
+                              }),
                               style: const TextStyle(
                                 fontSize: 11,
                                 color: CramaColors.onSurfaceVariant,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/business_models.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../shared/widgets/editorial.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../analytics/presentation/analytics_screen.dart';
@@ -21,9 +22,11 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
     final repo = StudioScope.of(context);
     if (!repo.canManageStock) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Expenses')),
-        body: const Center(
-          child: Text('Expenses are available to the owner and managers.'),
+        appBar: AppBar(title: Text(context.tr('Expenses'))),
+        body: Center(
+          child: Text(
+            context.tr('Expenses are available to the owner and managers.'),
+          ),
         ),
       );
     }
@@ -47,17 +50,18 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Business expenses')),
+      appBar: AppBar(title: Text(context.tr('Business expenses'))),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const EditorialHeader(
-              eyebrow: 'Running your business',
-              title: 'Every expense, accounted for.',
-              subtitle:
-                  'Keep receipts, categories and a history of corrections.',
+            EditorialHeader(
+              eyebrow: context.tr('Running your business'),
+              title: context.tr('Every expense, accounted for.'),
+              subtitle: context.tr(
+                'Keep receipts, categories and a history of corrections.',
+              ),
             ),
             const SizedBox(height: 24),
             Wrap(
@@ -67,11 +71,11 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                 FilledButton.icon(
                   onPressed: () => expenseForm(context, repo),
                   icon: const Icon(Icons.add),
-                  label: const Text('Record expense'),
+                  label: Text(context.tr('Record expense')),
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.copy),
-                  label: const Text('Copy expenses CSV'),
+                  label: Text(context.tr('Copy expenses CSV')),
                   onPressed: () async {
                     await Clipboard.setData(
                       ClipboardData(
@@ -104,7 +108,9 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                     );
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Expenses CSV copied.')),
+                        SnackBar(
+                          content: Text(context.tr('Expenses CSV copied.')),
+                        ),
                       );
                     }
                   },
@@ -114,23 +120,33 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
             const SizedBox(height: 20),
             TextField(
               onChanged: (v) => setState(() => _query = v),
-              decoration: const InputDecoration(
-                labelText: 'Filter by date, category or vendor',
-                prefixIcon: Icon(Icons.search),
+              decoration: InputDecoration(
+                labelText: context.tr('Filter by date, category or vendor'),
+                prefixIcon: const Icon(Icons.search),
               ),
             ),
             const SizedBox(height: 16),
             Text(
-              'Recorded totals for this filter: ${totals.isEmpty ? 'No expenses' : totals.entries.map((e) => formatMoney(e.value, currency: e.key)).join(' / ')}',
+              context.tr('Recorded totals for this filter: {totals}', {
+                'totals': totals.isEmpty
+                    ? context.tr('No expenses')
+                    : totals.entries
+                          .map((e) => formatMoney(e.value, currency: e.key))
+                          .join(' / '),
+              }),
             ),
-            const Text(
-              'Voided expenses are excluded. Payroll payments are tracked separately.',
+            Text(
+              context.tr(
+                'Voided expenses are excluded. Payroll payments are tracked separately.',
+              ),
             ),
             const SizedBox(height: 20),
             if (rows.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(24),
-                child: Text('No recorded expenses match this filter.'),
+              Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  context.tr('No recorded expenses match this filter.'),
+                ),
               ),
             for (final r in rows.take(_limit))
               Padding(
@@ -143,14 +159,24 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                         r['description'],
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
-                      Text('${r['date']} · ${r['category']} · ${r['vendor']}'),
                       Text(
-                        '${formatMoney(r['amountCents'], currency: r['currency'])} · ${r['status']}',
+                        '${r['date']} · ${context.tr('${r['category']}')} · ${r['vendor']}',
+                      ),
+                      Text(
+                        '${formatMoney(r['amountCents'], currency: r['currency'])} · ${context.tr('${r['status']}')}',
                       ),
                       if ((r['reference'] as String? ?? '').isNotEmpty)
-                        Text('Reference: ${r['reference']}'),
+                        Text(
+                          context.tr('Reference: {ref}', {
+                            'ref': r['reference'],
+                          }),
+                        ),
                       if (r['voidReason'] != null)
-                        Text('Void reason: ${r['voidReason']}'),
+                        Text(
+                          context.tr('Void reason: {reason}', {
+                            'reason': r['voidReason'],
+                          }),
+                        ),
                       if (r['status'] != 'void')
                         TextButton(
                           onPressed: () => voidFinanceRecord(
@@ -159,7 +185,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                             'expenses',
                             r['id'],
                           ),
-                          child: const Text('Void with reason'),
+                          child: Text(context.tr('Void with reason')),
                         ),
                     ],
                   ),
@@ -168,7 +194,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
             if (rows.length > _limit)
               TextButton(
                 onPressed: () => setState(() => _limit += 100),
-                child: const Text('Show more records'),
+                child: Text(context.tr('Show more records')),
               ),
           ],
         ),

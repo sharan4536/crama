@@ -3,7 +3,10 @@ import 'crama_colors.dart';
 import 'crama_typography.dart';
 
 class CramaTheme {
-  static ThemeData get editorialTheme {
+  static ThemeData get editorialTheme => themeFor(const Locale('en'));
+
+  static ThemeData themeFor(Locale locale) {
+    final isIndic = locale.languageCode != 'en';
     const border = OutlineInputBorder(
       borderRadius: BorderRadius.all(Radius.circular(8)),
       borderSide: BorderSide(color: CramaColors.outlineVariant),
@@ -36,14 +39,36 @@ class CramaTheme {
       ),
       scaffoldBackgroundColor: CramaColors.background,
       textTheme:
-          const TextTheme(
-            displayLarge: CramaTypography.headlineXl,
-            displayMedium: CramaTypography.headlineLg,
-            displaySmall: CramaTypography.headlineLgMobile,
-            headlineMedium: CramaTypography.headlineLgMobile,
+          TextTheme(
+            displayLarge: isIndic
+                ? CramaTypography.headlineXl.copyWith(
+                    letterSpacing: 0,
+                    height: 1.28,
+                  )
+                : CramaTypography.headlineXl,
+            displayMedium: isIndic
+                ? CramaTypography.headlineLg.copyWith(
+                    letterSpacing: 0,
+                    height: 1.32,
+                  )
+                : CramaTypography.headlineLg,
+            displaySmall: isIndic
+                ? CramaTypography.headlineLgMobile.copyWith(
+                    letterSpacing: 0,
+                    height: 1.32,
+                  )
+                : CramaTypography.headlineLgMobile,
+            headlineMedium: isIndic
+                ? CramaTypography.headlineLgMobile.copyWith(
+                    letterSpacing: 0,
+                    height: 1.32,
+                  )
+                : CramaTypography.headlineLgMobile,
             bodyLarge: CramaTypography.bodyLg,
             bodyMedium: CramaTypography.bodyMd,
-            labelSmall: CramaTypography.labelSm,
+            labelSmall: isIndic
+                ? CramaTypography.labelSm.copyWith(letterSpacing: 0)
+                : CramaTypography.labelSm,
           ).apply(
             bodyColor: CramaColors.onSurface,
             displayColor: CramaColors.onSurface,

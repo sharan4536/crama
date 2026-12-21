@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:crama/core/l10n/crama_l10n.dart';
 import 'package:crama/core/theme/crama_colors.dart';
 
 class TransactionalHeader extends StatelessWidget {
@@ -51,10 +52,10 @@ class TransactionalHeader extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    title.toUpperCase(),
+                    context.isIndicLocale ? title : title.toUpperCase(),
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: CramaColors.tertiary,
-                      letterSpacing: 2,
+                      letterSpacing: context.isIndicLocale ? 0 : 2,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -85,10 +86,10 @@ class TransactionalHeader extends StatelessWidget {
                 TextButton(
                   onPressed: onSaveDraft,
                   child: Text(
-                    'SAVE DRAFT',
+                    context.tr('SAVE DRAFT'),
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: CramaColors.onSurfaceVariant,
-                      letterSpacing: 1.5,
+                      letterSpacing: context.isIndicLocale ? 0 : 1.5,
                     ),
                   ),
                 )

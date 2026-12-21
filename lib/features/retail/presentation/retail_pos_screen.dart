@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/data/business_models.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/finance_models.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../core/theme/crama_colors.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/editorial.dart';
@@ -145,12 +146,12 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Retail POS & Returns'),
+        title: Text(context.tr('Retail POS & Returns')),
         actions: [
           TextButton.icon(
             onPressed: () => context.go('/inventory?tab=skus'),
             icon: const Icon(Icons.inventory_2_outlined, size: 18),
-            label: const Text('Manage SKUs'),
+            label: Text(context.tr('Manage SKUs')),
           ),
         ],
       ),
@@ -162,11 +163,12 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const EditorialHeader(
-                  eyebrow: 'Ready-to-wear counter',
-                  title: 'Quick-sale POS, receipts & exchanges.',
-                  subtitle:
-                      'Scan or pick ready-made garments by size and color, print receipts, and process returns or exchanges.',
+                EditorialHeader(
+                  eyebrow: context.tr('Ready-to-wear counter'),
+                  title: context.tr('Quick-sale POS, receipts & exchanges.'),
+                  subtitle: context.tr(
+                    'Scan or pick ready-made garments by size and color, print receipts, and process returns or exchanges.',
+                  ),
                 ),
                 const SizedBox(height: 20),
                 Wrap(
@@ -174,13 +176,15 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                   runSpacing: 12,
                   children: [
                     ChoiceChip(
-                      label: const Text('POS Checkout'),
+                      label: Text(context.tr('POS Checkout')),
                       selected: _tab == 0,
                       onSelected: (_) => setState(() => _tab = 0),
                     ),
                     ChoiceChip(
                       label: Text(
-                        'Sales & Returns (${repo.records('retail_sales').length})',
+                        context.tr('Sales & Returns ({count})', {
+                          'count': '${repo.records('retail_sales').length}',
+                        }),
                       ),
                       selected: _tab == 1,
                       onSelected: (_) => setState(() => _tab = 1),
@@ -231,7 +235,9 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Sale completed · ${_lastReceipt!['receiptNumber']}',
+                          context.tr('Sale completed · {number}', {
+                            'number': _lastReceipt!['receiptNumber'],
+                          }),
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         Text(
@@ -247,7 +253,7 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                       _lastReceipt!,
                     ),
                     icon: const Icon(Icons.receipt_long_outlined, size: 18),
-                    label: const Text('Receipt PDF'),
+                    label: Text(context.tr('Receipt PDF')),
                   ),
                 ],
               ),
@@ -258,9 +264,11 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
           controller: _search,
           onChanged: (_) => setState(() {}),
           onSubmitted: (v) => _onBarcodeSubmit(activeSkus, v),
-          decoration: const InputDecoration(
-            labelText: 'Scan barcode / SKU or search by name, size, or color',
-            prefixIcon: Icon(Icons.qr_code_scanner_rounded),
+          decoration: InputDecoration(
+            labelText: context.tr(
+              'Scan barcode / SKU or search by name, size, or color',
+            ),
+            prefixIcon: const Icon(Icons.qr_code_scanner_rounded),
           ),
         ),
         const SizedBox(height: 12),
@@ -270,7 +278,7 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
           children: [
             for (final cat in categories)
               ChoiceChip(
-                label: Text(cat),
+                label: Text(cat == 'All' ? context.tr('All') : context.tr(cat)),
                 selected: selectedCategory == cat,
                 onSelected: (_) => setState(() => _category = cat),
               ),
@@ -278,10 +286,12 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
         ),
         const SizedBox(height: 16),
         if (filteredSkus.isEmpty)
-          const Padding(
-            padding: EdgeInsets.all(24),
+          Padding(
+            padding: const EdgeInsets.all(24),
             child: Text(
-              'No ready-to-wear SKUs match your search. Add SKUs under Inventory → Ready-to-Wear SKUs.',
+              context.tr(
+                'No ready-to-wear SKUs match your search. Add SKUs under Inventory → Ready-to-Wear SKUs.',
+              ),
             ),
           ),
         for (final sku in filteredSkus)
@@ -301,7 +311,7 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${sku['skuCode']} · Size ${sku['size']} · ${sku['color']}',
+                          '${sku['skuCode']} · ${context.tr('Size {size}', {'size': sku['size']})} · ${sku['color']}',
                           style: const TextStyle(
                             fontSize: 12,
                             color: CramaColors.onSurfaceVariant,
@@ -309,7 +319,7 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${formatMoney(sku['priceCents'] as int, currency: sku['currency'] as String? ?? repo.currency)} · ${sku['stockQty'] ?? 0} in stock',
+                          '${formatMoney(sku['priceCents'] as int, currency: sku['currency'] as String? ?? repo.currency)} · ${context.tr('{qty} in stock', {'qty': '${sku['stockQty'] ?? 0}'})}',
                         ),
                       ],
                     ),
@@ -324,8 +334,10 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                     icon: const Icon(Icons.add, size: 18),
                     label: Text(
                       (_cart[sku['id']] ?? 0) > 0
-                          ? 'In cart (${_cart[sku['id']]})'
-                          : 'Add',
+                          ? context.tr('In cart ({qty})', {
+                              'qty': '${_cart[sku['id']]}',
+                            })
+                          : context.tr('Add'),
                     ),
                   ),
                 ],
@@ -380,12 +392,17 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Current Basket', style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            context.tr('Current Basket'),
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 12),
           if (_cart.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 16),
-              child: Text('Add garments from the catalog or scan a SKU code.'),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Text(
+                context.tr('Add garments from the catalog or scan a SKU code.'),
+              ),
             ),
           for (final entry in _cart.entries)
             if (skuById[entry.key] != null) ...[
@@ -442,11 +459,11 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
           DropdownButtonFormField<String?>(
             isExpanded: true,
             initialValue: _customerId,
-            decoration: const InputDecoration(labelText: 'Customer'),
+            decoration: InputDecoration(labelText: context.tr('Customer')),
             items: [
-              const DropdownMenuItem<String?>(
+              DropdownMenuItem<String?>(
                 value: null,
-                child: Text('Walk-in customer'),
+                child: Text(context.tr('Walk-in customer')),
               ),
               for (final c in repo.customers)
                 DropdownMenuItem<String?>(value: c.id, child: Text(c.name)),
@@ -464,7 +481,9 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                     decimal: true,
                   ),
                   decoration: InputDecoration(
-                    labelText: 'Discount (${repo.currency})',
+                    labelText: context.tr('Discount ({currency})', {
+                      'currency': repo.currency,
+                    }),
                   ),
                 ),
               ),
@@ -473,13 +492,28 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                 child: DropdownButtonFormField<String>(
                   isExpanded: true,
                   initialValue: _paymentMethod,
-                  decoration: const InputDecoration(labelText: 'Payment'),
-                  items: const [
-                    DropdownMenuItem(value: 'cash', child: Text('Cash')),
-                    DropdownMenuItem(value: 'card', child: Text('Card')),
-                    DropdownMenuItem(value: 'upi', child: Text('UPI')),
-                    DropdownMenuItem(value: 'split', child: Text('Split')),
-                    DropdownMenuItem(value: 'other', child: Text('Other')),
+                  decoration: InputDecoration(labelText: context.tr('Payment')),
+                  items: [
+                    DropdownMenuItem(
+                      value: 'cash',
+                      child: Text(context.tr('Cash')),
+                    ),
+                    DropdownMenuItem(
+                      value: 'card',
+                      child: Text(context.tr('Card')),
+                    ),
+                    DropdownMenuItem(
+                      value: 'upi',
+                      child: Text(context.tr('UPI')),
+                    ),
+                    DropdownMenuItem(
+                      value: 'split',
+                      child: Text(context.tr('Split')),
+                    ),
+                    DropdownMenuItem(
+                      value: 'other',
+                      child: Text(context.tr('Other')),
+                    ),
                   ],
                   onChanged: _busy
                       ? null
@@ -492,26 +526,34 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
           TextField(
             controller: _notes,
             maxLength: 500,
-            decoration: const InputDecoration(labelText: 'Receipt note'),
+            decoration: InputDecoration(labelText: context.tr('Receipt note')),
           ),
           const SizedBox(height: 8),
           Text(
-            'Items subtotal: ${formatMoney(grossCents, currency: repo.currency)}',
+            context.tr('Items subtotal: {amount}', {
+              'amount': formatMoney(grossCents, currency: repo.currency),
+            }),
           ),
           if (taxBps > 0)
             Text(
-              'Included ${settings['taxLabel'] ?? 'Tax'} (${taxBps / 100}%): ${formatMoney(tax.taxCents, currency: repo.currency)}',
+              context.tr('Included {label} ({rate}%): {amount}', {
+                'label': settings['taxLabel'] ?? 'Tax',
+                'rate': '${taxBps / 100}',
+                'amount': formatMoney(tax.taxCents, currency: repo.currency),
+              }),
             ),
           const SizedBox(height: 6),
           Text(
-            'Total due: ${formatMoney(netTotal, currency: repo.currency)}',
+            context.tr('Total due: {amount}', {
+              'amount': formatMoney(netTotal, currency: repo.currency),
+            }),
             style: Theme.of(context).textTheme.titleLarge,
           ),
           if (_error != null)
             Padding(
               padding: const EdgeInsets.only(top: 12),
               child: Text(
-                _error!,
+                context.tr(_error!),
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ),
@@ -519,7 +561,11 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
           FilledButton.icon(
             onPressed: _busy || _cart.isEmpty ? null : () => _checkout(repo),
             icon: const Icon(Icons.point_of_sale_rounded),
-            label: Text(_busy ? 'Recording sale…' : 'Complete sale'),
+            label: Text(
+              _busy
+                  ? context.tr('Recording sale…')
+                  : context.tr('Complete sale'),
+            ),
           ),
         ],
       ),
@@ -558,16 +604,18 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
         TextField(
           controller: _salesSearch,
           onChanged: (_) => setState(() {}),
-          decoration: const InputDecoration(
-            labelText: 'Search receipts by number, customer, or payment',
-            prefixIcon: Icon(Icons.search),
+          decoration: InputDecoration(
+            labelText: context.tr(
+              'Search receipts by number, customer, or payment',
+            ),
+            prefixIcon: const Icon(Icons.search),
           ),
         ),
         const SizedBox(height: 16),
         if (sales.isEmpty)
-          const Padding(
-            padding: EdgeInsets.all(24),
-            child: Text('No POS sales recorded yet.'),
+          Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(context.tr('No POS sales recorded yet.')),
           ),
         for (final sale in sales)
           Padding(
@@ -581,7 +629,7 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   Text(
-                    '${sale['createdAt'].toString().split('T').first} · ${sale['paymentMethod'].toString().toUpperCase()} · Status: ${sale['status']}',
+                    '${sale['createdAt'].toString().split('T').first} · ${sale['paymentMethod'].toString().toUpperCase()} · ${context.tr('Status')}: ${context.tr('${sale['status']}')}',
                   ),
                   const SizedBox(height: 8),
                   for (final item in (sale['items'] as List? ?? []))
@@ -590,8 +638,8 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                     ),
                   const SizedBox(height: 8),
                   Text(
-                    'Total: ${formatMoney(sale['totalCents'] as int, currency: sale['currency'] as String)}'
-                    '${(sale['returnedCents'] as int? ?? 0) > 0 ? ' · Returned: ${formatMoney(sale['returnedCents'] as int, currency: sale['currency'] as String)}' : ''}',
+                    '${context.tr('Total')}: ${formatMoney(sale['totalCents'] as int, currency: sale['currency'] as String)}'
+                    '${(sale['returnedCents'] as int? ?? 0) > 0 ? ' · ${context.tr('Returned')}: ${formatMoney(sale['returnedCents'] as int, currency: sale['currency'] as String)}' : ''}',
                   ),
                   const SizedBox(height: 8),
                   Wrap(
@@ -601,7 +649,7 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                         onPressed: () =>
                             openFinancialDocument(context, 'receipt', sale),
                         icon: const Icon(Icons.receipt_long_outlined, size: 18),
-                        label: const Text('Receipt PDF'),
+                        label: Text(context.tr('Receipt PDF')),
                       ),
                       if (sale['status'] != 'returned')
                         FilledButton.tonalIcon(
@@ -614,7 +662,7 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                             ),
                           ),
                           icon: const Icon(Icons.swap_horiz_rounded, size: 18),
-                          label: const Text('Return / Exchange'),
+                          label: Text(context.tr('Return / Exchange')),
                         ),
                     ],
                   ),
@@ -624,7 +672,7 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
           ),
         if (returns.isNotEmpty) ...[
           const SizedBox(height: 16),
-          const EditorialSectionTitle('Recorded Returns & Exchanges'),
+          EditorialSectionTitle(context.tr('Recorded Returns & Exchanges')),
           for (final ret in returns)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -633,13 +681,13 @@ class _RetailPosScreenState extends State<RetailPosScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${ret['kind'].toString().toUpperCase()} · ${ret['receiptNumber']}',
+                      '${context.tr('${ret['kind']}').toUpperCase()} · ${ret['receiptNumber']}',
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
-                    Text('Reason: ${ret['reason']}'),
+                    Text('${context.tr('Reason')}: ${ret['reason']}'),
                     Text(
-                      'Returned value: ${formatMoney(ret['returnedTotalCents'] as int, currency: ret['currency'] as String)}'
-                      '${ret['kind'] == 'exchange' ? ' · Replacement: ${formatMoney(ret['replacementTotalCents'] as int, currency: ret['currency'] as String)} · Net delta: ${formatMoney(ret['netDeltaCents'] as int, currency: ret['currency'] as String)}' : ''}',
+                      '${context.tr('Returned value: {amount}', {'amount': formatMoney(ret['returnedTotalCents'] as int, currency: ret['currency'] as String)})}'
+                      '${ret['kind'] == 'exchange' ? ' · ${context.tr('Replacement: {amount}', {'amount': formatMoney(ret['replacementTotalCents'] as int, currency: ret['currency'] as String)})} · ${context.tr('Net delta: {amount}', {'amount': formatMoney(ret['netDeltaCents'] as int, currency: ret['currency'] as String)})}' : ''}',
                     ),
                   ],
                 ),
@@ -768,7 +816,9 @@ class _ReturnExchangeDialogState extends State<_ReturnExchangeDialog> {
       widget.sale['returnedQtyBySku'] as Map? ?? {},
     );
     return AlertDialog(
-      title: Text('Return / Exchange · ${widget.sale['receiptNumber']}'),
+      title: Text(
+        '${context.tr('Return / Exchange')} · ${widget.sale['receiptNumber']}',
+      ),
       content: SizedBox(
         width: 500,
         child: SingleChildScrollView(
@@ -780,12 +830,12 @@ class _ReturnExchangeDialogState extends State<_ReturnExchangeDialog> {
                 spacing: 8,
                 children: [
                   ChoiceChip(
-                    label: const Text('Return (Refund)'),
+                    label: Text(context.tr('Return (Refund)')),
                     selected: _kind == 'return',
                     onSelected: (_) => setState(() => _kind = 'return'),
                   ),
                   ChoiceChip(
-                    label: const Text('Exchange'),
+                    label: Text(context.tr('Exchange')),
                     selected: _kind == 'exchange',
                     onSelected: (_) => setState(() => _kind = 'exchange'),
                   ),
@@ -807,7 +857,7 @@ class _ReturnExchangeDialogState extends State<_ReturnExchangeDialog> {
                           children: [
                             Expanded(
                               child: Text(
-                                '${it['name']} (${it['size']}) · max $remaining',
+                                '${it['name']} (${it['size']}) · ${context.tr('max {qty}', {'qty': '$remaining'})}',
                               ),
                             ),
                             IconButton(
@@ -832,7 +882,7 @@ class _ReturnExchangeDialogState extends State<_ReturnExchangeDialog> {
                         CheckboxListTile(
                           contentPadding: EdgeInsets.zero,
                           dense: true,
-                          title: const Text('Restock to inventory'),
+                          title: Text(context.tr('Restock to inventory')),
                           value: _restock[skuId] ?? true,
                           onChanged: (v) =>
                               setState(() => _restock[skuId] = v ?? true),
@@ -847,8 +897,8 @@ class _ReturnExchangeDialogState extends State<_ReturnExchangeDialog> {
                 DropdownButtonFormField<String>(
                   isExpanded: true,
                   initialValue: _replacementSkuId,
-                  decoration: const InputDecoration(
-                    labelText: 'Replacement SKU',
+                  decoration: InputDecoration(
+                    labelText: context.tr('Replacement SKU'),
                   ),
                   items: [
                     for (final sku in widget.activeSkus.where(
@@ -866,7 +916,7 @@ class _ReturnExchangeDialogState extends State<_ReturnExchangeDialog> {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    const Expanded(child: Text('Replacement quantity')),
+                    Expanded(child: Text(context.tr('Replacement quantity'))),
                     IconButton(
                       onPressed: _replacementQty <= 1
                           ? null
@@ -885,14 +935,26 @@ class _ReturnExchangeDialogState extends State<_ReturnExchangeDialog> {
               DropdownButtonFormField<String>(
                 isExpanded: true,
                 initialValue: _paymentMethod,
-                decoration: const InputDecoration(
-                  labelText: 'Settlement / refund method',
+                decoration: InputDecoration(
+                  labelText: context.tr('Settlement / refund method'),
                 ),
-                items: const [
-                  DropdownMenuItem(value: 'cash', child: Text('Cash')),
-                  DropdownMenuItem(value: 'card', child: Text('Card')),
-                  DropdownMenuItem(value: 'upi', child: Text('UPI')),
-                  DropdownMenuItem(value: 'other', child: Text('Other')),
+                items: [
+                  DropdownMenuItem(
+                    value: 'cash',
+                    child: Text(context.tr('Cash')),
+                  ),
+                  DropdownMenuItem(
+                    value: 'card',
+                    child: Text(context.tr('Card')),
+                  ),
+                  DropdownMenuItem(
+                    value: 'upi',
+                    child: Text(context.tr('UPI')),
+                  ),
+                  DropdownMenuItem(
+                    value: 'other',
+                    child: Text(context.tr('Other')),
+                  ),
                 ],
                 onChanged: (v) => setState(() => _paymentMethod = v ?? 'cash'),
               ),
@@ -900,13 +962,13 @@ class _ReturnExchangeDialogState extends State<_ReturnExchangeDialog> {
               TextField(
                 controller: _reason,
                 maxLength: 500,
-                decoration: const InputDecoration(labelText: 'Reason'),
+                decoration: InputDecoration(labelText: context.tr('Reason')),
               ),
               if (_error != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    _error!,
+                    context.tr(_error!),
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
@@ -919,11 +981,17 @@ class _ReturnExchangeDialogState extends State<_ReturnExchangeDialog> {
       actions: [
         TextButton(
           onPressed: _busy ? null : () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.tr('Cancel')),
         ),
         FilledButton(
           onPressed: _busy ? null : _submit,
-          child: Text(_busy ? 'Saving…' : 'Confirm $_kind'),
+          child: Text(
+            _busy
+                ? context.tr('Saving…')
+                : _kind == 'exchange'
+                ? context.tr('Confirm exchange')
+                : context.tr('Confirm return'),
+          ),
         ),
       ],
     );

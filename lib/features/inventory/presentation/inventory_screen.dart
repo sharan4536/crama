@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/data/business_models.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/operations_models.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/editorial.dart';
 import '../../../shared/widgets/operation_form.dart';
@@ -98,11 +99,12 @@ class _InventoryScreenState extends State<InventoryScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const EditorialHeader(
-            eyebrow: 'The material & retail library',
-            title: 'The fabric of your studio.',
-            subtitle:
-                'Track bespoke materials, suppliers, and ready-to-wear retail SKUs.',
+          EditorialHeader(
+            eyebrow: context.tr('The material & retail library'),
+            title: context.tr('The fabric of your studio.'),
+            subtitle: context.tr(
+              'Track bespoke materials, suppliers, and ready-to-wear retail SKUs.',
+            ),
           ),
           const SizedBox(height: 24),
           Wrap(
@@ -110,28 +112,28 @@ class _InventoryScreenState extends State<InventoryScreen> {
             runSpacing: 12,
             children: [
               ChoiceChip(
-                label: const Text('Materials'),
+                label: Text(context.tr('Materials')),
                 selected: _tab == 'materials',
                 onSelected: (_) => setState(() => _tab = 'materials'),
               ),
               ChoiceChip(
-                label: const Text('Ready-to-Wear SKUs'),
+                label: Text(context.tr('Ready-to-Wear SKUs')),
                 selected: _tab == 'skus',
                 onSelected: (_) => setState(() => _tab = 'skus'),
               ),
               ChoiceChip(
-                label: const Text('Suppliers'),
+                label: Text(context.tr('Suppliers')),
                 selected: _tab == 'suppliers',
                 onSelected: (_) => setState(() => _tab = 'suppliers'),
               ),
               FilterChip(
-                label: const Text('Archived'),
+                label: Text(context.tr('Archived')),
                 selected: _archived,
                 onSelected: (v) => setState(() => _archived = v),
               ),
               if (_tab != 'suppliers')
                 FilterChip(
-                  label: const Text('Low stock'),
+                  label: Text(context.tr('Low stock')),
                   selected: _lowOnly,
                   onSelected: (v) => setState(() => _lowOnly = v),
                 ),
@@ -145,10 +147,10 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   icon: const Icon(Icons.add),
                   label: Text(
                     _tab == 'suppliers'
-                        ? 'New supplier'
+                        ? context.tr('New supplier')
                         : _tab == 'skus'
-                        ? 'New SKU'
-                        : 'New material',
+                        ? context.tr('New SKU')
+                        : context.tr('New material'),
                   ),
                 ),
             ],
@@ -159,8 +161,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
               labelText: _tab == 'skus'
-                  ? 'Search SKUs by name, barcode, size, or color'
-                  : 'Search materials or suppliers',
+                  ? context.tr('Search SKUs by name, barcode, size, or color')
+                  : context.tr('Search materials or suppliers'),
               prefixIcon: const Icon(Icons.search),
             ),
           ),
@@ -174,8 +176,12 @@ class _InventoryScreenState extends State<InventoryScreen> {
               padding: const EdgeInsets.all(28),
               child: Text(
                 _tab == 'skus'
-                    ? 'No matching ready-to-wear SKUs. Add a SKU to start selling on POS.'
-                    : 'No matching records. Add a material or supplier to begin.',
+                    ? context.tr(
+                        'No matching ready-to-wear SKUs. Add a SKU to start selling on POS.',
+                      )
+                    : context.tr(
+                        'No matching records. Add a material or supplier to begin.',
+                      ),
               ),
             ),
           if (_tab == 'skus')
@@ -193,8 +199,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
                       Text(
                         [
                           sku['skuCode'],
-                          sku['category'],
-                          'Size ${sku['size']}',
+                          context.tr('${sku['category']}'),
+                          context.tr('Size {size}', {'size': sku['size']}),
                           sku['color'],
                           if ((sku['brand'] ?? '').toString().isNotEmpty)
                             sku['brand'],
@@ -205,22 +211,44 @@ class _InventoryScreenState extends State<InventoryScreen> {
                         spacing: 20,
                         runSpacing: 8,
                         children: [
-                          Text('In stock: ${sku['stockQty'] ?? 0} pcs'),
                           Text(
-                            'Retail: ${formatMoney(sku['priceCents'] as int, currency: sku['currency'] as String? ?? repo.currency)}',
+                            context.tr('In stock: {qty} pcs', {
+                              'qty': '${sku['stockQty'] ?? 0}',
+                            }),
                           ),
                           Text(
-                            'Cost: ${formatMoney(sku['costCents'] as int? ?? 0, currency: sku['currency'] as String? ?? repo.currency)}',
+                            context.tr('Retail: {amount}', {
+                              'amount': formatMoney(
+                                sku['priceCents'] as int,
+                                currency:
+                                    sku['currency'] as String? ?? repo.currency,
+                              ),
+                            }),
                           ),
-                          Text('Reorder at: ${sku['minStockQty'] ?? 0} pcs'),
+                          Text(
+                            context.tr('Cost: {amount}', {
+                              'amount': formatMoney(
+                                sku['costCents'] as int? ?? 0,
+                                currency:
+                                    sku['currency'] as String? ?? repo.currency,
+                              ),
+                            }),
+                          ),
+                          Text(
+                            context.tr('Reorder at: {qty} pcs', {
+                              'qty': '${sku['minStockQty'] ?? 0}',
+                            }),
+                          ),
                         ],
                       ),
                       if ((sku['stockQty'] as int? ?? 0) <=
                               (sku['minStockQty'] as int? ?? 0) &&
                           sku['archived'] != true)
-                        const Padding(
-                          padding: EdgeInsets.only(top: 8),
-                          child: Text('Low stock · consider replenishing'),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            context.tr('Low stock · consider replenishing'),
+                          ),
                         ),
                       Wrap(
                         spacing: 8,
@@ -229,12 +257,12 @@ class _InventoryScreenState extends State<InventoryScreen> {
                             TextButton(
                               onPressed: () =>
                                   _skuAdjustForm(context, repo, sku),
-                              child: const Text('Adjust stock'),
+                              child: Text(context.tr('Adjust stock')),
                             ),
                           if (repo.canManageStock)
                             TextButton(
                               onPressed: () => _skuForm(context, repo, sku),
-                              child: const Text('Edit SKU'),
+                              child: Text(context.tr('Edit SKU')),
                             ),
                         ],
                       ),
@@ -261,7 +289,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                         TextButton(
                           onPressed: () =>
                               _supplierForm(context, repo, supplier),
-                          child: const Text('Edit supplier'),
+                          child: Text(context.tr('Edit supplier')),
                         ),
                     ],
                   ),
@@ -295,23 +323,42 @@ class _InventoryScreenState extends State<InventoryScreen> {
                         runSpacing: 8,
                         children: [
                           Text(
-                            'On hand: ${formatQuantity(material.quantityMilli)} ${material.unit}',
+                            context.tr('On hand: {qty} {unit}', {
+                              'qty': formatQuantity(material.quantityMilli),
+                              'unit': material.unit,
+                            }),
                           ),
                           Text(
-                            'Reserved: ${formatQuantity(material.reservedMilli)} ${material.unit}',
+                            context.tr('Reserved: {qty} {unit}', {
+                              'qty': formatQuantity(material.reservedMilli),
+                              'unit': material.unit,
+                            }),
                           ),
                           Text(
-                            'Available: ${formatQuantity(material.availableMilli)} ${material.unit}',
+                            context.tr('Available: {qty} {unit}', {
+                              'qty': formatQuantity(material.availableMilli),
+                              'unit': material.unit,
+                            }),
                           ),
                         ],
                       ),
                       Text(
-                        'Unit cost: ${formatMoney(material.costCents, currency: material.currency)} · Reorder at ${formatQuantity(material.minimumMilli)} ${material.unit}',
+                        context
+                            .tr('Unit cost: {cost} · Reorder at {min} {unit}', {
+                              'cost': formatMoney(
+                                material.costCents,
+                                currency: material.currency,
+                              ),
+                              'min': formatQuantity(material.minimumMilli),
+                              'unit': material.unit,
+                            }),
                       ),
                       if (material.lowStock && !material.archived)
-                        const Padding(
-                          padding: EdgeInsets.only(top: 8),
-                          child: Text('Low stock · consider replenishing'),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            context.tr('Low stock · consider replenishing'),
+                          ),
                         ),
                       Wrap(
                         spacing: 8,
@@ -320,7 +367,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                             TextButton(
                               onPressed: () =>
                                   _stockForm(context, repo, material),
-                              child: const Text('Record movement'),
+                              child: Text(context.tr('Record movement')),
                             ),
                           TextButton(
                             onPressed: () => showDialog<void>(
@@ -330,7 +377,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                 material: material,
                               ),
                             ),
-                            child: const Text('Stock history'),
+                            child: Text(context.tr('Stock history')),
                           ),
                           if (material.reservedMilli > 0)
                             TextButton(
@@ -341,13 +388,13 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                   material: material,
                                 ),
                               ),
-                              child: const Text('View reservations'),
+                              child: Text(context.tr('View reservations')),
                             ),
                           if (repo.canManageStock)
                             TextButton(
                               onPressed: () =>
                                   _materialForm(context, repo, material),
-                              child: const Text('Edit material'),
+                              child: Text(context.tr('Edit material')),
                             ),
                         ],
                       ),
@@ -476,7 +523,9 @@ Future<void> _materialForm(
       ),
       OperationField(
         'cost',
-        'Unit cost (${old?.currency ?? repo.currency})',
+        context.tr('Unit cost ({currency})', {
+          'currency': old?.currency ?? repo.currency,
+        }),
         value: ((old?.costCents ?? 0) / 100).toStringAsFixed(2),
         validate: (v) => parseMoney(v) == null
             ? 'Enter a valid amount with up to two decimals.'
@@ -514,10 +563,12 @@ Future<void> _stockForm(
   final requestId = newRequestId();
   await showOperationForm(
     context,
-    title: 'Stock · ${material.name}',
+    title: context.tr('Stock · {name}', {'name': material.name}),
     button: 'Record movement',
-    help:
-        'Available: ${formatQuantity(material.availableMilli)} ${material.unit}. Reserve for an order before using reserved stock. Release unused reservations when closing an order. Check stock history before repeating a movement after a connection error.',
+    help: context.tr(
+      'Available: {qty} {unit}. Reserve for an order before using reserved stock. Release unused reservations when closing an order. Check stock history before repeating a movement after a connection error.',
+      {'qty': formatQuantity(material.availableMilli), 'unit': material.unit},
+    ),
     fields: [
       const OperationField(
         'kind',
@@ -533,7 +584,7 @@ Future<void> _stockForm(
       ),
       OperationField(
         'quantity',
-        'Quantity (${material.unit})',
+        context.tr('Quantity ({unit})', {'unit': material.unit}),
         required: true,
         validate: (v) => parseQuantity(v) == null || parseQuantity(v) == 0
             ? 'Enter a quantity greater than zero, up to three decimals.'
@@ -615,7 +666,9 @@ class _StockHistoryState extends State<_StockHistory> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text('${widget.material.name} · Stock history'),
+    title: Text(
+      context.tr('{name} · Stock history', {'name': widget.material.name}),
+    ),
     content: SizedBox(
       width: 560,
       child: SingleChildScrollView(
@@ -630,7 +683,7 @@ class _StockHistoryState extends State<_StockHistory> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${m.kind} · ${formatQuantity(m.quantityMilli)} ${widget.material.unit}',
+                      '${context.tr(m.kind)} · ${formatQuantity(m.quantityMilli)} ${widget.material.unit}',
                     ),
                     Text(
                       '${m.createdAt.replaceFirst('T', ' ').split('.').first} ${m.orderId ?? ''}',
@@ -640,14 +693,16 @@ class _StockHistoryState extends State<_StockHistory> {
                 ),
               ),
             if (_loaded && _rows.isEmpty)
-              const Text('No stock movements recorded.'),
-            if (_error != null) Text(_error!),
+              Text(context.tr('No stock movements recorded.')),
+            if (_error != null) Text(context.tr(_error!)),
             if (_busy) const Center(child: CircularProgressIndicator()),
             if (!_busy && (_error != null || _cursor != null))
               TextButton(
                 onPressed: _load,
                 child: Text(
-                  _error != null ? 'Try again' : 'Load older movements',
+                  _error != null
+                      ? context.tr('Try again')
+                      : context.tr('Load older movements'),
                 ),
               ),
           ],
@@ -657,7 +712,7 @@ class _StockHistoryState extends State<_StockHistory> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Close'),
+        child: Text(context.tr('Close')),
       ),
     ],
   );
@@ -707,7 +762,9 @@ class _ReservationsState extends State<_Reservations> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text('${widget.material.name} · Reservations'),
+    title: Text(
+      context.tr('{name} · Reservations', {'name': widget.material.name}),
+    ),
     content: SizedBox(
       width: 460,
       child: SingleChildScrollView(
@@ -719,17 +776,21 @@ class _ReservationsState extends State<_Reservations> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 16),
                 child: Text(
-                  '${row.orderId} · ${formatQuantity(row.quantityMilli)} ${widget.material.unit}\n${widget.repository.order(row.orderId)?.stage.label ?? ''}',
+                  '${row.orderId} · ${formatQuantity(row.quantityMilli)} ${widget.material.unit}\n${context.tr(widget.repository.order(row.orderId)?.stage.label ?? '')}',
                 ),
               ),
             if (!_busy && _rows.isEmpty && _error == null)
-              const Text('No order reservations.'),
-            if (_error != null) Text(_error!),
+              Text(context.tr('No order reservations.')),
+            if (_error != null) Text(context.tr(_error!)),
             if (_busy) const Center(child: CircularProgressIndicator()),
             if (!_busy && (_cursor != null || _error != null))
               TextButton(
                 onPressed: _load,
-                child: Text(_error == null ? 'Load more' : 'Try again'),
+                child: Text(
+                  _error == null
+                      ? context.tr('Load more')
+                      : context.tr('Try again'),
+                ),
               ),
           ],
         ),
@@ -738,7 +799,7 @@ class _ReservationsState extends State<_Reservations> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Close'),
+        child: Text(context.tr('Close')),
       ),
     ],
   );
@@ -910,10 +971,17 @@ Future<void> _skuAdjustForm(
   final requestId = newRequestId();
   return showOperationForm(
     context,
-    title: 'Adjust stock · ${sku['name']}',
+    title: context.tr('Adjust stock · {name}', {'name': sku['name']}),
     button: 'Apply adjustment',
-    help:
-        'Current on-hand stock: ${sku['stockQty'] ?? 0} pcs (${sku['skuCode']} · ${sku['size']} · ${sku['color']}). Use positive numbers to add stock or negative numbers to deduct.',
+    help: context.tr(
+      'Current on-hand stock: {qty} pcs ({code} · {size} · {color}). Use positive numbers to add stock or negative numbers to deduct.',
+      {
+        'qty': '${sku['stockQty'] ?? 0}',
+        'code': sku['skuCode'],
+        'size': sku['size'],
+        'color': sku['color'],
+      },
+    ),
     fields: [
       OperationField(
         'delta',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/l10n/crama_l10n.dart';
 import '../../core/theme/crama_colors.dart';
 import '../../core/theme/crama_typography.dart';
 
@@ -21,10 +22,10 @@ class EditorialHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            eyebrow.toUpperCase(),
+            context.isIndicLocale ? eyebrow : eyebrow.toUpperCase(),
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: CramaColors.primary,
-              letterSpacing: 2,
+              letterSpacing: context.isIndicLocale ? 0 : 2,
             ),
           ),
           const SizedBox(height: 10),
@@ -105,7 +106,7 @@ class EditorialBadge extends StatelessWidget {
         fontSize: 10,
         fontWeight: FontWeight.w600,
         color: color,
-        letterSpacing: 0.4,
+        letterSpacing: context.isIndicLocale ? 0 : 0.4,
       ),
     ),
   );

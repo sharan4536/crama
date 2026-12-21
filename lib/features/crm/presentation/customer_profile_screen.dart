@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/data/business_models.dart';
 import '../../../core/data/business_repository.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../core/theme/crama_colors.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/editorial.dart';
@@ -34,15 +35,18 @@ class CustomerProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back to customers',
+          tooltip: context.tr('Back to customers'),
           onPressed: () =>
               context.canPop() ? context.pop() : context.go('/customers'),
           icon: const Icon(Icons.arrow_back_rounded),
         ),
-        title: const Text('Customer profile', style: TextStyle(fontSize: 14)),
+        title: Text(
+          context.tr('Customer profile'),
+          style: const TextStyle(fontSize: 14),
+        ),
       ),
       body: customer == null
-          ? const Center(child: Text('Customer not found.'))
+          ? Center(child: Text(context.tr('Customer not found.')))
           : Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1000),
@@ -54,7 +58,7 @@ class CustomerProfileScreen extends StatelessWidget {
                       InitialsAvatar(customer.initials, size: 64),
                       const SizedBox(height: 20),
                       EditorialHeader(
-                        eyebrow: 'The customer edit',
+                        eyebrow: context.tr('The customer edit'),
                         title: customer.name,
                         subtitle: [
                           customer.phone,
@@ -77,14 +81,16 @@ class CustomerProfileScreen extends StatelessWidget {
                             );
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Contact details copied.'),
+                                SnackBar(
+                                  content: Text(
+                                    context.tr('Contact details copied.'),
+                                  ),
                                 ),
                               );
                             }
                           },
                           icon: const Icon(Icons.copy_outlined, size: 16),
-                          label: const Text('Copy contact details'),
+                          label: Text(context.tr('Copy contact details')),
                         ),
                         const SizedBox(height: 24),
                       ],
@@ -96,9 +102,9 @@ class CustomerProfileScreen extends StatelessWidget {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
-                                  'COMMISSIONS',
-                                  style: TextStyle(
+                                Text(
+                                  context.tr('COMMISSIONS'),
+                                  style: const TextStyle(
                                     fontSize: 10,
                                     color: CramaColors.onSurfaceVariant,
                                   ),
@@ -115,9 +121,9 @@ class CustomerProfileScreen extends StatelessWidget {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
-                                  'OUTSTANDING BALANCE',
-                                  style: TextStyle(
+                                Text(
+                                  context.tr('OUTSTANDING BALANCE'),
+                                  style: const TextStyle(
                                     fontSize: 10,
                                     color: CramaColors.onSurfaceVariant,
                                   ),
@@ -140,11 +146,13 @@ class CustomerProfileScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 28),
-                      const EditorialSectionTitle('Latest measurements'),
+                      EditorialSectionTitle(context.tr('Latest measurements')),
                       if (customer.measurements.isEmpty)
-                        const CramaCard(
+                        CramaCard(
                           child: Text(
-                            'Measurements will appear here after the first measured commission.',
+                            context.tr(
+                              'Measurements will appear here after the first measured commission.',
+                            ),
                           ),
                         )
                       else
@@ -155,9 +163,11 @@ class CustomerProfileScreen extends StatelessWidget {
                           catalog: repository.garments,
                         ),
                       const SizedBox(height: 28),
-                      const EditorialSectionTitle('Order history'),
+                      EditorialSectionTitle(context.tr('Order history')),
                       if (orders.isEmpty)
-                        const CramaCard(child: Text('No commissions yet.')),
+                        CramaCard(
+                          child: Text(context.tr('No commissions yet.')),
+                        ),
                       for (final order in orders)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 12),
@@ -188,7 +198,7 @@ class CustomerProfileScreen extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(width: 12),
-                                EditorialBadge(order.stage.label),
+                                EditorialBadge(context.tr(order.stage.label)),
                               ],
                             ),
                           ),

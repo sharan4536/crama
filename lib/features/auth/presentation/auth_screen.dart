@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/firebase_auth_api.dart';
+import '../../../core/l10n/crama_l10n.dart';
+import '../../../core/l10n/locale_controller.dart';
 import '../../../core/theme/crama_colors.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/editorial.dart';
@@ -98,6 +100,19 @@ class _AuthScreenState extends State<AuthScreen> {
             constraints: const BoxConstraints(maxWidth: 500),
             child: Column(
               children: [
+                if (CramaLocale.maybeOf(context) != null)
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton.icon(
+                      onPressed: () => showLanguageSelector(context),
+                      icon: const Icon(Icons.language_rounded, size: 18),
+                      label: Text(
+                        CramaLocale.maybeOf(
+                          context,
+                        )!.currentLanguage.nativeName,
+                      ),
+                    ),
+                  ),
                 const SizedBox(
                   width: 110,
                   height: 160,
@@ -112,28 +127,32 @@ class _AuthScreenState extends State<AuthScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         EditorialHeader(
-                          eyebrow: 'A place for your craft',
+                          eyebrow: context.tr('A place for your craft'),
                           title: _createAccount
-                              ? 'Make room for your craft.'
-                              : 'Welcome to your studio.',
+                              ? context.tr('Make room for your craft.')
+                              : context.tr('Welcome to your studio.'),
                           subtitle: _createAccount
-                              ? 'Create an account to open a shared workspace.'
-                              : 'Sign in to access your studio across devices.',
+                              ? context.tr(
+                                  'Create an account to open a shared workspace.',
+                                )
+                              : context.tr(
+                                  'Sign in to access your studio across devices.',
+                                ),
                         ),
                         const SizedBox(height: 28),
                         TextFormField(
                           controller: _email,
                           keyboardType: TextInputType.emailAddress,
                           autofillHints: const [AutofillHints.email],
-                          decoration: const InputDecoration(
-                            labelText: 'Email address',
+                          decoration: InputDecoration(
+                            labelText: context.tr('Email address'),
                           ),
                           validator: (value) =>
                               RegExp(
                                 r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
                               ).hasMatch(value?.trim() ?? '')
                               ? null
-                              : 'Enter a valid email address.',
+                              : context.tr('Enter a valid email address.'),
                         ),
                         const SizedBox(height: 20),
                         TextFormField(
@@ -144,12 +163,12 @@ class _AuthScreenState extends State<AuthScreen> {
                                 ? AutofillHints.newPassword
                                 : AutofillHints.password,
                           ],
-                          decoration: const InputDecoration(
-                            labelText: 'Password',
+                          decoration: InputDecoration(
+                            labelText: context.tr('Password'),
                           ),
                           onFieldSubmitted: (_) => _busy ? null : _submit(),
                           validator: (value) => (value?.length ?? 0) < 6
-                              ? 'Use at least six characters.'
+                              ? context.tr('Use at least six characters.')
                               : null,
                         ),
                         Align(
@@ -160,8 +179,10 @@ class _AuthScreenState extends State<AuthScreen> {
                                 : () => _submit(reset: true),
                             child: Text(
                               _resetSeconds > 0
-                                  ? 'Resend in ${_resetSeconds}s'
-                                  : 'Forgot password?',
+                                  ? context.tr('Resend in {seconds}s', {
+                                      'seconds': '$_resetSeconds',
+                                    })
+                                  : context.tr('Forgot password?'),
                               style: const TextStyle(fontSize: 12),
                             ),
                           ),
@@ -181,16 +202,16 @@ class _AuthScreenState extends State<AuthScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Row(
+                                  Row(
                                     children: [
-                                      Icon(
+                                      const Icon(
                                         Icons.mark_email_read_outlined,
                                         size: 20,
                                       ),
-                                      SizedBox(width: 8),
+                                      const SizedBox(width: 8),
                                       Text(
-                                        'Reset email sent',
-                                        style: TextStyle(
+                                        context.tr('Reset email sent'),
+                                        style: const TextStyle(
                                           fontWeight: FontWeight.w600,
                                         ),
                                       ),
@@ -198,7 +219,7 @@ class _AuthScreenState extends State<AuthScreen> {
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
-                                    _resetMessage!,
+                                    context.tr(_resetMessage!),
                                     style: const TextStyle(fontSize: 13),
                                   ),
                                 ],
@@ -209,7 +230,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             child: Text(
-                              _error!,
+                              context.tr(_error!),
                               style: const TextStyle(
                                 fontSize: 12,
                                 color: CramaColors.primary,
@@ -220,10 +241,10 @@ class _AuthScreenState extends State<AuthScreen> {
                           onPressed: _busy ? null : _submit,
                           child: Text(
                             _busy
-                                ? 'Connecting…'
+                                ? context.tr('Connecting…')
                                 : _createAccount
-                                ? 'Create account'
-                                : 'Enter your studio',
+                                ? context.tr('Create account')
+                                : context.tr('Enter your studio'),
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -236,8 +257,8 @@ class _AuthScreenState extends State<AuthScreen> {
                                 }),
                           child: Text(
                             _createAccount
-                                ? 'Already have an account? Sign in'
-                                : 'New here? Create an account',
+                                ? context.tr('Already have an account? Sign in')
+                                : context.tr('New here? Create an account'),
                             style: const TextStyle(fontSize: 12),
                           ),
                         ),

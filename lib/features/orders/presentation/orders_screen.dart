@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/data/business_models.dart';
 import '../../../core/data/business_repository.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../core/theme/crama_colors.dart';
 import '../../../shared/widgets/crama_order_card.dart';
 import '../../../shared/widgets/crama_button.dart';
@@ -36,12 +37,13 @@ class _OrdersScreenState extends State<OrdersScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             EditorialHeader(
-              eyebrow: 'The workroom',
-              title: 'Orders, in the making.',
-              subtitle:
-                  'Every commission, from first fitting to final delivery.',
+              eyebrow: context.tr('The workroom'),
+              title: context.tr('Orders, in the making.'),
+              subtitle: context.tr(
+                'Every commission, from first fitting to final delivery.',
+              ),
               action: CramaButton(
-                label: 'New order',
+                label: context.tr('New order'),
                 icon: Icons.add_rounded,
                 onPressed: () => context.push('/orders/new'),
               ),
@@ -50,9 +52,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
             TextField(
               key: const Key('orders-search'),
               onChanged: (value) => setState(() => _query = value),
-              decoration: const InputDecoration(
-                hintText: 'Search orders, clients, or items...',
-                prefixIcon: Icon(Icons.search_rounded),
+              decoration: InputDecoration(
+                hintText: context.tr('Search orders, clients, or items...'),
+                prefixIcon: const Icon(Icons.search_rounded),
               ),
             ),
             const SizedBox(height: 16),
@@ -61,13 +63,13 @@ class _OrdersScreenState extends State<OrdersScreen> {
               runSpacing: 8,
               children: [
                 ChoiceChip(
-                  label: const Text('All orders'),
+                  label: Text(context.tr('All orders')),
                   selected: _filter == null,
                   onSelected: (_) => setState(() => _filter = null),
                 ),
                 for (final stage in OrderStage.values)
                   ChoiceChip(
-                    label: Text(stage.label),
+                    label: Text(context.tr(stage.label)),
                     selected: _filter == stage,
                     onSelected: (_) => setState(() => _filter = stage),
                   ),
@@ -75,7 +77,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
             ),
             const SizedBox(height: 28),
             if (repository.drafts.isNotEmpty) ...[
-              const EditorialSectionTitle('Saved drafts'),
+              EditorialSectionTitle(context.tr('Saved drafts')),
               for (final draft in repository.drafts)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
@@ -96,13 +98,15 @@ class _OrdersScreenState extends State<OrdersScreen> {
                                 repository
                                         .customer(draft.customerId ?? '')
                                         ?.name ??
-                                    'New commission',
+                                    context.tr('New commission'),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                               Text(
-                                'Draft · Step ${draft.step + 1} of 4',
+                                context.tr('Draft · Step {step} of 4', {
+                                  'step': '${draft.step + 1}',
+                                }),
                                 style: const TextStyle(
                                   fontSize: 11,
                                   color: CramaColors.onSurfaceVariant,
@@ -115,10 +119,10 @@ class _OrdersScreenState extends State<OrdersScreen> {
                           onPressed: () => context.push(
                             '/orders/new?draft=${Uri.encodeQueryComponent(draft.id)}',
                           ),
-                          child: const Text('Resume'),
+                          child: Text(context.tr('Resume')),
                         ),
                         IconButton(
-                          tooltip: 'Delete draft',
+                          tooltip: context.tr('Delete draft'),
                           onPressed: () => _deleteDraft(repository, draft.id),
                           icon: const Icon(
                             Icons.delete_outline_rounded,
@@ -132,9 +136,13 @@ class _OrdersScreenState extends State<OrdersScreen> {
               const SizedBox(height: 20),
             ],
             EditorialSectionTitle(
-              'Current commissions',
+              context.tr('Current commissions'),
               trailing: EditorialBadge(
-                '${orders.length} ${orders.length == 1 ? 'order' : 'orders'}',
+                orders.length == 1
+                    ? context.tr('{count} order', {'count': '${orders.length}'})
+                    : context.tr('{count} orders', {
+                        'count': '${orders.length}',
+                      }),
                 color: CramaColors.onSurfaceVariant,
               ),
             ),
@@ -144,11 +152,15 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'No orders found.',
+                      context.tr('No orders found.'),
                       style: Theme.of(context).textTheme.displaySmall,
                     ),
                     const SizedBox(height: 10),
-                    const Text('Try another search or start a new commission.'),
+                    Text(
+                      context.tr(
+                        'Try another search or start a new commission.',
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -160,7 +172,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   currency: order.currency,
                   customerName:
                       repository.customer(order.customerId)?.name ??
-                      'Unknown customer',
+                      context.tr('Unknown customer'),
                   itemDescription: order.itemName,
                   date: formatDate(order.dueDate),
                   total: order.totalCents / 100,
@@ -170,7 +182,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                       : order.stage == OrderStage.cancelled
                       ? 0
                       : 1,
-                  progressLabel: order.stage.label,
+                  progressLabel: context.tr(order.stage.label),
                   status: switch (order.stage) {
                     OrderStage.inProgress => OrderStatus.inProgress,
                     OrderStage.ready => OrderStatus.ready,
@@ -191,16 +203,16 @@ class _OrdersScreenState extends State<OrdersScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete this draft?'),
-        content: const Text('The unfinished commission will be removed.'),
+        title: Text(context.tr('Delete this draft?')),
+        content: Text(context.tr('The unfinished commission will be removed.')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep draft'),
+            child: Text(context.tr('Keep draft')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete draft'),
+            child: Text(context.tr('Delete draft')),
           ),
         ],
       ),
@@ -211,8 +223,10 @@ class _OrdersScreenState extends State<OrdersScreen> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('The draft could not be deleted. Please try again.'),
+          SnackBar(
+            content: Text(
+              context.tr('The draft could not be deleted. Please try again.'),
+            ),
           ),
         );
       }

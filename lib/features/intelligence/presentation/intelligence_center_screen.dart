@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/business_models.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../shared/widgets/editorial.dart';
 
 class IntelligenceCenterScreen extends StatelessWidget {
@@ -18,31 +19,34 @@ class IntelligenceCenterScreen extends StatelessWidget {
         .toList();
     final low = repo.materials.where((m) => !m.archived && m.lowStock).toList();
     return Scaffold(
-      appBar: AppBar(title: const Text('Studio updates')),
+      appBar: AppBar(title: Text(context.tr('Studio updates'))),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const EditorialHeader(
-              eyebrow: 'From your saved records',
-              title: 'What needs your attention.',
-              subtitle:
-                  'Current operational updates, without generated predictions.',
+            EditorialHeader(
+              eyebrow: context.tr('From your saved records'),
+              title: context.tr('What needs your attention.'),
+              subtitle: context.tr(
+                'Current operational updates, without generated predictions.',
+              ),
             ),
             const SizedBox(height: 24),
             OutlinedButton(
               onPressed: () => context.push('/ai'),
-              child: const Text('Open Boutique Copilot'),
+              child: Text(context.tr('Open Boutique Copilot')),
             ),
             Text(
-              'Overdue active orders · ${late.length}',
+              context.tr('Overdue active orders · {count}', {
+                'count': '${late.length}',
+              }),
               style: Theme.of(context).textTheme.titleLarge,
             ),
             if (late.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(12),
-                child: Text('No overdue active orders.'),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(context.tr('No overdue active orders.')),
               ),
             for (final o in late)
               ListTile(
@@ -51,27 +55,34 @@ class IntelligenceCenterScreen extends StatelessWidget {
                   '${o.id} · ${repo.customer(o.customerId)?.name ?? ''}',
                 ),
                 subtitle: Text(
-                  'Due ${formatDate(o.dueDate)} · ${formatMoney(o.balanceCents, currency: o.currency)} outstanding',
+                  context.tr('Due {date} · {amount} outstanding', {
+                    'date': formatDate(o.dueDate),
+                    'amount': formatMoney(o.balanceCents, currency: o.currency),
+                  }),
                 ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push('/orders/${o.id}'),
               ),
             const SizedBox(height: 24),
             Text(
-              'Low-stock materials · ${low.length}',
+              context.tr('Low-stock materials · {count}', {
+                'count': '${low.length}',
+              }),
               style: Theme.of(context).textTheme.titleLarge,
             ),
             if (low.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(12),
-                child: Text('No low-stock materials.'),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(context.tr('No low-stock materials.')),
               ),
             for (final m in low)
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(m.name),
-                subtitle: const Text(
-                  'Available stock is at or below the reorder threshold.',
+                subtitle: Text(
+                  context.tr(
+                    'Available stock is at or below the reorder threshold.',
+                  ),
                 ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.go(

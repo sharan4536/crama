@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/business_models.dart';
 import '../../../core/data/finance_models.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../shared/widgets/editorial.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../finance/presentation/finance_forms.dart';
@@ -40,12 +41,14 @@ class _StaffScreenState extends State<StaffScreen> {
     final repo = StudioScope.of(context);
     if (!repo.canManageStock) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Team & payroll')),
-        body: const Center(
+        appBar: AppBar(title: Text(context.tr('Team & payroll'))),
+        body: Center(
           child: Padding(
-            padding: EdgeInsets.all(24),
+            padding: const EdgeInsets.all(24),
             child: Text(
-              'Team, attendance and payroll records are available to the studio owner and managers.',
+              context.tr(
+                'Team, attendance and payroll records are available to the studio owner and managers.',
+              ),
             ),
           ),
         ),
@@ -70,10 +73,10 @@ class _StaffScreenState extends State<StaffScreen> {
     );
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Team & payroll'),
+        title: Text(context.tr('Team & payroll')),
         actions: [
           IconButton(
-            tooltip: 'Workspace access',
+            tooltip: context.tr('Workspace access'),
             onPressed: () => context.push('/team-access'),
             icon: const Icon(Icons.manage_accounts_outlined),
           ),
@@ -84,10 +87,12 @@ class _StaffScreenState extends State<StaffScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const EditorialHeader(
-              eyebrow: 'The people behind the craft',
-              title: 'A team, in good order.',
-              subtitle: 'Employee records, attendance and reviewed payroll.',
+            EditorialHeader(
+              eyebrow: context.tr('The people behind the craft'),
+              title: context.tr('A team, in good order.'),
+              subtitle: context.tr(
+                'Employee records, attendance and reviewed payroll.',
+              ),
             ),
             const SizedBox(height: 24),
             Wrap(
@@ -100,7 +105,7 @@ class _StaffScreenState extends State<StaffScreen> {
                   'payroll': 'Payroll',
                 }.entries)
                   ChoiceChip(
-                    label: Text(e.value),
+                    label: Text(context.tr(e.value)),
                     selected: _tab == e.key,
                     onSelected: (_) => setState(() {
                       _tab = e.key;
@@ -111,10 +116,10 @@ class _StaffScreenState extends State<StaffScreen> {
                   icon: const Icon(Icons.add),
                   label: Text(
                     _tab == 'employees'
-                        ? 'New employee'
+                        ? context.tr('New employee')
                         : _tab == 'attendance'
-                        ? 'Record attendance'
-                        : 'Prepare payroll',
+                        ? context.tr('Record attendance')
+                        : context.tr('Prepare payroll'),
                   ),
                   onPressed: () => _tab == 'employees'
                       ? employeeForm(context, repo)
@@ -127,9 +132,9 @@ class _StaffScreenState extends State<StaffScreen> {
             const SizedBox(height: 20),
             TextField(
               onChanged: (v) => setState(() => _query = v),
-              decoration: const InputDecoration(
-                labelText: 'Search employees',
-                prefixIcon: Icon(Icons.search),
+              decoration: InputDecoration(
+                labelText: context.tr('Search employees'),
+                prefixIcon: const Icon(Icons.search),
               ),
             ),
             if (_tab == 'attendance')
@@ -151,9 +156,9 @@ class _StaffScreenState extends State<StaffScreen> {
               ),
             const SizedBox(height: 20),
             if (rows.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(24),
-                child: Text('No records match this view.'),
+              Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(context.tr('No records match this view.')),
               ),
             for (final r in rows.take(_limit))
               Padding(
@@ -169,14 +174,14 @@ class _StaffScreenState extends State<StaffScreen> {
                         ),
                         Text('${r['role']} · ${r['phone']}'),
                         Text(
-                          '${formatMoney(r['rateCents'], currency: r['currency'])} / ${r['payBasis'] == 'daily' ? 'working day' : 'month'}',
+                          '${formatMoney(r['rateCents'], currency: r['currency'])} / ${r['payBasis'] == 'daily' ? context.tr('working day') : context.tr('month')}',
                         ),
                         Text(
-                          'Start: ${r['startDate']}${r['archived'] == true ? ' · Archived' : ''}',
+                          '${context.tr('Start: {date}', {'date': r['startDate']})}${r['archived'] == true ? ' · ${context.tr('Archived')}' : ''}',
                         ),
                         TextButton(
                           onPressed: () => employeeForm(context, repo, r),
-                          child: const Text('Edit employee'),
+                          child: Text(context.tr('Edit employee')),
                         ),
                       ] else if (_tab == 'attendance') ...[
                         Text(
@@ -184,14 +189,14 @@ class _StaffScreenState extends State<StaffScreen> {
                                   .records('employees')
                                   .where((e) => e['id'] == r['employeeId'])
                                   .firstOrNull?['name'] ??
-                              'Employee',
+                              context.tr('Employee'),
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         Text(
-                          '${r['date']} · ${r['status']}${r['status'] == 'leave'
+                          '${r['date']} · ${context.tr('${r['status']}')}${r['status'] == 'leave'
                               ? r['paid'] == true
-                                    ? ' · paid'
-                                    : ' · unpaid'
+                                    ? ' · ${context.tr('paid')}'
+                                    : ' · ${context.tr('unpaid')}'
                               : ''}',
                         ),
                         if ((r['note'] as String? ?? '').isNotEmpty)
@@ -202,10 +207,26 @@ class _StaffScreenState extends State<StaffScreen> {
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         Text(
-                          'Net pay: ${formatMoney(r['netCents'], currency: r['currency'])} · ${r['status']}',
+                          '${context.tr('Net pay: {amount}', {'amount': formatMoney(r['netCents'], currency: r['currency'])})} · ${context.tr('${r['status']}')}',
                         ),
                         Text(
-                          'Base ${formatMoney(r['baseCents'], currency: r['currency'])} + additions ${formatMoney(r['additionsCents'], currency: r['currency'])} − deductions ${formatMoney(r['deductionsCents'], currency: r['currency'])}',
+                          context.tr(
+                            'Base {base} + additions {additions} − deductions {deductions}',
+                            {
+                              'base': formatMoney(
+                                r['baseCents'],
+                                currency: r['currency'],
+                              ),
+                              'additions': formatMoney(
+                                r['additionsCents'],
+                                currency: r['currency'],
+                              ),
+                              'deductions': formatMoney(
+                                r['deductionsCents'],
+                                currency: r['currency'],
+                              ),
+                            },
+                          ),
                         ),
                         Wrap(
                           spacing: 8,
@@ -213,13 +234,13 @@ class _StaffScreenState extends State<StaffScreen> {
                             TextButton(
                               onPressed: () =>
                                   openFinancialDocument(context, 'payslip', r),
-                              child: const Text('Payslip PDF'),
+                              child: Text(context.tr('Payslip PDF')),
                             ),
                             if (r['status'] == 'issued')
                               TextButton(
                                 onPressed: () =>
                                     markPayrollPaid(context, repo, r['id']),
-                                child: const Text('Record payment'),
+                                child: Text(context.tr('Record payment')),
                               ),
                             if (r['status'] == 'issued')
                               TextButton(
@@ -229,14 +250,22 @@ class _StaffScreenState extends State<StaffScreen> {
                                   'payroll',
                                   r['id'],
                                 ),
-                                child: const Text('Void unpaid payroll'),
+                                child: Text(context.tr('Void unpaid payroll')),
                               ),
                           ],
                         ),
                         if (r['voidReason'] != null)
-                          Text('Void reason: ${r['voidReason']}'),
+                          Text(
+                            context.tr('Void reason: {reason}', {
+                              'reason': r['voidReason'],
+                            }),
+                          ),
                         if (r['paymentReference'] != null)
-                          Text('Payment reference: ${r['paymentReference']}'),
+                          Text(
+                            context.tr('Payment reference: {ref}', {
+                              'ref': r['paymentReference'],
+                            }),
+                          ),
                       ],
                     ],
                   ),
@@ -245,7 +274,7 @@ class _StaffScreenState extends State<StaffScreen> {
             if (rows.length > _limit)
               TextButton(
                 onPressed: () => setState(() => _limit += 100),
-                child: const Text('Show more records'),
+                child: Text(context.tr('Show more records')),
               ),
           ],
         ),

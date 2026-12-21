@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/data/business_repository.dart';
 import '../../../core/data/business_models.dart';
+import '../../../core/l10n/crama_l10n.dart';
 
 class UniversalSearchScreen extends StatefulWidget {
   const UniversalSearchScreen({super.key});
@@ -26,7 +27,7 @@ class _UniversalSearchScreenState extends State<UniversalSearchScreen> {
               .take(30)) {
         results.add((
           title: c.name,
-          subtitle: 'Customer · ${c.phone}',
+          subtitle: '${context.tr('Customer')} · ${c.phone}',
           route: '/customers/profile?id=${Uri.encodeQueryComponent(c.id)}',
         ));
       }
@@ -42,7 +43,7 @@ class _UniversalSearchScreenState extends State<UniversalSearchScreen> {
         results.add((
           title: o.id,
           subtitle:
-              '${o.itemName} · ${o.stage.label} · ${formatMoney(o.totalCents, currency: o.currency)}',
+              '${o.itemName} · ${context.tr(o.stage.label)} · ${formatMoney(o.totalCents, currency: o.currency)}',
           route: '/orders/${Uri.encodeComponent(o.id)}',
         ));
       }
@@ -56,7 +57,7 @@ class _UniversalSearchScreenState extends State<UniversalSearchScreen> {
               .take(30)) {
         results.add((
           title: m.name,
-          subtitle: 'Material · ${m.sku}',
+          subtitle: '${context.tr('Material')} · ${m.sku}',
           route: '/inventory?query=${Uri.encodeQueryComponent(m.name)}',
         ));
       }
@@ -72,14 +73,14 @@ class _UniversalSearchScreenState extends State<UniversalSearchScreen> {
               .take(30)) {
         results.add((
           title: s.name,
-          subtitle: 'Supplier · ${s.phone}',
+          subtitle: '${context.tr('Supplier')} · ${s.phone}',
           route:
               '/inventory?suppliers=true&query=${Uri.encodeQueryComponent(s.name)}',
         ));
       }
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Search your studio')),
+      appBar: AppBar(title: Text(context.tr('Search your studio'))),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 850),
@@ -90,29 +91,35 @@ class _UniversalSearchScreenState extends State<UniversalSearchScreen> {
                 child: TextField(
                   autofocus: true,
                   onChanged: (v) => setState(() => _query = v),
-                  decoration: const InputDecoration(
-                    labelText: 'Search customers, orders and materials',
-                    prefixIcon: Icon(Icons.search),
+                  decoration: InputDecoration(
+                    labelText: context.tr(
+                      'Search customers, orders and materials',
+                    ),
+                    prefixIcon: const Icon(Icons.search),
                   ),
                 ),
               ),
               Expanded(
                 child: query.isEmpty
-                    ? const Center(
+                    ? Center(
                         child: Text(
-                          'Search by name, phone, email, order number or material reference.',
+                          context.tr(
+                            'Search by name, phone, email, order number or material reference.',
+                          ),
                         ),
                       )
                     : results.isEmpty
-                    ? const Center(child: Text('No matching records.'))
+                    ? Center(child: Text(context.tr('No matching records.')))
                     : ListView.builder(
                         itemCount: results.length + 1,
                         itemBuilder: (context, index) {
                           if (index == results.length) {
-                            return const Padding(
-                              padding: EdgeInsets.all(24),
+                            return Padding(
+                              padding: const EdgeInsets.all(24),
                               child: Text(
-                                'Showing up to 30 results per category. Refine your search for more.',
+                                context.tr(
+                                  'Showing up to 30 results per category. Refine your search for more.',
+                                ),
                               ),
                             );
                           }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/l10n/crama_l10n.dart';
 import '../../core/theme/crama_colors.dart';
 import '../../core/theme/crama_typography.dart';
 import 'ai_action_sheet.dart';
@@ -48,9 +49,9 @@ class CramaScaffold extends StatelessWidget {
                         vertical: 8,
                       ),
                       color: CramaColors.secondaryContainer,
-                      child: const Text(
-                        'Demo workspace · Session-only data',
-                        style: TextStyle(
+                      child: Text(
+                        context.tr('Demo workspace · Session-only data'),
+                        style: const TextStyle(
                           fontSize: 10,
                           color: CramaColors.onSecondaryContainer,
                         ),
@@ -65,7 +66,7 @@ class CramaScaffold extends StatelessWidget {
                       ),
                       color: CramaColors.tertiaryContainer,
                       child: Text(
-                        repository.syncStatus ?? 'Connecting…',
+                        context.tr(repository.syncStatus ?? 'Connecting…'),
                         style: const TextStyle(
                           fontSize: 10,
                           color: CramaColors.onTertiaryContainer,
@@ -86,12 +87,14 @@ class CramaScaffold extends StatelessWidget {
                         spacing: 12,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          const Text(
-                            'Read-only workspace · subscription required',
+                          Text(
+                            context.tr(
+                              'Read-only workspace · subscription required',
+                            ),
                           ),
                           TextButton(
                             onPressed: () => context.push('/subscription'),
-                            child: const Text('Manage subscription'),
+                            child: Text(context.tr('Manage subscription')),
                           ),
                         ],
                       ),
@@ -128,7 +131,7 @@ class CramaScaffold extends StatelessWidget {
                 _labels.length,
                 (i) => NavigationDestination(
                   icon: Icon(_icons[i], size: 21),
-                  label: _labels[i],
+                  label: context.tr(_labels[i]),
                 ),
               ),
             ),
@@ -144,12 +147,12 @@ class CramaScaffold extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(28, 28, 24, 28),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(28, 28, 24, 28),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              const Text(
                 'crama',
                 style: TextStyle(
                   fontFamily: CramaTypography.editorial,
@@ -158,27 +161,27 @@ class CramaScaffold extends StatelessWidget {
                   height: 1,
                 ),
               ),
-              SizedBox(height: 8),
+              const SizedBox(height: 8),
               Text(
-                'THE BOUTIQUE WORKSPACE',
+                context.tr('THE BOUTIQUE WORKSPACE'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 8,
-                  letterSpacing: 1.8,
+                  letterSpacing: context.isIndicLocale ? 0 : 1.8,
                   color: CramaColors.onSurfaceVariant,
                 ),
               ),
             ],
           ),
         ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(28, 4, 28, 14),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(28, 4, 28, 14),
           child: Text(
-            'YOUR STUDIO',
+            context.tr('YOUR STUDIO'),
             style: TextStyle(
               fontSize: 9,
-              letterSpacing: 1.6,
+              letterSpacing: context.isIndicLocale ? 0 : 1.6,
               color: CramaColors.outline,
             ),
           ),
@@ -215,7 +218,7 @@ class CramaScaffold extends StatelessWidget {
                           const SizedBox(width: 13),
                           Expanded(
                             child: Text(
-                              _labels[i],
+                              context.tr(_labels[i]),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -255,10 +258,10 @@ class CramaScaffold extends StatelessWidget {
                   size: 22,
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'A little more clarity.',
+                Text(
+                  context.tr('A little more clarity.'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontFamily: CramaTypography.editorial,
                     fontSize: 19,
                   ),
@@ -266,7 +269,7 @@ class CramaScaffold extends StatelessWidget {
                 const SizedBox(height: 14),
                 OutlinedButton(
                   onPressed: () => showAIActionSheet(context),
-                  child: const Text('AI'),
+                  child: Text(context.tr('AI')),
                 ),
               ],
             ),
@@ -293,8 +296,8 @@ class CramaScaffold extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Workspace',
-                      style: TextStyle(
+                      context.tr('Workspace'),
+                      style: const TextStyle(
                         fontSize: 10,
                         color: CramaColors.onSurfaceVariant,
                       ),
@@ -312,68 +315,92 @@ class CramaScaffold extends StatelessWidget {
   VoidCallback? repositorySignOut(BuildContext context) =>
       StudioScope.of(context).onSignOut;
 
-  Widget _topbar(BuildContext context, bool desktop) => Container(
-    height: 72,
-    padding: EdgeInsets.symmetric(horizontal: desktop ? 36 : 20),
-    decoration: const BoxDecoration(
-      border: Border(bottom: BorderSide(color: CramaColors.outlineVariant)),
-    ),
-    child: Row(
-      children: [
-        if (!desktop) ...[
-          const Text(
-            'crama',
-            style: TextStyle(
-              fontFamily: CramaTypography.editorial,
-              fontSize: 30,
-              letterSpacing: -1,
+  Widget _topbar(BuildContext context, bool desktop) {
+    final compactConstraints = desktop
+        ? null
+        : const BoxConstraints(minWidth: 36, minHeight: 36);
+    final compactPadding = desktop ? null : EdgeInsets.zero;
+    return Container(
+      height: 72,
+      padding: EdgeInsets.symmetric(horizontal: desktop ? 36 : 16),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: CramaColors.outlineVariant)),
+      ),
+      child: Row(
+        children: [
+          if (!desktop) ...[
+            const Text(
+              'crama',
+              style: TextStyle(
+                fontFamily: CramaTypography.editorial,
+                fontSize: 28,
+                letterSpacing: -1,
+              ),
+            ),
+            const SizedBox(width: 10),
+          ],
+          Expanded(
+            child: Text(
+              desktop
+                  ? '${context.tr('Workspace')}  /  ${context.tr(_labels[navigationShell.currentIndex])}'
+                  : context.tr(_labels[navigationShell.currentIndex]),
+              style: const TextStyle(
+                fontSize: 12,
+                color: CramaColors.onSurfaceVariant,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
-          const SizedBox(width: 16),
-        ],
-        Expanded(
-          child: Text(
-            desktop
-                ? 'Workspace  /  ${_labels[navigationShell.currentIndex]}'
-                : _labels[navigationShell.currentIndex],
-            style: const TextStyle(
-              fontSize: 12,
-              color: CramaColors.onSurfaceVariant,
-            ),
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        IconButton(
-          tooltip: 'Search the studio',
-          onPressed: () => context.push('/search'),
-          icon: const Icon(Icons.search_rounded, size: 20),
-        ),
-        IconButton(
-          tooltip: 'Intelligence center',
-          onPressed: () => context.push('/intelligence'),
-          icon: const Icon(Icons.notifications_none_rounded, size: 20),
-        ),
-        if (!desktop)
-          TextButton(
-            onPressed: () => showAIActionSheet(context),
-            child: const Text('AI'),
-          ),
-        if (repositorySignOut(context) != null)
           IconButton(
-            tooltip: 'Sign out',
-            onPressed: repositorySignOut(context),
-            icon: const Icon(Icons.logout_rounded, size: 18),
+            tooltip: context.tr('Choose language'),
+            padding: compactPadding,
+            constraints: compactConstraints,
+            onPressed: () => showLanguageSelector(context),
+            icon: const Icon(Icons.language_rounded, size: 20),
           ),
-        if (desktop) ...[
-          const SizedBox(width: 18),
-          Text(
-            StudioScope.of(context).studioName,
-            style: TextStyle(fontSize: 10, letterSpacing: 1.2),
+          IconButton(
+            tooltip: context.tr('Search the studio'),
+            padding: compactPadding,
+            constraints: compactConstraints,
+            onPressed: () => context.push('/search'),
+            icon: const Icon(Icons.search_rounded, size: 20),
           ),
-          const SizedBox(width: 12),
-          const InitialsAvatar('C', size: 30),
+          IconButton(
+            tooltip: context.tr('Intelligence center'),
+            padding: compactPadding,
+            constraints: compactConstraints,
+            onPressed: () => context.push('/intelligence'),
+            icon: const Icon(Icons.notifications_none_rounded, size: 20),
+          ),
+          if (!desktop)
+            TextButton(
+              style: TextButton.styleFrom(
+                minimumSize: const Size(36, 36),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              onPressed: () => showAIActionSheet(context),
+              child: Text(context.tr('AI')),
+            ),
+          if (repositorySignOut(context) != null)
+            IconButton(
+              tooltip: context.tr('Sign out'),
+              padding: compactPadding,
+              constraints: compactConstraints,
+              onPressed: repositorySignOut(context),
+              icon: const Icon(Icons.logout_rounded, size: 18),
+            ),
+          if (desktop) ...[
+            const SizedBox(width: 18),
+            Text(
+              StudioScope.of(context).studioName,
+              style: const TextStyle(fontSize: 10, letterSpacing: 1.2),
+            ),
+            const SizedBox(width: 12),
+            const InitialsAvatar('C', size: 30),
+          ],
         ],
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }

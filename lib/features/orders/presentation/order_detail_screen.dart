@@ -4,6 +4,7 @@ import '../../garments/presentation/fabric_planner.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/data/business_models.dart';
 import '../../../core/data/business_repository.dart';
+import '../../../core/l10n/crama_l10n.dart';
 import '../../../core/theme/crama_colors.dart';
 import '../../../shared/widgets/crama_card.dart';
 import '../../../shared/widgets/editorial.dart';
@@ -28,18 +29,20 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Cancel this commission?'),
-          content: const Text(
-            'The order and any payments already recorded will remain in your records.',
+          title: Text(context.tr('Cancel this commission?')),
+          content: Text(
+            context.tr(
+              'The order and any payments already recorded will remain in your records.',
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Keep order'),
+              child: Text(context.tr('Keep order')),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Cancel order'),
+              child: Text(context.tr('Cancel order')),
             ),
           ],
         ),
@@ -72,7 +75,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back to orders',
+          tooltip: context.tr('Back to orders'),
           onPressed: () => context.go('/orders'),
           icon: const Icon(Icons.arrow_back_rounded),
         ),
@@ -83,10 +86,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text('This order is not available.'),
+                  Text(context.tr('This order is not available.')),
                   TextButton(
                     onPressed: () => context.go('/orders'),
-                    child: const Text('Back to orders'),
+                    child: Text(context.tr('Back to orders')),
                   ),
                 ],
               ),
@@ -104,9 +107,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                         title: order.itemName,
                         subtitle:
                             repository.customer(order.customerId)?.name ??
-                            'Customer unavailable',
+                            context.tr('Customer unavailable'),
                         action: EditorialBadge(
-                          order.stage.label,
+                          context.tr(order.stage.label),
                           color: order.stage == OrderStage.cancelled
                               ? CramaColors.error
                               : CramaColors.primary,
@@ -117,7 +120,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                         Padding(
                           padding: const EdgeInsets.only(bottom: 20),
                           child: Text(
-                            _error!,
+                            context.tr(_error!),
                             style: const TextStyle(color: CramaColors.error),
                           ),
                         ),
@@ -126,26 +129,26 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'The commission',
+                              context.tr('The commission'),
                               style: Theme.of(context).textTheme.displaySmall,
                             ),
                             const SizedBox(height: 18),
                             _line(
-                              'Quoted price',
+                              context.tr('Quoted price'),
                               formatMoney(
                                 order.priceCents,
                                 currency: order.currency,
                               ),
                             ),
                             _line(
-                              'Received',
+                              context.tr('Received'),
                               formatMoney(
                                 order.netPaidCents,
                                 currency: order.currency,
                               ),
                             ),
                             _line(
-                              'Outstanding',
+                              context.tr('Outstanding'),
                               formatMoney(
                                 order.balanceCents,
                                 currency: order.currency,
@@ -157,7 +160,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                             ),
                             if (order.creditedCents > 0)
                               _line(
-                                'Credits',
+                                context.tr('Credits'),
                                 formatMoney(
                                   order.creditedCents,
                                   currency: order.currency,
@@ -165,7 +168,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                               ),
                             if (order.refundedCents > 0)
                               _line(
-                                'Refunds',
+                                context.tr('Refunds'),
                                 formatMoney(
                                   order.refundedCents,
                                   currency: order.currency,
@@ -173,7 +176,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                               ),
                             TextButton(
                               onPressed: () => context.push('/billing'),
-                              child: const Text('Invoices & credits'),
+                              child: Text(context.tr('Invoices & credits')),
                             ),
                             if (repository.canManageStock &&
                                 order.stage != OrderStage.cancelled &&
@@ -187,12 +190,20 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                                 ),
                                 child: Text(
                                   order.activeCheckoutId == null
-                                      ? 'Create payment link'
-                                      : 'Manage active payment link',
+                                      ? context.tr('Create payment link')
+                                      : context.tr(
+                                          'Manage active payment link',
+                                        ),
                                 ),
                               ),
-                            _line('Delivery date', formatDate(order.dueDate)),
-                            _line('Created', formatDate(order.createdAt)),
+                            _line(
+                              context.tr('Delivery date'),
+                              formatDate(order.dueDate),
+                            ),
+                            _line(
+                              context.tr('Created'),
+                              formatDate(order.createdAt),
+                            ),
                             if (order.balanceCents > 0 &&
                                 repository.canManageStock &&
                                 order.activeCheckoutId == null &&
@@ -212,7 +223,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                                   Icons.payments_outlined,
                                   size: 18,
                                 ),
-                                label: const Text('Record payment received'),
+                                label: Text(
+                                  context.tr('Record payment received'),
+                                ),
                               ),
                             ],
                           ],
@@ -220,7 +233,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                       ),
                       const SizedBox(height: 24),
                       if (order.measurements.isNotEmpty) ...[
-                        const EditorialSectionTitle('Measurements · inches'),
+                        EditorialSectionTitle(
+                          context.tr('Measurements · inches'),
+                        ),
                         CramaCard(
                           child: Wrap(
                             spacing: 30,
@@ -234,11 +249,14 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        order.garmentSpecs.firstOrNull?.label(
-                                              entry.key,
-                                            ) ??
-                                            measurementLabels[entry.key] ??
-                                            entry.key,
+                                        (order.garmentSpecs.firstOrNull?.label(
+                                                  entry.key,
+                                                ) ??
+                                                measurementLabels[entry.key] ??
+                                                entry.key)
+                                            .split(' · ')
+                                            .map(context.tr)
+                                            .join(' · '),
                                         style: const TextStyle(
                                           fontSize: 12,
                                           color: CramaColors.onSurfaceVariant,
@@ -246,7 +264,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                                       ),
                                       const SizedBox(height: 6),
                                       Text(
-                                        '${entry.value} in',
+                                        context.tr('{value} in', {
+                                          'value': '${entry.value}',
+                                        }),
                                         style: Theme.of(
                                           context,
                                         ).textTheme.displaySmall,
@@ -261,9 +281,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                       ],
                       if (order.fabricOptions != null &&
                           order.garmentSpecs.isNotEmpty)
-                        _savedFabricPlan(order),
+                        _savedFabricPlan(context, order),
                       if (order.notes.isNotEmpty) ...[
-                        const EditorialSectionTitle('Atelier notes'),
+                        EditorialSectionTitle(context.tr('Atelier notes')),
                         CramaCard(
                           child: SizedBox(
                             width: double.infinity,
@@ -273,7 +293,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                         const SizedBox(height: 24),
                       ],
                       if (allowedOrderStages(order.stage).isNotEmpty) ...[
-                        const EditorialSectionTitle('Next steps'),
+                        EditorialSectionTitle(context.tr('Next steps')),
                         Wrap(
                           spacing: 12,
                           runSpacing: 12,
@@ -283,12 +303,15 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                                 onPressed: _busy
                                     ? null
                                     : () => _changeStage(repository, stage),
-                                child: Text(switch (stage) {
-                                  OrderStage.ready => 'Mark ready for pickup',
-                                  OrderStage.delivered => 'Mark delivered',
-                                  OrderStage.inProgress => 'Return to workroom',
-                                  OrderStage.cancelled => 'Cancel order',
-                                }),
+                                child: Text(
+                                  context.tr(switch (stage) {
+                                    OrderStage.ready => 'Mark ready for pickup',
+                                    OrderStage.delivered => 'Mark delivered',
+                                    OrderStage.inProgress =>
+                                      'Return to workroom',
+                                    OrderStage.cancelled => 'Cancel order',
+                                  }),
+                                ),
                               ),
                           ],
                         ),
@@ -374,7 +397,7 @@ class _PaymentDialogState extends State<_PaymentDialog> {
   Widget build(BuildContext context) => PopScope(
     canPop: !_saving,
     child: AlertDialog(
-      title: const Text('Record payment received'),
+      title: Text(context.tr('Record payment received')),
       content: SizedBox(
         width: 380,
         child: Form(
@@ -383,9 +406,11 @@ class _PaymentDialogState extends State<_PaymentDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Record money you have already received. This does not charge the customer.',
-                style: TextStyle(fontSize: 12),
+              Text(
+                context.tr(
+                  'Record money you have already received. This does not charge the customer.',
+                ),
+                style: const TextStyle(fontSize: 12),
               ),
               const SizedBox(height: 20),
               TextFormField(
@@ -395,8 +420,11 @@ class _PaymentDialogState extends State<_PaymentDialog> {
                   decimal: true,
                 ),
                 decoration: InputDecoration(
-                  labelText:
-                      'Amount received (${widget.repository.order(widget.orderId)?.currency ?? 'USD'})',
+                  labelText: context.tr('Amount received ({currency})', {
+                    'currency':
+                        widget.repository.order(widget.orderId)?.currency ??
+                        'USD',
+                  }),
                 ),
                 validator: (value) {
                   final amount = parseMoney(value ?? '');
@@ -407,12 +435,17 @@ class _PaymentDialogState extends State<_PaymentDialog> {
                                       .order(widget.orderId)
                                       ?.balanceCents ??
                                   0)
-                      ? 'Enter an amount within the outstanding balance.'
+                      ? context.tr(
+                          'Enter an amount within the outstanding balance.',
+                        )
                       : null;
                 },
               ),
               if (_error != null)
-                Text(_error!, style: const TextStyle(color: CramaColors.error)),
+                Text(
+                  context.tr(_error!),
+                  style: const TextStyle(color: CramaColors.error),
+                ),
             ],
           ),
         ),
@@ -420,18 +453,20 @@ class _PaymentDialogState extends State<_PaymentDialog> {
       actions: [
         TextButton(
           onPressed: _saving ? null : () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.tr('Cancel')),
         ),
         FilledButton(
           onPressed: _saving ? null : _save,
-          child: Text(_saving ? 'Recording…' : 'Record payment'),
+          child: Text(
+            _saving ? context.tr('Recording…') : context.tr('Record payment'),
+          ),
         ),
       ],
     ),
   );
 }
 
-Widget _savedFabricPlan(StudioOrder order) {
+Widget _savedFabricPlan(BuildContext context, StudioOrder order) {
   try {
     return FabricEstimateView(
       plan: estimateFabric(
@@ -444,7 +479,11 @@ Widget _savedFabricPlan(StudioOrder order) {
   } on FormatException catch (e) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Text('Material plan needs tailor review: ${e.message}'),
+      child: Text(
+        context.tr('Material plan needs tailor review: {message}', {
+          'message': e.message,
+        }),
+      ),
     );
   }
 }
